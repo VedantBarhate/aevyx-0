@@ -9,6 +9,12 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CONFIG = ROOT / "configs" / "aevyx0.yaml"
 SPLITS = ("train", "validation", "test")
+_STAGE2_DEFAULTS = {
+    "model": dict(activation_coefficient=0.125, embedding_std=0.1, linear_gain=1.0, dropout=0),
+    "training": dict(weight_decay=0.01, gradient_clip_norm=1.0, epochs=10,
+                     early_stopping_patience=3, minimum_improvement=0.0001,
+                     smoke_epochs=2, smoke_training_windows=2048, smoke_validation_windows=1024),
+}
 _SCHEMA = {
     "project": dict(name=str, model_name=str),
     "model": dict(
@@ -55,6 +61,22 @@ def load_config(path: str | Path = DEFAULT_CONFIG) -> dict[str, Any]:
                         raise ValueError(f"{label} must be positive and finite")
                 elif value < minimum:
                     raise ValueError(f"{label} must be at least {minimum}")
+
+    for section, defaults in _STAGE2_DEFAULTS.items():
+        for key, default in defaults.items():
+            value = config[section].setdefault(key, default)
+            if key == "dropout":
+                valid = type(value) in (int, float) and value == 0
+            elif type(default) is int:
+                valid = type(value) is int and value >= 1
+            else:
+                valid = type(value) in (int, float) and math.isfinite(value)
+                if key in {"embedding_std", "linear_gain", "gradient_clip_norm"}:
+                    valid = valid and value > 0
+                elif key != "activation_coefficient":
+                    valid = valid and value >= 0
+            if not valid:
+                raise ValueError(f"Invalid value for {section}.{key}: {value!r}")
 
     vocab = config["tokenizer"]["vocab_size"]
     model = config["model"]

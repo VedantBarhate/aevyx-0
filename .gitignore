@@ -15,6 +15,7 @@ dist/
 credentials.json
 secrets/
 checkpoints/
+runs/
 *.pt
 *.pth
 data/raw/*

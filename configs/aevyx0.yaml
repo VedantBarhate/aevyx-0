@@ -12,6 +12,10 @@ model:
   positional_embeddings: learned
   attention: scaled polynomial causal attention
   activation: x + 0.125x^2
+  activation_coefficient: 0.125
+  embedding_std: 0.1
+  linear_gain: 1.0
+  dropout: 0
   layer_norm: false
   residual_connections: true
   linear_biases: true
@@ -37,5 +41,13 @@ training:
   learning_rate: 0.001
   batch_size: 32
   cpu_threads: 4
+  weight_decay: 0.01
+  gradient_clip_norm: 1.0
+  epochs: 10
+  early_stopping_patience: 3
+  minimum_improvement: 0.0001
+  smoke_epochs: 2
+  smoke_training_windows: 2048
+  smoke_validation_windows: 1024
 reproducibility:
   seed: 42

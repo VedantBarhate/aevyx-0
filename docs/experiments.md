@@ -22,3 +22,31 @@ python -m scripts.inspect_dataset
 python -m scripts.test_tokenizer_demo
 python -m pytest -v
 ```
+
+## Stage 2 experiments
+
+All Stage 2 experiments used the CPU on the AMD Ryzen 5 5600H Windows 11 runner, Python 3.12.10, and PyTorch 2.5.1+cpu. The [verification report](stage_02_report.md) records the complete settings, numerical ranges, hashes, and generated text.
+
+### AEVYX-S2-001 — Architecture validation
+
+Ran `python -m scripts.inspect_model` followed by `python -m pytest -v tests/test_activations.py tests/test_attention.py tests/test_model.py`. Inspection counted 1,240 trainable parameters taking 4,960 raw Float32 bytes. All 15 targeted tests passed. They checked independently calculated attention, the quadratic values and derivatives, causal logits, finite gradients, and final-query equivalence at every context length.
+
+### AEVYX-S2-002 — Controlled overfitting
+
+Ran `python -m pytest -s -v tests/test_training.py::test_controlled_overfit`. With six 16-token windows from a repeated `<BOS>cat.<EOS>` stream, seed 42 and 200 AdamW steps, cross-entropy fell from 3.480874 to 0.177387 and accuracy reached 100%. This measures memorization of the six windows. Pytest printed a Windows access-violation trace from an optional Triton import during optimizer initialization. The process recovered and the test exited successfully using CPU PyTorch.
+
+### AEVYX-S2-003 — Smoke training
+
+Ran `python -m training.train --smoke` on 2,048 training windows and 1,024 validation windows. Two epochs processed 4,096 training windows in 128 updates. The online training loss was 3.286257 and 2.845795. Validation loss was 3.036868 and 2.708965, down from 3.479564 at initialization. Epoch 2 validation accuracy was 21.72%, perplexity 15.0137, and bits per character 3.9082. Epochs took 1.49 seconds total, with a peak working set of 262,795,264 bytes. The run wrote smoke-specific best and last checkpoints and a separate history.
+
+A second run using `python -m training.train --smoke --run-dir runs/smoke-repeat --checkpoint-dir checkpoints/smoke-repeat` matched the original model weights, training and validation metrics, and sampled tensor ranges exactly.
+
+### AEVYX-S2-004 — Full-corpus training
+
+Ran `python -m training.train` with 148,820 training and 18,608 validation windows per epoch. The run completed 10 epochs, 46,510 updates, and 1,488,200 training-window visits. Training loss was 3.478710 at initialization and 1.603042 during the final epoch. Validation loss fell from 3.478175 to 1.605436, selecting epoch 10. Timed epoch passes took 481.84 seconds. Peak working set was 270,016,512 bytes. All sampled tensors were finite, and the largest pre-clipping gradient norm was 2.8186.
+
+### AEVYX-S2-005 — Final evaluation
+
+Ran `python -m training.evaluate --checkpoint checkpoints/aevyx0_best.pt --split test --output runs/full/test.json` after checkpoint selection. Evaluation over 297,216 tokens produced loss 1.598950, accuracy 49.87%, perplexity 4.9478, and 2.3068 bits per character. The maximum absolute difference between optimized and full logits was 4.578e-5 and passed the combined Float32 tolerances. The sampled logits ranged from -84.43 to 156.76.
+
+Ran `python -m scripts.generate_text --prompt "the sky is" --max-new-tokens 24` and generated four additional prefixes with the same checkpoint and token budget. The output for `the sky is` was `the sky isead the trend the tre tr`. All samples, including malformed words and repetitions, are recorded in the [verification report](stage_02_report.md).

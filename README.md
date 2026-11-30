@@ -2,16 +2,16 @@
 
 Aevyx is an independent research project studying whether an autoregressive language model trained from scratch can generate text over encrypted inputs while keeping conversation data and the secret decryption key on the client.
 
-Stage 1 delivers a deterministic synthetic corpus, a fixed character tokenizer, and CPU-ready next-character data. Model training, text generation, and encrypted inference are planned for later stages.
+Stage 2 adds a 1,240-parameter decoder-only transformer, CPU training and evaluation, and greedy generation for smoke testing. It builds on the deterministic corpus and fixed 32-token character tokenizer from Stage 1. Encrypted inference remains a research objective.
 
 ## Windows setup
 
-The development target is 64-bit Windows 11 and Python 3.11 on an AMD Ryzen 5 5000H-class CPU with 16 GB of RAM. The Radeon RX 6500M is optional. The workflow runs on CPU with no CUDA, ROCm, Docker, WSL, or cloud services.
+The verified Stage 2 environment is 64-bit Windows 11 and Python 3.12.10 on an AMD Ryzen 5 5600H with 16 GB of RAM. The Radeon RX 6500M is optional. Use an existing working environment if it has the pinned dependencies. The workflow uses the CPU.
 
-From the repository root in PowerShell, with 64-bit Python 3.11 installed and registered with the Python launcher, run:
+To create a fresh environment with your Python 3.12 interpreter, run these commands from the repository root in PowerShell.
 
 ```powershell
-py -3.11-64 -m venv .venv
+python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -c "import sys, torch, numpy, yaml, pytest; print(sys.version); print(torch.__version__, numpy.__version__, yaml.__version__, pytest.__version__); assert torch.version.cuda is None and torch.version.hip is None"
 ```
@@ -38,12 +38,31 @@ The first two commands regenerate the ignored raw corpus, split files, metadata,
 
 | Path | Contents |
 | --- | --- |
-| `configs/aevyx0.yaml` | Stage 1 settings and planned model defaults |
-| `aevyx/` | Configuration loader and fixed tokenizer |
-| `scripts/` | Corpus generation, splitting, inspection, and tokenizer demo |
-| `training/` | CPU PyTorch dataset and shifted windows |
+| `configs/aevyx0.yaml` | Corpus, model, training, and reproducibility settings |
+| `aevyx/` | Configuration, tokenizer, decoder, checkpoints, and greedy inference |
+| `scripts/` | Corpus tools, tokenizer demonstration, model inspection, and generation |
+| `training/` | PyTorch dataset, CPU training, evaluation, and metrics |
 | `data/raw/`, `data/processed/` | Reproducible generated data |
 | `tests/` | Configuration, tokenizer, corpus, and DataLoader tests |
 | `docs/` | Research design, dataset rules, experiment log, and report |
 
-The corpus uses a small set of curated English templates. Held-out sentences can reuse the same words and templates as training examples, so the split measures performance on new combinations within this corpus. See the [dataset documentation](docs/dataset.md) and [planned architecture](docs/architecture.md).
+## Inspect, train, and evaluate
+
+Aevyx-0 uses a 16-token context, width-8 learned embeddings, one polynomial causal attention head, and a width-16 feed-forward layer with a quadratic activation. The two residual paths and output head produce raw next-character logits. See the [architecture](docs/architecture.md).
+
+Run these commands from the repository root with the verified environment. If using the virtual environment without activation, substitute `.\.venv\Scripts\python.exe` for `python`.
+
+```powershell
+python -m scripts.inspect_model
+python -m pytest -v
+python -m training.train --smoke
+python -m training.train
+python -m training.evaluate --checkpoint checkpoints/aevyx0_best.pt --split test --output runs/full/test.json
+python -m scripts.generate_text --prompt "the sky is" --max-new-tokens 24
+```
+
+Full training writes `runs/full/history.json` and stores the validation-selected and last completed models in `checkpoints/aevyx0_best.pt` and `checkpoints/aevyx0_last.pt`. Use `python -m training.train --resume` to continue from the last completed epoch. Use `--epochs` to set the total epoch limit. Use `--config`, `--run-dir`, and `--checkpoint-dir` for a separately configured run. Smoke training uses deterministic prefixes of the training and validation window sets and writes to `runs/smoke/` and `checkpoints/smoke/`. Train and select using validation data before evaluating the held-out test split.
+
+Evaluation and generation require modern PyTorch ZIP checkpoints, load weights onto CPU, and validate the architecture and tokenizer mapping. Use only trusted checkpoints. Numerical diagnostics are enabled for the first batch of each measured pass and can be disabled during training with `--no-diagnostics`.
+
+Held-out sentences reuse words and grammatical templates from training. Greedy generation may repeat patterns, stop abruptly, or produce malformed text. See the [dataset documentation](docs/dataset.md) and the [Stage 2 verification report](docs/stage_02_report.md).
