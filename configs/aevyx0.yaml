@@ -1,0 +1,41 @@
+project:
+  name: Aevyx
+  model_name: Aevyx-0
+model:
+  architecture: decoder-only autoregressive transformer
+  vocab_size: 32
+  context_length: 16
+  embedding_dim: 8
+  attention_heads: 1
+  transformer_blocks: 1
+  feed_forward_dim: 16
+  positional_embeddings: learned
+  attention: scaled polynomial causal attention
+  activation: x + 0.125x^2
+  layer_norm: false
+  residual_connections: true
+  linear_biases: true
+  weight_tying: false
+  expected_parameters: 1240
+  future_encryption: CKKS
+tokenizer:
+  vocab_size: 32
+corpus:
+  name: Aevyx-Corpus-0
+  version: "1"
+  target_size: 5000
+dataset:
+  splits:
+    train: 0.8
+    validation: 0.1
+    test: 0.1
+  stride: 1
+training:
+  device: cpu
+  optimizer: AdamW
+  loss: cross-entropy
+  learning_rate: 0.001
+  batch_size: 32
+  cpu_threads: 4
+reproducibility:
+  seed: 42
