@@ -2,7 +2,7 @@
 
 Aevyx is an independent research project studying whether an autoregressive language model trained from scratch can generate text over encrypted inputs while keeping conversation data and the secret decryption key on the client.
 
-Stage 2 adds a 1,240-parameter decoder-only transformer, CPU training and evaluation, and greedy generation for smoke testing. It builds on the deterministic corpus and fixed 32-token character tokenizer from Stage 1. Encrypted inference remains a research objective.
+Stage 3 evaluates plaintext generation, conventional and statistical baselines, and numerical trade-offs in the 1,240-parameter Aevyx-0 decoder. The project uses the deterministic Stage 1 corpus and the preserved Stage 2 checkpoint. Encrypted inference remains a research objective.
 
 ## Windows setup
 
@@ -66,3 +66,37 @@ Full training writes `runs/full/history.json` and stores the validation-selected
 Evaluation and generation require modern PyTorch ZIP checkpoints, load weights onto CPU, and validate the architecture and tokenizer mapping. Use only trusted checkpoints. Numerical diagnostics are enabled for the first batch of each measured pass and can be disabled during training with `--no-diagnostics`.
 
 Held-out sentences reuse words and grammatical templates from training. Greedy generation may repeat patterns, stop abruptly, or produce malformed text. See the [dataset documentation](docs/dataset.md) and the [Stage 2 verification report](docs/stage_02_report.md).
+
+## Stage 3 research workflow
+
+Aevyx-Ref uses softmax attention, GELU, and two pre-normalization layers. The character n-gram comparison uses training-only counts and validation-selected smoothing. Aevyx-0R keeps the Aevyx-0 inference architecture and adds a training-only range penalty. The frozen protocol is in [stage_03.yaml](configs/stage_03.yaml).
+
+```powershell
+python -m scripts.generate_text --prompt "the sky is" --strategy greedy
+python -m scripts.generate_text --prompt "the sky is" --temperature 0.7 --top-k 5 --seed 42
+python -m scripts.generate_text --prompt "the sky is" --temperature 0.8 --top-p 0.9 --seed 42
+python -m scripts.inspect_model --config configs/aevyx_ref.yaml
+python -m experiments.preserve
+python -m experiments.original
+python -m experiments.compare_models all
+python -m benchmarks.plaintext_inference
+python -m scripts.inspect_experiments
+python -m experiments.plot_results
+```
+
+Sampling options select the sampling strategy when `--strategy` is omitted. Temperature is positive. Combined filtering applies top-k before top-p. Use `--context-limit` to study sliding suffixes within the trained context. To load Aevyx-Ref in the generation CLI, supply its config and checkpoint with `--config configs/aevyx_ref.yaml --checkpoint checkpoints/stage_03/conventional/aevyx0_best.pt`.
+
+Experiments use separate output directories under `runs/stage_03` and `checkpoints/stage_03`. The Stage 2 copies are under `checkpoints/stage_02`. Re-running an individual training phase resumes from its last completed epoch. The [Stage 3 report](docs/stage_03_report.md) records measured results and the selected checkpoint.
+
+The optional plotting command uses Matplotlib and writes PNGs under `runs/stage_03/figures`.
+
+Aevyx-0R was selected for Stage 4 feasibility work. With the same inference architecture and a ten-epoch budget, it reduced sampled absolute-logit p99.9 from 98.58 to 68.82. Validation loss changed from 1.605436 to 1.605475. Its weights are at `checkpoints/stage_03/regularization/selected/aevyx0_best.pt`.
+
+To reproduce the isolated CPU measurements, run each command in its own Python process.
+
+```powershell
+python -m benchmarks.plaintext_inference --output benchmarks/original.json
+python -m benchmarks.plaintext_inference --checkpoint checkpoints/stage_03/conventional/aevyx0_best.pt --output benchmarks/conventional.json
+python -m benchmarks.plaintext_inference --checkpoint checkpoints/stage_03/regularization/selected/aevyx0_best.pt --output benchmarks/range.json
+python -m benchmarks.plaintext_inference --ngram --output benchmarks/ngram.json
+```

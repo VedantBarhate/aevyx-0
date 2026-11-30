@@ -50,3 +50,20 @@ Ran `python -m training.train` with 148,820 training and 18,608 validation windo
 Ran `python -m training.evaluate --checkpoint checkpoints/aevyx0_best.pt --split test --output runs/full/test.json` after checkpoint selection. Evaluation over 297,216 tokens produced loss 1.598950, accuracy 49.87%, perplexity 4.9478, and 2.3068 bits per character. The maximum absolute difference between optimized and full logits was 4.578e-5 and passed the combined Float32 tolerances. The sampled logits ranged from -84.43 to 156.76.
 
 Ran `python -m scripts.generate_text --prompt "the sky is" --max-new-tokens 24` and generated four additional prefixes with the same checkpoint and token budget. The output for `the sky is` was `the sky isead the trend the tre tr`. All samples, including malformed words and repetitions, are recorded in the [verification report](stage_02_report.md).
+
+## Stage 3 experiments
+
+| Experiment | Result |
+| --- | --- |
+| AEVYX-S3-001 | Verified and archived Stage 2 checkpoints and outputs. All 54 previous tests passed before implementation. |
+| AEVYX-S3-002 | Reproduced original validation loss 1.6054 and measured context, generation, attention, ranges, margins and CPU timing. |
+| AEVYX-S3-003 | Selected order 5 with smoothing 0.01 at validation loss 0.5769. |
+| AEVYX-S3-004 | Aevyx-Ref best validation loss 1.4184 after 10 epochs. |
+| AEVYX-S3-005 | Completed all five comparisons at epoch three. |
+| AEVYX-S3-006 | Evaluated matched prompts across generation policies and fixed seeds. |
+| AEVYX-S3-007 | Screened strengths at a fixed one-epoch budget and selected 0.01. |
+| AEVYX-S3-008 | Range training completed 10 epochs with best validation loss 1.6055. |
+| AEVYX-S3-009 | Completed the principal model comparison and CPU timing. |
+| AEVYX-S3-010 | Selected Aevyx-0R with SHA-256 `59e096606309870951b09e1c7ab76fdd8ae8da0c55da920863a14a77459c3ba7`. |
+
+See the [Stage 3 verification report](stage_03_report.md) for training budgets, measured tables, numerical results, and the decision criteria.

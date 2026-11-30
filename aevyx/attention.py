@@ -17,6 +17,7 @@ class CausalAttention(nn.Module):
         self.context = context
         self.score_scale = 1 / sqrt(width)
         self.value_scale = 1 / context
+        self.use_softmax = False
         self.query = nn.Linear(width, width)
         self.key = nn.Linear(width, width)
         self.value = nn.Linear(width, width)
@@ -35,7 +36,12 @@ class CausalAttention(nn.Module):
         scores = (q @ k.transpose(-2, -1)) * self.score_scale
         mask = self.mask[length - 1:length, :length] if last else self.mask[:length, :length]
         masked = scores * mask
-        aggregated = (masked @ v) * self.value_scale
+        if self.use_softmax:
+            weights = scores.masked_fill(mask == 0, -torch.inf).softmax(dim=-1)
+            aggregated = weights @ v
+        else:
+            weights = masked * self.value_scale if observe is not None else None
+            aggregated = (masked @ v) * self.value_scale
         output = self.output(aggregated)
         if observe is not None:
             for name, tensor in (
@@ -44,4 +50,5 @@ class CausalAttention(nn.Module):
                 ("attention_projection", output),
             ):
                 observe(name, tensor)
+            observe("attention_weights", weights)
         return output

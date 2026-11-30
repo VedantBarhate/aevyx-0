@@ -14,7 +14,7 @@ import torch
 import yaml
 
 from aevyx.config import ROOT
-from aevyx.model import AevyxModel
+from aevyx.model import AevyxModel, build_model
 from aevyx.tokenizer import VOCABULARY
 
 CHECKPOINTS = ROOT / "checkpoints"
@@ -68,7 +68,7 @@ def load_checkpoint(path: Path, architecture: dict[str, Any]) -> tuple[AevyxMode
         payload = torch.load(source, map_location="cpu", weights_only=True)
     if not isinstance(payload, dict) or payload.get("format_version") != 1:
         raise ValueError(f"Unsupported checkpoint format in {path}")
-    model = AevyxModel(architecture)
+    model = build_model(architecture)
     if payload.get("architecture") != model.architecture:
         raise ValueError("Checkpoint architecture does not match the requested configuration")
     if payload.get("tokenizer_sha256") != tokenizer_identity():

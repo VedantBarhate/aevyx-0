@@ -41,6 +41,14 @@ def load_config(path: str | Path = DEFAULT_CONFIG) -> dict[str, Any]:
         raise ValueError(f"Cannot read configuration {path}: {exc}") from exc
     if not isinstance(config, dict):
         raise ValueError("Configuration must be a mapping")
+    if config.get("extends") == "aevyx0" and Path(path).resolve() != DEFAULT_CONFIG.resolve():
+        config.pop("extends")
+        if set(config) - {"model", "training", "reproducibility"} or any(
+            not isinstance(value, dict) for value in config.values()
+        ):
+            raise ValueError("Invalid Aevyx-0 configuration overlay")
+        base = load_config(DEFAULT_CONFIG)
+        config = {key: value | config.get(key, {}) for key, value in base.items()}
     for section, fields in _SCHEMA.items():
         values = config.get(section)
         if not isinstance(values, dict):

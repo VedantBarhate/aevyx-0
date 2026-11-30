@@ -1,0 +1,8 @@
+extends: aevyx0
+training:
+  range_strength: 0.001
+  range_thresholds:
+    feed_forward_pre_activation: 6.0
+    polynomial_activation: 8.0
+    feed_forward_residual: 12.0
+    logits: 24.0

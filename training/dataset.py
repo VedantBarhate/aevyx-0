@@ -54,3 +54,12 @@ class NextCharacterDataset(Dataset[tuple[torch.Tensor, torch.Tensor]]):
         start = position * self.stride
         window = self._tokens[start:start + self.context_length + 1].clone()
         return window[:-1], window[1:]
+
+    def __getitems__(self, items: list[int]) -> list[tuple[torch.Tensor, torch.Tensor]]:
+        """Gather a DataLoader batch using the same stride and window policy."""
+        indices = torch.tensor(items, dtype=torch.long)
+        indices = torch.where(indices < 0, indices + len(self), indices)
+        if bool(((indices < 0) | (indices >= len(self))).any()):
+            raise IndexError("Dataset batch index out of range")
+        windows = self._tokens[(indices * self.stride)[:, None] + torch.arange(self.context_length + 1)]
+        return list(zip(windows[:, :-1].unbind(), windows[:, 1:].unbind(), strict=True))

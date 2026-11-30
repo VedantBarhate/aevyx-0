@@ -3,6 +3,7 @@ from typing import Any
 
 import torch
 from torch import Tensor, nn
+from torch.nn.functional import gelu
 
 from aevyx.activations import polynomial_activation
 from aevyx.attention import CausalAttention, Observer
@@ -18,18 +19,22 @@ class TransformerBlock(nn.Module):
         self.expand = nn.Linear(width, hidden)
         self.contract = nn.Linear(hidden, width)
         self.coefficient = coefficient
+        self.norm1 = None
+        self.norm2 = None
+        self.use_gelu = False
 
     def forward(self, x: Tensor, *, last: bool = False, observe: Observer | None = None) -> Tensor:
         """Apply attention and feed-forward residuals at the requested positions."""
-        attention = self.attention(x, last=last, observe=observe)
+        attention = self.attention(self.norm1(x) if self.norm1 is not None else x,
+                                   last=last, observe=observe)
         h = (x[:, -1:] if last else x) + attention
-        pre = self.expand(h)
-        activated = polynomial_activation(pre, self.coefficient)
+        pre = self.expand(self.norm2(h) if self.norm2 is not None else h)
+        activated = gelu(pre) if self.use_gelu else polynomial_activation(pre, self.coefficient)
         y = h + self.contract(activated)
         if observe is not None:
             observe("attention_residual", h)
             observe("feed_forward_pre_activation", pre)
-            observe("polynomial_activation", activated)
+            observe("gelu_activation" if self.use_gelu else "polynomial_activation", activated)
             observe("feed_forward_residual", y)
         return y
 
@@ -95,10 +100,23 @@ class AevyxModel(nn.Module):
             observe("logits", logits)
         return logits
 
-    def forward_last_embeddings(self, embeddings: Tensor) -> Tensor:
+    def forward_last_embeddings(self, embeddings: Tensor, *, observe: Observer | None = None) -> Tensor:
         """Return final-position logits using one query in the single block."""
-        return self.head(self.block(embeddings, last=True)[:, 0])
+        logits = self.head(self.block(embeddings, last=True, observe=observe)[:, 0])
+        if observe is not None:
+            observe("logits", logits)
+        return logits
+
 
     def forward(self, token_ids: Tensor, *, observe: Observer | None = None) -> Tensor:
         """Return raw next-character logits for an integer token batch."""
         return self.forward_embeddings(self.embed(token_ids, observe=observe), observe=observe)
+
+
+def build_model(architecture: dict[str, Any], *, seed: int | None = None) -> AevyxModel:
+    """Build the original decoder or a named experimental variant."""
+    if "variant" in architecture:
+        from aevyx.baselines.conventional import ExperimentalDecoder
+
+        return ExperimentalDecoder(architecture, seed=seed)
+    return AevyxModel(architecture, seed=seed)

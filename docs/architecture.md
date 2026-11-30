@@ -59,3 +59,7 @@ logits = YWhead + bhead
 `forward_embeddings` accepts combined embeddings without token IDs and defines the boundary for future encrypted inference experiments. `forward_last_embeddings` computes one final query against all keys and values, then applies the residuals, feed-forward layers, and output head at that position. It returns `[B, 32]`. The one-block design makes this possible because the keys and values come directly from embeddings. A deeper model would require revisiting the shortcut. Tests compare both paths at every sequence length with absolute and relative tolerances of 1e-5 for Float32.
 
 Token and positional weights are initialized from a zero-mean normal distribution with standard deviation 0.1. The linear layers use Xavier uniform initialization with gain 1 and zero biases. The default seed is 42. Measured Float32 ranges inform future precision experiments, while FHE feasibility still requires an encrypted implementation and evaluation.
+
+## Plaintext research variants
+
+Aevyx-Ref replaces the aggregation with row-wise softmax over causal scores followed by multiplication by V. It applies LayerNorm before attention and before the feed-forward sublayer, which uses GELU. The two normalization layers add 32 parameters for a total of 1,272. The single-factor ablations independently enable softmax attention, GELU, or the normalization layers. The Aevyx-0R training penalty observes intermediate tensors and adds a threshold penalty during optimization. Its checkpoint uses the original 1,240-parameter inference architecture.

@@ -1,0 +1,7 @@
+extends: aevyx0
+model:
+  variant: e
+  attention: scaled causal softmax attention
+  activation: GELU
+  layer_norm: true
+  expected_parameters: 1272

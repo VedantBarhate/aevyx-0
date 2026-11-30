@@ -12,10 +12,11 @@ from torch.utils.data import DataLoader, Dataset, Subset
 
 from aevyx.checkpoint import CHECKPOINTS, load_checkpoint, save_checkpoint, software_versions, write_json
 from aevyx.config import DEFAULT_CONFIG, ROOT, load_config
-from aevyx.model import AevyxModel
+from aevyx.model import AevyxModel, build_model
 from scripts.prepare_dataset import PROCESSED
 from training.evaluate import evaluate, load_split
 from training.metrics import TokenMetrics, cross_entropy, peak_memory_bytes, tensor_range
+from training.regularization import TENSORS, range_penalty
 
 
 def make_optimizer(model: AevyxModel, settings: dict[str, Any]) -> torch.optim.AdamW:
@@ -27,22 +28,40 @@ def make_optimizer(model: AevyxModel, settings: dict[str, Any]) -> torch.optim.A
 
 
 def train_epoch(model: AevyxModel, batches: DataLoader, optimizer: torch.optim.Optimizer,
-                clip: float, *, diagnostics: bool = False) -> dict[str, Any]:
+                clip: float, *, diagnostics: bool = False, strength: float = 0,
+                thresholds: dict[str, float] | None = None) -> dict[str, Any]:
     """Run one epoch and reject non-finite loss or gradients before each update."""
     model.train()
     metrics = TokenMetrics()
     ranges = {}
     norm_sum = norm_max = 0.0
     clipped = steps = windows = 0
+    penalty_total = 0.0
+    tensors = {}
+    if (not math.isfinite(strength) or strength < 0 or
+        (strength and (not thresholds or set(thresholds) - TENSORS or
+                       any(not math.isfinite(v) or v <= 0 for v in thresholds.values())))):
+        raise ValueError("Invalid range strength or thresholds")
 
     def observe(name: str, tensor: torch.Tensor) -> None:
-        ranges[name] = tensor_range(tensor)
+        if strength and name in thresholds:
+            tensors[name] = tensor
+        if diagnostics and steps == 0:
+            ranges[name] = tensor_range(tensor)
 
     for inputs, targets in batches:
         optimizer.zero_grad(set_to_none=True)
-        logits = model(inputs, observe=observe if diagnostics and steps == 0 else None)
+        logits = model(inputs, observe=observe if strength or (diagnostics and steps == 0) else None)
         loss = cross_entropy(logits, targets)
         metrics.update(float(loss.detach()), logits, targets)
+        if strength:
+            penalty = range_penalty(tensors, thresholds)
+            weighted = strength * penalty
+            if not bool(torch.isfinite(weighted + loss)):
+                raise FloatingPointError("Non-finite regularized objective")
+            penalty_total += float(penalty.detach()) * targets.numel()
+            loss = loss + weighted
+            tensors.clear()
         loss.backward()
         try:
             norm = float(clip_grad_norm_(model.parameters(), clip, error_if_nonfinite=True))
@@ -54,7 +73,12 @@ def train_epoch(model: AevyxModel, batches: DataLoader, optimizer: torch.optim.O
         clipped += int(norm > clip)
         steps += 1
         windows += inputs.shape[0]
-    return {**metrics.result(), "steps": steps, "windows": windows, "diagnostics": ranges,
+    result = metrics.result()
+    mean_penalty = penalty_total / metrics.tokens
+    return {**result, "range_penalty": mean_penalty,
+            "regularization_loss": strength * mean_penalty,
+            "training_objective": result["loss"] + strength * mean_penalty,
+            "steps": steps, "windows": windows, "diagnostics": ranges,
             "gradient_norm_mean": norm_sum / steps, "gradient_norm_max": norm_max,
             "clipped_steps": clipped}
 
@@ -102,7 +126,7 @@ def train(config: dict[str, Any], training: Dataset, validation: Dataset, *,
     else:
         if last_path.exists() or best_path.exists() or history_path.exists():
             raise FileExistsError("Run artifacts already exist. Use --resume or choose new output directories.")
-        model = AevyxModel(config["model"], seed=seed)
+        model = build_model(config["model"], seed=seed)
         optimizer = make_optimizer(model, settings)
         torch.manual_seed(seed)
         first_epoch, step, best_epoch, stale = 1, 0, 0, 0
@@ -125,7 +149,8 @@ def train(config: dict[str, Any], training: Dataset, validation: Dataset, *,
             break
         start = perf_counter()
         trained = train_epoch(model, training_loader, optimizer, settings["gradient_clip_norm"],
-                              diagnostics=diagnostics)
+                              diagnostics=diagnostics, strength=settings.get("range_strength", 0),
+                              thresholds=settings.get("range_thresholds"))
         validated = evaluate(model, validation_loader, diagnostics=diagnostics)
         step += trained["steps"]
         loss = validated["loss"]

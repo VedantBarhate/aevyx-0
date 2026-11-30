@@ -1,17 +1,21 @@
 """Inspect Aevyx-0 architecture, parameter sizes and tensor interfaces."""
+import argparse
 import json
+from pathlib import Path
 
 import torch
 
-from aevyx.config import load_config
-from aevyx.model import AevyxModel
+from aevyx.config import DEFAULT_CONFIG, load_config
+from aevyx.model import build_model
 
 
 def main() -> None:
     """Print configuration, measured shapes and trainable parameter counts."""
-    config = load_config()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
+    config = load_config(parser.parse_args().config)
     torch.set_num_threads(config["training"]["cpu_threads"])
-    model = AevyxModel(config["model"], seed=config["reproducibility"]["seed"])
+    model = build_model(config["model"], seed=config["reproducibility"]["seed"])
     print(json.dumps(model.architecture, indent=2))
     print(model)
     parameters = list(model.named_parameters())
