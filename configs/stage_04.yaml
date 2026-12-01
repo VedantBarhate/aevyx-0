@@ -1,0 +1,10 @@
+seed: 42
+lengths: [1, 8, 16, 32, 128]
+contexts: [1, 4, 8, 12, 16]
+mean_error_target: 0.001
+max_error_target: 0.01
+repetitions: 5
+cheap_repetitions: 10
+warmup: 1
+timeout_seconds: 600
+memory_stop_gib: 8

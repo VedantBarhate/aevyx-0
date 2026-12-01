@@ -2,7 +2,7 @@
 
 Aevyx is an independent research project studying whether an autoregressive language model trained from scratch can generate text over encrypted inputs while keeping conversation data and the secret decryption key on the client.
 
-Stage 3 evaluates plaintext generation, conventional and statistical baselines, and numerical trade-offs in the 1,240-parameter Aevyx-0 decoder. The project uses the deterministic Stage 1 corpus and the preserved Stage 2 checkpoint. Encrypted inference remains a research objective.
+Stage 4 adds a native Windows CKKS laboratory for isolated arithmetic, projections, and polynomial activation. It uses the frozen 1,240-parameter Aevyx-0R checkpoint for numerical fixtures. The model comparison and plaintext workflows remain available in the Stage 3 section.
 
 ## Windows setup
 
@@ -19,6 +19,28 @@ python -m venv .venv
 The explicit interpreter path works without activating the virtual environment or changing PowerShell's execution policy. The verification environment and its package versions are recorded in the [Stage 1 report](docs/stage_01_report.md).
 
 The pinned PyTorch wheel comes from the [official PyTorch CPU wheel index](https://pytorch.org/get-started/previous-versions/).
+
+## Stage 4 CKKS laboratory
+
+The optional Windows x64 TenSEAL wheel can be installed in a workspace directory. In the following PowerShell session, the existing plaintext dependencies remain available.
+
+```powershell
+python -m pip install --only-binary=:all: --target .crypto-deps -r requirements-crypto.txt
+$env:PYTHONPATH = (Resolve-Path .crypto-deps).Path
+python -m pip check
+python -m experiments.crypto.environment_check
+python -m scripts.crypto_demo
+python -m pytest -v
+python -m experiments.crypto.compare_profiles
+python -m experiments.crypto.summarize
+python -m scripts.inspect_crypto
+```
+
+The smoke command explicitly requires TenSEAL. Without it, the ordinary plaintext suite can still run. Use `python -m pytest -v -m 'not crypto'` to select the plaintext and backend-independent tests. The environment check records any ambient pip dependency conflicts.
+
+Run an individual experiment by supplying `--section` and optionally `--profile basic`. Supported sections include `keys`, `arithmetic`, `linear_algebra`, `polynomial`, `packing`, `model_fixtures`, `depth`, and `isolation`. Run operation benchmarks with `python -m benchmarks.crypto_operations`. Profile workers run sequentially with bounded time and optional resident-memory monitoring. The evaluator uses public/evaluation keys and local framed IPC. See the [threat model](docs/threat_model.md) and [Stage 4 results](docs/stage_04_report.md).
+
+Higher precision with row-wise packing is the preferred starting point for Stage 5. It met the isolated numerical targets and supported seven measured levels. The estimated eight-level integrated schedule remains unverified.
 
 ## Generate and verify the dataset
 

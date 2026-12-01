@@ -67,3 +67,22 @@ Ran `python -m scripts.generate_text --prompt "the sky is" --max-new-tokens 24` 
 | AEVYX-S3-010 | Selected Aevyx-0R with SHA-256 `59e096606309870951b09e1c7ab76fdd8ae8da0c55da920863a14a77459c3ba7`. |
 
 See the [Stage 3 verification report](stage_03_report.md) for training budgets, measured tables, numerical results, and the decision criteria.
+
+## Stage 4 CKKS laboratory
+
+| Experiment | Measured result |
+| --- | --- |
+| AEVYX-S4-001 | Native TenSEAL 0.3.16 on Windows CPU, 11 artifact hashes verified, and 91 tests passed. |
+| AEVYX-S4-002 | All profiles exported public-only contexts. The basic serialized context was 35,476,021 bytes. |
+| AEVYX-S4-003 | Basic length-eight round trip had maximum absolute error 2.530e-9. |
+| AEVYX-S4-004 | Real encrypted arithmetic executed across all three profiles. |
+| AEVYX-S4-005 | Dot products, widening and narrowing public projections, and affine operations returned ciphertexts. |
+| AEVYX-S4-006 | Both exact polynomial formulations ran on ciphertext and consumed two moduli on the tested profiles. |
+| AEVYX-S4-007 | Intermediate supported eight native repeated steps and accumulated error. Higher precision met the targets through seven steps in each repeated probe. |
+| AEVYX-S4-008 | Measured row, flattened and feature layouts with 16, 1 and 8 ciphertexts respectively. |
+| AEVYX-S4-009 | Each profile ran 40 frozen-model validation primitives and eight stress cases. |
+| AEVYX-S4-010 | The basic profile exhausted its chain in both projection/polynomial compositions. Native SEAL chain indices were read directly in a supplemental square probe. |
+| AEVYX-S4-011 | All spawned evaluators reported the absence of a secret key. Intermediate process accuracy missed a numerical target despite successful protocol execution. |
+| AEVYX-S4-012 | Measured 195 length-specific benchmark rows and selected higher precision with row-wise packing. |
+
+See the [Stage 4 verification report](stage_04_report.md) for timings, errors, memory, and the future depth estimate.

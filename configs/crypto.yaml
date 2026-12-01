@@ -1,0 +1,15 @@
+threads: 2
+max_values: 4096
+profiles:
+  basic:
+    degree: 8192
+    modulus: [60, 40, 40, 60]
+    scale_bits: 40
+  intermediate:
+    degree: 16384
+    modulus: [50, 30, 30, 30, 30, 30, 30, 30, 30, 50]
+    scale_bits: 30
+  higher_precision:
+    degree: 16384
+    modulus: [60, 40, 40, 40, 40, 40, 40, 40, 60]
+    scale_bits: 40
