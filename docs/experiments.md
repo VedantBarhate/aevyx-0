@@ -120,3 +120,18 @@ See the [Stage 5 verification report](stage_05_report.md) for per-fixture accura
 | AEVYX-S6-014 | See the verification report for regression, native integration, and outstanding research limits. |
 
 See the [Stage 6 verification report](stage_06_report.md).
+
+## Stage 7 experiments
+
+| Experiment | Evidence |
+| --- | --- |
+| AEVYX-S7-001 | Rechecked 48 fingerprints, including previously protected files and Stage 6 result JSON. |
+| AEVYX-S7-002 | Installed OpenFHE 1.5.1.0.24.4 in an isolated Ubuntu 24.04.3 environment. |
+| AEVYX-S7-003 to 005 | Verified native secure CKKS arithmetic and encrypted signed comparison. The compact near-tie probe misclassified the negative 0.001 and 0.0001 differences. |
+| AEVYX-S7-006 to 007 | Verified two- and four-slot indicators. The eight-slot probes missed the slot-error target, the 16-slot gate stopped on memory, and 32-slot verification failed. |
+| AEVYX-S7-008 to 009 | Added stable plaintext eligibility checks and exported deterministic original Float64 model logits. |
+| AEVYX-S7-010 to 011 | The 32-slot BOS/EOS probe stopped on memory. Secure CKKS refresh increased usable depth from one to three in the standalone numerical test. |
+| AEVYX-S7-012 | Probed both Python bindings. The newer public-process prototype stopped during evaluation-key export under the guest memory guard. |
+| AEVYX-S7-013 to 016 | The 32-slot gate blocked migration and the embedding bridge. Verified the Windows regression and preserved the raw gate outputs. |
+
+See the [Stage 7 verification report](stage_07_report.md) for measured argmax gates and completion status.

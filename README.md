@@ -77,6 +77,20 @@ Across the frozen public suite, the baseline averaged 1.19 visible characters pe
 
 See the [Stage 6 verification report](docs/stage_06_report.md), [generation architecture](docs/encrypted_generation.md), and [measured latency and throughput](docs/encrypted_generation_benchmarks.md).
 
+## Stage 7 OpenFHE laboratory
+
+Stage 7 adds a separate experimental backend on Ubuntu 24.04 in WSL2. The pinned OpenFHE release has verified secure CKKS arithmetic and an encrypted signed comparison. The Stage 6 TenSEAL generation path still runs on Windows. The trusted laboratory decrypts final outputs for verification.
+
+```bash
+cd /mnt/d/aevyx-0
+python3 -m venv .venv-openfhe
+.venv-openfhe/bin/python -m pip install -r requirements-openfhe.txt
+.venv-openfhe/bin/python -m scripts.inspect_openfhe
+.venv-openfhe/bin/python -m scripts.encrypted_select comparison --slots 2
+```
+
+The first secure comparison peaked at 6.89 GiB RSS. Stage 7 reached Level 1. The 32-slot selector failed trusted-client verification, and a follow-up probe stopped at the guest memory guard. The monitored commands enforce guest memory and runtime limits. See the [Stage 7 report](docs/stage_07_report.md) for completion status, supported tests, and the security boundary.
+
 ## Generate and verify the dataset
 
 Run these commands from the repository root after setup:
