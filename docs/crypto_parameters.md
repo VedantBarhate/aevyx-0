@@ -21,3 +21,9 @@ The separate native SEAL index probe read each ciphertext's parameter ID and mat
 - higher_precision used indices 7 → 6 → 5 → 4 → 3 → 2 → 1 → 0.
 
 Reproduce these indices with `python -m experiments.crypto.depth_experiment --native-index`. The probe generates a separate key session without rotation keys.
+
+## Stage 5 extended precision
+
+Stage 5 preserves the Stage 4 profiles and defines `extended_precision` separately in `configs/stage_05.yaml`. It uses degree 16384, modulus sizes 60, eight 39-bit primes, and 60, with scale 2^39. The 432-bit total is below the specified 438-bit TC128 ceiling. The laboratory validated the actual native parameters through its explicit SEAL TC128 context check.
+
+The fixed-width Stage 5 row carrier consumes eight rescaling levels in the validated graph. See the [Stage 5 report](stage_05_report.md) for screening, resource measurements, and precision.

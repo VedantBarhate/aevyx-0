@@ -86,3 +86,20 @@ See the [Stage 3 verification report](stage_03_report.md) for training budgets, 
 | AEVYX-S4-012 | Measured 195 length-specific benchmark rows and selected higher precision with row-wise packing. |
 
 See the [Stage 4 verification report](stage_04_report.md) for timings, errors, memory, and the future depth estimate.
+
+## Stage 5 encrypted inference
+
+| Experiment | Measured result |
+| --- | --- |
+| AEVYX-S5-001 | Rechecked frozen model, corpus and prior checkpoint identities. The prior 91 tests passed. |
+| AEVYX-S5-002 | Exported independently hashed Float64 client, original-reference and derived-decoder archives. |
+| AEVYX-S5-003 to 004 | The original and fused NumPy references agreed with their comparison paths to maximum errors 3.638e-11 and 1.455e-11. |
+| AEVYX-S5-005 | The 432-bit extended profile passed native TC128 parameter validation and executed eight successive squarings. |
+| AEVYX-S5-006 | Native scalar broadcast consumed an extra level and did not preserve the carrier needed by chained projections. |
+| AEVYX-S5-007 to 009 | Homogeneous biases and periodic 32-lane carriers yielded a complete encrypted graph at native depth eight. |
+| AEVYX-S5-010 | 16/16 screening requests agreed with Float64 greedy selection. Maximum absolute logit error 4.572e-4. |
+| AEVYX-S5-011 | Selected extended precision. Higher precision exhausted the chain at the fused branch. |
+| AEVYX-S5-012 to 013 | The spawned public-only evaluator served 7 benchmark requests under one worker PID. Length-16 median warm end-to-end time was 59.31 s. |
+| AEVYX-S5-014 | Verified test evidence, benchmark results, and frozen Stage 5 output artifacts. |
+
+See the [Stage 5 verification report](stage_05_report.md) for per-fixture accuracy, the full native operation trace, and benchmark limitations.

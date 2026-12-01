@@ -1,0 +1,6 @@
+extended_precision:
+  degree: 16384
+  modulus: [60, 39, 39, 39, 39, 39, 39, 39, 39, 60]
+  scale_bits: 39
+  threads: 2
+  max_values: 4096

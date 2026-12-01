@@ -2,7 +2,7 @@
 
 Aevyx is an independent research project studying whether an autoregressive language model trained from scratch can generate text over encrypted inputs while keeping conversation data and the secret decryption key on the client.
 
-Stage 4 adds a native Windows CKKS laboratory for isolated arithmetic, projections, and polynomial activation. It uses the frozen 1,240-parameter Aevyx-0R checkpoint for numerical fixtures. The model comparison and plaintext workflows remain available in the Stage 3 section.
+Stage 5 implements encrypted single-token prediction with the frozen 1,240-parameter Aevyx-0R decoder. The client embeds and encrypts the prompt, and a persistent public evaluator computes encrypted logits. Final decryption and token selection run on the client.
 
 ## Windows setup
 
@@ -41,6 +41,23 @@ The smoke command explicitly requires TenSEAL. Without it, the ordinary plaintex
 Run an individual experiment by supplying `--section` and optionally `--profile basic`. Supported sections include `keys`, `arithmetic`, `linear_algebra`, `polynomial`, `packing`, `model_fixtures`, `depth`, and `isolation`. Run operation benchmarks with `python -m benchmarks.crypto_operations`. Profile workers run sequentially with bounded time and optional resident-memory monitoring. The evaluator uses public/evaluation keys and local framed IPC. See the [threat model](docs/threat_model.md) and [Stage 4 results](docs/stage_04_report.md).
 
 Higher precision with row-wise packing is the preferred starting point for Stage 5. It met the isolated numerical targets and supported seven measured levels. The estimated eight-level integrated schedule remains unverified.
+
+## Stage 5 single prediction
+
+Use the Windows TenSEAL environment above. Prepare the split inference archives and deterministic evaluation manifests before running the demo.
+
+```powershell
+python -m experiments.crypto.stage5 prepare
+python -m experiments.crypto.stage5 smoke --profile extended_precision
+python -m scripts.encrypted_predict --prompt "the sky is" --profile extended_precision
+python -m experiments.crypto.stage5 full --profile extended_precision
+python -m benchmarks.encrypted_inference
+python -m scripts.inspect_encrypted_model
+```
+
+The selected Stage 5 profile is `extended_precision`. Stage 5's fixed-width row carriers use eight rescaling levels. The Stage 4 `higher_precision` profile reached the fused head and exhausted its seven-level chain. The larger 108-context study can resume from finished fixtures with `python -m experiments.crypto.stage5 main --profile extended_precision`. Each bounded worker invocation uses new keys.
+
+The evaluator receives encrypted rows and public decoder weights. The visible number of rows reveals the context length. The demo stops after one prediction. See the [Stage 5 verification report](docs/stage_05_report.md) and the [encrypted architecture](docs/encrypted_architecture.md).
 
 ## Generate and verify the dataset
 
