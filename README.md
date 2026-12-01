@@ -91,6 +91,10 @@ python3 -m venv .venv-openfhe
 
 The first secure comparison peaked at 6.89 GiB RSS. Stage 7 reached Level 1. The 32-slot selector failed trusted-client verification, and a follow-up probe stopped at the guest memory guard. The monitored commands enforce guest memory and runtime limits. See the [Stage 7 report](docs/stage_07_report.md) for completion status, supported tests, and the security boundary.
 
+## Stage 7.1 recovery
+
+Stage 7.1 recovered a two-value public-only encrypted comparison using direct key-file I/O. The study also measured signed switching precision and tested indicator correction on the existing secure profile. The completion level remains Level 1 until a full 32-slot encrypted token selector verifies successfully. [Stage 7.1 verification report](docs/stage_07_1_report.md).
+
 ## Generate and verify the dataset
 
 Run these commands from the repository root after setup:

@@ -135,3 +135,16 @@ See the [Stage 6 verification report](stage_06_report.md).
 | AEVYX-S7-013 to 016 | The 32-slot gate blocked migration and the embedding bridge. Verified the Windows regression and preserved the raw gate outputs. |
 
 See the [Stage 7 verification report](stage_07_report.md) for measured argmax gates and completion status.
+
+## Stage 7.1 recovery
+
+| Experiment | Evidence |
+| --- | --- |
+| AEVYX-S7R-001 to 002 | Verified the previous 48 fingerprints, captured 79 total and sampled host and guest resources. |
+| AEVYX-S7R-003 to 004 | Identified the buffered rotation-key export peak and recovered a verified 1.6.1 separate-process signed comparison with direct file I/O. |
+| AEVYX-S7R-005 to 006 | Added exact-rational model bounds and evaluated 28 strict native comparisons plus four equality probes. Scale 1024 improved the tested signs and narrowed signed range. |
+| AEVYX-S7R-007 | The depth-16 cubic correction failed verification. A secure depth-18 eight-slot trial passed the two indicator targets. |
+| AEVYX-S7R-008 to 010 | Screened idealized tournaments and pairwise dominance without simulator noise. These are mathematical results. |
+| AEVYX-S7R-011 to 015 | The natural 32-slot attempt stopped on guest memory. Public vocabulary, integration, embedding and refresh gates stayed open. |
+
+See the [Stage 7.1 verification report](stage_07_1_report.md) for native selector and integration status.

@@ -17,8 +17,23 @@ from aevyx.crypto.openfhe_backend.context import (
 )
 
 
-def run(mode, slots, alternate, report, compact, fixture=None, sharpen=False):
+def run(
+    mode,
+    slots,
+    alternate,
+    report,
+    compact,
+    fixture=None,
+    sharpen=False,
+    *,
+    ckks_override=None,
+    pin=PIN,
+    ring_limit=None,
+    progress=None,
+):
     def phase(name, call):
+        if progress is not None:
+            progress(name)
         print(name, flush=True)
         started = perf_counter()
         result = call()
@@ -96,6 +111,8 @@ def run(mode, slots, alternate, report, compact, fixture=None, sharpen=False):
     else:
         scale_bits, first_bits = 50, 60
     digits = 2 if mode == "switch" else 4 if compact and slots == 32 else 3
+    if ckks_override is not None:
+        depth, scale_bits, first_bits, digits = ckks_override
     report.update(
         depth=depth,
         scale_bits=scale_bits,
@@ -105,11 +122,15 @@ def run(mode, slots, alternate, report, compact, fixture=None, sharpen=False):
     fhe, cc = phase(
         "context",
         lambda: context(
-            slots, depth, mode != "ckks", scale_bits, first_bits, digits=digits
+            slots, depth, mode != "ckks", scale_bits, first_bits, digits=digits, pin=pin
         ),
     )
     report["ring"] = cc.GetRingDimension()
     print(f"CKKS ring dimension: {report['ring']}", flush=True)
+    if ring_limit is not None and report["ring"] > ring_limit:
+        raise RuntimeError(
+            f"Secure native ring {report['ring']} exceeds candidate limit {ring_limit}"
+        )
     keys = phase("ckks_keygen", cc.KeyGen)
 
     def encrypt(values):
@@ -198,6 +219,8 @@ def run(mode, slots, alternate, report, compact, fixture=None, sharpen=False):
 
         indicator = phase("indicator_sharpening", sharpen_indicator)
         report["raw_indicator_level"] = raw.GetLevel()
+    report["output_level"] = indicator.GetLevel()
+    report["output_noise_scale_degree"] = indicator.GetNoiseScaleDeg()
     onehot = phase("verify_indicator", lambda: decode(indicator, slots))
     if not all(isfinite(x) for x in onehot):
         raise ValueError("Non-finite argmax indicator")

@@ -15,3 +15,5 @@ The secure standard comparison selected ring dimension 65536. The FHEW context r
 Sources: [Pinned wheel](https://pypi.org/project/openfhe/1.5.1.0.24.4/) and [release-matched Python example](https://github.com/openfheorg/openfhe-python/blob/v1.5.1.0/examples/pke/scheme-switching.py).
 
 The alternate Ubuntu 24.04 wheel 1.6.1.0.24.4 was inspected in a second isolated environment. The measured 1.5.1 profile remains pinned. The newer wheel exposed CKKS switching-state setters, BinFHE context and bootstrapping-key deserializers, and a bootstrapping key-map getter. This API inventory is evidence of a possible public transport path. It alone does not verify reconstruction or inference. [OpenFHE Python 1.6.1 bindings](https://github.com/openfheorg/openfhe-python/tree/v1.6.1.0/src/lib).
+
+See the [Stage 7.1 numerical analysis](selection_precision.md) for the follow-up experiments.

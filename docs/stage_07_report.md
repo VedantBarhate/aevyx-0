@@ -66,3 +66,5 @@ runs/stage_07/environment/openfhe-1.6/bin/python -m experiments.crypto.openfhe_p
 ```
 
 The WSL-native retry stopped during public export after 161.49 s at 6,891,765,760 bytes sampled RSS (6.42 GiB) when the guest memory reserve was crossed. Neither attempt reached evaluator reconstruction. The public-only boundary was implemented as a prototype and remains unverified at runtime. Both resource stops are recorded under `runs/stage_07/public_roundtrip`.
+
+See the [Stage 7.1 recovery report](stage_07_1_report.md) for the follow-up experiments.

@@ -9,3 +9,5 @@ OpenFHE and TenSEAL ciphertexts belong to different native formats and key conte
 See the [pinned Python example](https://github.com/openfheorg/openfhe-python/blob/v1.5.1.0/examples/pke/scheme-switching.py) and [pinned C++ serialization example](https://github.com/openfheorg/openfhe-development/blob/v1.5.1/src/pke/examples/scheme-switching-serial.cpp).
 
 The secure bootstrap feasibility test follows the release-matched CKKS API with native security selection and sparse packing. A refresh restores levels within its own compatible OpenFHE context. It cannot refresh a TenSEAL ciphertext. [OpenFHE CKKS bootstrap example](https://github.com/openfheorg/openfhe-python/blob/v1.5.1.0/examples/pke/simple-ckks-bootstrapping.py).
+
+See the [Stage 7.1 public evaluator verification](public_evaluator_verification.md) for the follow-up experiments.

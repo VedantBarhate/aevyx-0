@@ -15,3 +15,5 @@ The client owns the prompt, history, embeddings, positions, decrypted logits, to
 ## Stage 7 OpenFHE laboratory
 
 The trusted laboratory owns both CKKS and FHEW secret keys and decrypts final outputs for verification. OpenFHE evaluation takes ciphertexts, a public key where required, and evaluation material including multiplication, rotation, switching, and FHEW bootstrapping keys. These keys enable operations across schemes. A public-only deployment needs explicit serialization and process separation for the complete set and must exclude both secret-key types. The current laboratory results use one trusted process. [Stage 7 scheme-switching notes](scheme_switching.md).
+
+The verified Stage 7.1 two-value comparison confines both secret keys to trusted processes and restores allowlisted public material in a fresh evaluator after key generation exits. The expected comparison output stays with the trusted verifier. The archive is specific to the local lab and assumes an honest-but-curious process on the same host. [Public evaluator verification](public_evaluator_verification.md).

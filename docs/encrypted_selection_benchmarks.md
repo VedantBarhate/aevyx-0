@@ -50,3 +50,5 @@ The 32-slot BOS-highest/EOS probe reached the BOS mask and native argmax. The su
 For the two-, four-, and eight-slot standard profiles, packed inputs serialized to 9,440,781, 9,965,183, and 10,489,593 bytes respectively. Indicator ciphertexts serialized to 3,148,661, 3,148,709, and 3,148,765 bytes. Their OpenFHE output levels were 12, 13, and 14. Those values are levels consumed within each profile. They do not use TenSEAL's remaining-chain indexing.
 
 The OpenFHE 1.6.1 separate-process prototype did not reach evaluator reconstruction. Its WSL-native retry stopped during public evaluation-key export at 161.49 s and 6.42 GiB sampled process RSS. Full public archive size and separate evaluator latency are unavailable.
+
+See the [Stage 7.1 resource feasibility](resource_feasibility.md) for the follow-up experiments.
