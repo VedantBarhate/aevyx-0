@@ -18,6 +18,27 @@ MAX_PACKET = 8 * 1024**2
 MAX_JSON = 2 * 1024**2
 
 
+class _Meter:
+    """Count bytes actually read and written on one pipe."""
+
+    def __init__(self, stream):
+        self.stream = stream
+        self.count = 0
+
+    def write(self, value):
+        count = self.stream.write(value)
+        self.count += count
+        return count
+
+    def read(self, length):
+        value = self.stream.read(length)
+        self.count += len(value)
+        return value
+
+    def flush(self):
+        self.stream.flush()
+
+
 def write(stream, value: bytes, limit: int) -> None:
     """Write a header and a payload without concatenating them."""
     if not 1 <= len(value) <= limit:
@@ -67,13 +88,17 @@ class Session:
     def __init__(self, client, model_identity: str, *, timeout: float = 180) -> None:
         self.timeout = timeout
         self.session = client.session
+        self.profile = client.profile.name
         self.process = subprocess.Popen(
-            [sys.executable, "-m", "aevyx.crypto.worker"],
+            [sys.executable, "-m", "aevyx.crypto.worker", str(client.profile.threads)],
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
         )
         self.pool = ThreadPoolExecutor(max_workers=1)
         self.peak = {}
+        self.tx, self.rx = _Meter(self.process.stdin), _Meter(self.process.stdout)
+        self.receipts = []
+        self.memory_samples = {}
         start = perf_counter()
         try:
             public = client.export_public()
@@ -82,7 +107,7 @@ class Session:
             def initialize():
                 start_write = perf_counter()
                 write_json(
-                    self.process.stdin,
+                    self.tx,
                     dict(
                         version=1,
                         profile=client.profile.name,
@@ -90,11 +115,11 @@ class Session:
                         model=model_identity,
                     ),
                 )
-                write(self.process.stdin, public, MAX_KEY)
-                self.process.stdin.flush()
+                write(self.tx, public, MAX_KEY)
+                self.tx.flush()
                 transfer_seconds = perf_counter() - start_write
                 return read_json(
-                    self.process.stdout,
+                    self.rx,
                     {
                         "version",
                         "has_secret",
@@ -116,6 +141,8 @@ class Session:
                 public_bytes=len(public),
                 export_seconds=exported - start,
                 transfer_and_worker_seconds=perf_counter() - exported,
+                sent_bytes=self.tx.count,
+                received_bytes=self.rx.count,
             )
         except BaseException:
             self.close()
@@ -132,6 +159,10 @@ class Session:
         while True:
             try:
                 return future.result(timeout=0.2)
+            except KeyboardInterrupt:
+                if self.process.poll() is None:
+                    self.process.kill()
+                raise
             except TimeoutError:
                 if future.done():
                     return future.result()
@@ -139,15 +170,19 @@ class Session:
                     try:
                         client = psutil.Process().memory_info().rss
                         worker = psutil.Process(self.process.pid).memory_info().rss
-                    except psutil.NoSuchProcess:
-                        continue
-                    for key, used in dict(
-                        client=client, worker=worker, combined=client + worker
-                    ).items():
-                        self.peak[key] = max(used, self.peak.get(key, 0))
-                    if client + worker > 8 * 1024**3:
-                        self.process.kill()
-                        raise MemoryError("Combined CKKS working set exceeded 8 GiB")
+                    except psutil.Error:
+                        pass
+                    else:
+                        for key, used in dict(
+                            client=client, worker=worker, combined=client + worker
+                        ).items():
+                            self.peak[key] = max(used, self.peak.get(key, 0))
+                            self.memory_samples[key] = used
+                        if client + worker > 8 * 1024**3:
+                            self.process.kill()
+                            raise MemoryError(
+                                "Combined CKKS working set exceeded 8 GiB"
+                            )
                 if perf_counter() - start > self.timeout:
                     self.process.kill()
                     raise TimeoutError("Public evaluator timed out")
@@ -159,19 +194,58 @@ class Session:
         request = uuid4().hex
 
         def exchange():
+            def worker_cpu():
+                try:
+                    import psutil
+                except ImportError:
+                    return None
+                try:
+                    value = psutil.Process(self.process.pid).cpu_times()
+                    return value.user + value.system
+                except (psutil.Error, OSError):
+                    return None
+
+            cpu_before = worker_cpu()
+            sent, received = self.tx.count, self.rx.count
+            started = perf_counter()
             write_json(
-                self.process.stdin,
+                self.tx,
                 dict(request=request, session=self.session, context=len(rows)),
             )
             for packet in rows:
-                write(self.process.stdin, packet.encode(), MAX_PACKET)
-            self.process.stdin.flush()
-            meta = read_json(self.process.stdout, {"request", "trace", "error"})
-            if meta["request"] != request:
+                write(self.tx, packet.encode(), MAX_PACKET)
+            self.tx.flush()
+            sent_at = perf_counter()
+            meta = read_json(self.rx, {"request", "trace", "error"})
+            if meta["request"] != request or not isinstance(meta["trace"], list):
                 raise ValueError("Evaluator request identity mismatch")
             if meta["error"] is not None:
                 raise EncryptedOperationError(meta["error"], meta["trace"])
-            return Packet.decode(read(self.process.stdout, MAX_PACKET)), meta["trace"]
+            diagnostics_bytes = self.rx.count - received
+            packet = Packet.decode(read(self.rx, MAX_PACKET))
+            if (
+                packet.session != self.session
+                or packet.profile != self.profile
+                or packet.length != 32
+            ):
+                raise ValueError("Evaluator ciphertext membership or width mismatch")
+            cpu_after = worker_cpu()
+            self.receipts.append(
+                dict(
+                    request=request,
+                    sent_bytes=self.tx.count - sent,
+                    received_bytes=self.rx.count - received,
+                    diagnostics_bytes=diagnostics_bytes,
+                    send_seconds=sent_at - started,
+                    worker_cpu_seconds=(
+                        cpu_after - cpu_before
+                        if cpu_before is not None and cpu_after is not None
+                        else None
+                    ),
+                    resident_sample=dict(self.memory_samples),
+                )
+            )
+            return packet, meta["trace"]
 
         return self._call(exchange)
 

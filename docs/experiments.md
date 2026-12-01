@@ -103,3 +103,20 @@ See the [Stage 4 verification report](stage_04_report.md) for timings, errors, m
 | AEVYX-S5-014 | Verified test evidence, benchmark results, and frozen Stage 5 output artifacts. |
 
 See the [Stage 5 verification report](stage_05_report.md) for per-fixture accuracy, the full native operation trace, and benchmark limitations.
+
+## Stage 6 experiments
+
+| Experiment | Measured result |
+| --- | --- |
+| AEVYX-S6-001 | Verified 22 preserved SHA-256 fingerprints and recorded host and runtime versions. |
+| AEVYX-S6-002 to 003 | Tested trusted-client state and decoding, and cross-checked NumPy and PyTorch Float64 continuations across 7 public prompts. |
+| AEVYX-S6-004 to 005 | A single public worker processed three encrypted predictions in the separate smoke session, producing `the`. |
+| AEVYX-S6-006 to 007 | Verified 15→16→16→16 context sizes and natural EOS ID 31. |
+| AEVYX-S6-008 | Observed 7/7 exact trajectories and 21/21 local greedy agreement. Maximum logit error 0.000975. |
+| AEVYX-S6-009 to 010 | Measured 1.19 warm visible characters/min in the baseline and compared native thread counts 1, 2, and 4 in matched sessions. |
+| AEVYX-S6-011 | Float64 reassociation maximum error 7.11e-15 over 32 cases. |
+| AEVYX-S6-012 | Sliding projection reuse had error up to 0.138 without position correction and 4.44e-16 with correction. Considered alternate carriers. |
+| AEVYX-S6-013 | Retained the Stage 5 graph and two-thread profile. The short-window thread study does not establish a full-window speedup. |
+| AEVYX-S6-014 | See the verification report for regression, native integration, and outstanding research limits. |
+
+See the [Stage 6 verification report](stage_06_report.md).

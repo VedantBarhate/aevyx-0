@@ -1,3 +1,6 @@
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-markers = ["crypto: native TenSEAL tests with a shared CKKS context"]
+markers = [
+    "crypto: native TenSEAL tests with a shared CKKS context",
+    "generation_native: explicit real multi-step encrypted generation test",
+]

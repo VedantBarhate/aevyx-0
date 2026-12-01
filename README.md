@@ -59,6 +59,24 @@ The selected Stage 5 profile is `extended_precision`. Stage 5's fixed-width row 
 
 The evaluator receives encrypted rows and public decoder weights. The visible number of rows reveals the context length. The demo stops after one prediction. See the [Stage 5 verification report](docs/stage_05_report.md) and the [encrypted architecture](docs/encrypted_architecture.md).
 
+## Stage 6 encrypted generation
+
+A trusted client now maintains the token history and streams generated characters. It rebuilds the latest context with positions starting at zero, encrypts it afresh, and sends the encrypted rows to one persistent evaluator. The evaluator loads the public decoder and evaluation keys once. The client decrypts the returned logits and selects the next token locally.
+
+From the repository root, install the optional crypto requirements with `python -m pip install -r requirements-crypto.txt`. If TenSEAL is already installed in the repository-local `.crypto-deps` directory, set `$env:PYTHONPATH = (Resolve-Path .crypto-deps).Path` in PowerShell. The Stage 5 split archives under `runs/stage_05/weights` are required.
+
+```powershell
+python -m scripts.encrypted_generate --prompt "the sky is" --max-new-tokens 5 --strategy greedy --verify-reference
+python -m scripts.encrypted_generate --max-new-tokens 3 --verify-reference --verbose
+python -m scripts.encrypted_generate --prompt "the cat" --max-new-tokens 3 --strategy sample --temperature 0.8 --top-k 5 --seed 42
+```
+
+Greedy decoding is the default. Sampling also supports `--top-p`. `--verify-reference` runs an independent Float64 reference locally. The verified encrypted empty-prompt smoke run streamed `the` in three predictions. The evaluator can observe context lengths, traffic sizes and timing. The demonstration assumes a trusted client and an honest-but-curious local evaluator.
+
+Across the frozen public suite, the baseline averaged 1.19 visible characters per minute after a 40.5 s setup. Full-context steps had a median latency of 62.1 s.
+
+See the [Stage 6 verification report](docs/stage_06_report.md), [generation architecture](docs/encrypted_generation.md), and [measured latency and throughput](docs/encrypted_generation_benchmarks.md).
+
 ## Generate and verify the dataset
 
 Run these commands from the repository root after setup:

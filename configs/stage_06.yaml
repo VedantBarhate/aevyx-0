@@ -1,0 +1,13 @@
+profile: extended_precision
+max_context_length: 16
+max_new_tokens: 5
+generation_strategy: greedy
+stop_on_eos: true
+exclude_bos: true
+seed: 42
+native_threads: 2
+stream_output: true
+verify_reference: false
+reuse_public_context: true
+fresh_context_encryption: true
+request_timeout: 180

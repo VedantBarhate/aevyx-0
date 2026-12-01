@@ -2,6 +2,7 @@
 
 import os
 import sys
+from dataclasses import replace
 from time import perf_counter
 
 from aevyx.crypto.encrypted_model import EncryptedAevyxModel, EncryptedOperationError
@@ -36,7 +37,10 @@ def main() -> None:
     start = perf_counter()
     weights = load_bundle("evaluator", identity=init["model"])
     loaded = perf_counter()
-    evaluator = Evaluator(profiles()[init["profile"]], init["session"], public)
+    profile = profiles()[init["profile"]]
+    if len(sys.argv) == 2:
+        profile = replace(profile, threads=int(sys.argv[1]))
+    evaluator = Evaluator(profile, init["session"], public)
     del public
     model = EncryptedAevyxModel(evaluator, weights)
     write_json(
@@ -78,6 +82,9 @@ def main() -> None:
                 stdout, dict(request=request["request"], trace=trace, error=None)
             )
             write(stdout, packet.encode(), MAX_PACKET)
+            del packet, trace
+        finally:
+            del packets
         stdout.flush()
 
 
