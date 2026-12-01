@@ -160,3 +160,7 @@ See the [Stage 7.1 verification report](stage_07_1_report.md) for native selecto
 | S7.2-008 | Native two-round tournament finished and produced the wrong ID on the close-margin fixture. |
 
 See the [Stage 7.2 verification report](stage_07_2_report.md) for the benchmarks, rank-count experiment and gated integration.
+
+## Stage 7.3 integer-domain selection
+
+Native OpenFHE tournament gates passed at 2, 4, 8, 16 and 31 candidates. An independent public-only 31-candidate run verified token, score, one-hot and EOS on the BOS-highest fixture. The plaintext format matrix covers all 47 frozen fixtures. Separate experiments measure CKKS-to-LWE switching, encrypted digit conversion and small native fixed-point arithmetic. [Stage 7.3 report](stage_07_3_report.md) and [integer selection benchmarks](integer_selection_benchmarks.md).

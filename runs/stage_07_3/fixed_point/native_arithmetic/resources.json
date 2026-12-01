@@ -1,0 +1,15 @@
+{
+  "pid": 918,
+  "seconds": 26.71306619500001,
+  "peak_bytes": 993759232,
+  "phase_peak_bytes": {
+    "startup": 8912896,
+    "arithmetic-keygen": 984715264,
+    "word-addition": 993759232,
+    "word-multiplication-and-rescale": 993759232,
+    "word-verify": 0
+  },
+  "guest_available_min_bytes": 6346264576,
+  "swap_peak_bytes": 0,
+  "completed": true
+}

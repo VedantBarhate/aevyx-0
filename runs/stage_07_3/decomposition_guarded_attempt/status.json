@@ -1,0 +1,15 @@
+{
+  "active_phase": "decomposition-keys",
+  "elapsed_seconds": 30.334973977999997,
+  "child_peak_bytes": 3125407744,
+  "tree_peak_bytes": 3125407744,
+  "guest_min_bytes": 4327043072,
+  "host_min_bytes": 10485760,
+  "swap_peak_bytes": 0,
+  "temporary_bytes": 18,
+  "stop_reason": "host memory reserve",
+  "phase_peaks": {
+    "startup": 8912896,
+    "decomposition-keys": 3125407744
+  }
+}

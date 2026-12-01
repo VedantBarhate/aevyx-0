@@ -1,0 +1,4 @@
+{
+  "completed": false,
+  "error": "decomposition stopped on host memory reserve at decomposition-keys after 30.33 s; RSS 3125407744; guest available 4327043072; phase RSS {'startup': 8912896, 'decomposition-keys': 3125407744}; public bytes {}"
+}

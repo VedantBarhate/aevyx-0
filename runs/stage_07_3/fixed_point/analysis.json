@@ -1,0 +1,1546 @@
+{
+  "formats": [
+    {
+      "width": 16,
+      "fractional": 8,
+      "score_enclosure": false,
+      "difference_enclosure": false,
+      "groups": {
+        "natural": {
+          "total": 31,
+          "overflow": 0,
+          "agrees": 31,
+          "ties": 0,
+          "max_error": 0.0019521255536694149,
+          "mae": 0.0009405918761885271
+        },
+        "synthetic": {
+          "total": 10,
+          "overflow": 0,
+          "agrees": 10,
+          "ties": 2,
+          "max_error": 0,
+          "mae": 0.0
+        },
+        "stress": {
+          "total": 6,
+          "overflow": 0,
+          "agrees": 4,
+          "ties": 2,
+          "max_error": 9.999999999976694e-05,
+          "mae": 1.0143229166638863e-06
+        }
+      }
+    },
+    {
+      "width": 16,
+      "fractional": 12,
+      "score_enclosure": false,
+      "difference_enclosure": false,
+      "groups": {
+        "natural": {
+          "total": 31,
+          "overflow": 31,
+          "agrees": 0,
+          "ties": 0,
+          "max_error": 0,
+          "mae": null
+        },
+        "synthetic": {
+          "total": 10,
+          "overflow": 10,
+          "agrees": 0,
+          "ties": 0,
+          "max_error": 0,
+          "mae": null
+        },
+        "stress": {
+          "total": 6,
+          "overflow": 6,
+          "agrees": 0,
+          "ties": 0,
+          "max_error": 0,
+          "mae": null
+        }
+      }
+    },
+    {
+      "width": 16,
+      "fractional": 16,
+      "score_enclosure": false,
+      "difference_enclosure": false,
+      "groups": {
+        "natural": {
+          "total": 31,
+          "overflow": 31,
+          "agrees": 0,
+          "ties": 0,
+          "max_error": 0,
+          "mae": null
+        },
+        "synthetic": {
+          "total": 10,
+          "overflow": 10,
+          "agrees": 0,
+          "ties": 0,
+          "max_error": 0,
+          "mae": null
+        },
+        "stress": {
+          "total": 6,
+          "overflow": 6,
+          "agrees": 0,
+          "ties": 0,
+          "max_error": 0,
+          "mae": null
+        }
+      }
+    },
+    {
+      "width": 16,
+      "fractional": 20,
+      "score_enclosure": false,
+      "difference_enclosure": false,
+      "groups": {
+        "natural": {
+          "total": 31,
+          "overflow": 31,
+          "agrees": 0,
+          "ties": 0,
+          "max_error": 0,
+          "mae": null
+        },
+        "synthetic": {
+          "total": 10,
+          "overflow": 10,
+          "agrees": 0,
+          "ties": 0,
+          "max_error": 0,
+          "mae": null
+        },
+        "stress": {
+          "total": 6,
+          "overflow": 6,
+          "agrees": 0,
+          "ties": 0,
+          "max_error": 0,
+          "mae": null
+        }
+      }
+    },
+    {
+      "width": 24,
+      "fractional": 8,
+      "score_enclosure": true,
+      "difference_enclosure": true,
+      "groups": {
+        "natural": {
+          "total": 31,
+          "overflow": 0,
+          "agrees": 31,
+          "ties": 0,
+          "max_error": 0.0019521255536694149,
+          "mae": 0.0009405918761885271
+        },
+        "synthetic": {
+          "total": 10,
+          "overflow": 0,
+          "agrees": 10,
+          "ties": 2,
+          "max_error": 0,
+          "mae": 0.0
+        },
+        "stress": {
+          "total": 6,
+          "overflow": 0,
+          "agrees": 4,
+          "ties": 2,
+          "max_error": 9.999999999976694e-05,
+          "mae": 1.0143229166638863e-06
+        }
+      }
+    },
+    {
+      "width": 24,
+      "fractional": 12,
+      "score_enclosure": false,
+      "difference_enclosure": false,
+      "groups": {
+        "natural": {
+          "total": 31,
+          "overflow": 0,
+          "agrees": 31,
+          "ties": 0,
+          "max_error": 0.00012204550449901319,
+          "mae": 6.210536633055697e-05
+        },
+        "synthetic": {
+          "total": 10,
+          "overflow": 0,
+          "agrees": 10,
+          "ties": 2,
+          "max_error": 0,
+          "mae": 0.0
+        },
+        "stress": {
+          "total": 6,
+          "overflow": 0,
+          "agrees": 4,
+          "ties": 2,
+          "max_error": 9.999999999976694e-05,
+          "mae": 1.0143229166638863e-06
+        }
+      }
+    },
+    {
+      "width": 24,
+      "fractional": 16,
+      "score_enclosure": false,
+      "difference_enclosure": false,
+      "groups": {
+        "natural": {
+          "total": 31,
+          "overflow": 0,
+          "agrees": 31,
+          "ties": 0,
+          "max_error": 7.627224102968455e-06,
+          "mae": 3.7672053720603703e-06
+        },
+        "synthetic": {
+          "total": 10,
+          "overflow": 0,
+          "agrees": 10,
+          "ties": 2,
+          "max_error": 0,
+          "mae": 0.0
+        },
+        "stress": {
+          "total": 6,
+          "overflow": 0,
+          "agrees": 5,
+          "ties": 1,
+          "max_error": 6.811523437733058e-06,
+          "mae": 5.212910970016823e-08
+        }
+      }
+    },
+    {
+      "width": 24,
+      "fractional": 20,
+      "score_enclosure": false,
+      "difference_enclosure": false,
+      "groups": {
+        "natural": {
+          "total": 31,
+          "overflow": 31,
+          "agrees": 0,
+          "ties": 0,
+          "max_error": 0,
+          "mae": null
+        },
+        "synthetic": {
+          "total": 10,
+          "overflow": 10,
+          "agrees": 0,
+          "ties": 0,
+          "max_error": 0,
+          "mae": null
+        },
+        "stress": {
+          "total": 6,
+          "overflow": 6,
+          "agrees": 0,
+          "ties": 0,
+          "max_error": 0,
+          "mae": null
+        }
+      }
+    },
+    {
+      "width": 32,
+      "fractional": 8,
+      "score_enclosure": true,
+      "difference_enclosure": true,
+      "groups": {
+        "natural": {
+          "total": 31,
+          "overflow": 0,
+          "agrees": 31,
+          "ties": 0,
+          "max_error": 0.0019521255536694149,
+          "mae": 0.0009405918761885271
+        },
+        "synthetic": {
+          "total": 10,
+          "overflow": 0,
+          "agrees": 10,
+          "ties": 2,
+          "max_error": 0,
+          "mae": 0.0
+        },
+        "stress": {
+          "total": 6,
+          "overflow": 0,
+          "agrees": 4,
+          "ties": 2,
+          "max_error": 9.999999999976694e-05,
+          "mae": 1.0143229166638863e-06
+        }
+      }
+    },
+    {
+      "width": 32,
+      "fractional": 12,
+      "score_enclosure": true,
+      "difference_enclosure": true,
+      "groups": {
+        "natural": {
+          "total": 31,
+          "overflow": 0,
+          "agrees": 31,
+          "ties": 0,
+          "max_error": 0.00012204550449901319,
+          "mae": 6.210536633055697e-05
+        },
+        "synthetic": {
+          "total": 10,
+          "overflow": 0,
+          "agrees": 10,
+          "ties": 2,
+          "max_error": 0,
+          "mae": 0.0
+        },
+        "stress": {
+          "total": 6,
+          "overflow": 0,
+          "agrees": 4,
+          "ties": 2,
+          "max_error": 9.999999999976694e-05,
+          "mae": 1.0143229166638863e-06
+        }
+      }
+    },
+    {
+      "width": 32,
+      "fractional": 16,
+      "score_enclosure": true,
+      "difference_enclosure": true,
+      "groups": {
+        "natural": {
+          "total": 31,
+          "overflow": 0,
+          "agrees": 31,
+          "ties": 0,
+          "max_error": 7.627224102968455e-06,
+          "mae": 3.7672053720603703e-06
+        },
+        "synthetic": {
+          "total": 10,
+          "overflow": 0,
+          "agrees": 10,
+          "ties": 2,
+          "max_error": 0,
+          "mae": 0.0
+        },
+        "stress": {
+          "total": 6,
+          "overflow": 0,
+          "agrees": 5,
+          "ties": 1,
+          "max_error": 6.811523437733058e-06,
+          "mae": 5.212910970016823e-08
+        }
+      }
+    },
+    {
+      "width": 32,
+      "fractional": 20,
+      "score_enclosure": false,
+      "difference_enclosure": false,
+      "groups": {
+        "natural": {
+          "total": 31,
+          "overflow": 0,
+          "agrees": 31,
+          "ties": 0,
+          "max_error": 4.748779485197474e-07,
+          "mae": 2.4406500780933414e-07
+        },
+        "synthetic": {
+          "total": 10,
+          "overflow": 0,
+          "agrees": 10,
+          "ties": 2,
+          "max_error": 0,
+          "mae": 0.0
+        },
+        "stress": {
+          "total": 6,
+          "overflow": 0,
+          "agrees": 6,
+          "ties": 0,
+          "max_error": 2.899169917469635e-07,
+          "mae": 2.4585723873427057e-09
+        }
+      }
+    },
+    {
+      "width": 40,
+      "fractional": 8,
+      "score_enclosure": true,
+      "difference_enclosure": true,
+      "groups": {
+        "natural": {
+          "total": 31,
+          "overflow": 0,
+          "agrees": 31,
+          "ties": 0,
+          "max_error": 0.0019521255536694149,
+          "mae": 0.0009405918761885271
+        },
+        "synthetic": {
+          "total": 10,
+          "overflow": 0,
+          "agrees": 10,
+          "ties": 2,
+          "max_error": 0,
+          "mae": 0.0
+        },
+        "stress": {
+          "total": 6,
+          "overflow": 0,
+          "agrees": 4,
+          "ties": 2,
+          "max_error": 9.999999999976694e-05,
+          "mae": 1.0143229166638863e-06
+        }
+      }
+    },
+    {
+      "width": 40,
+      "fractional": 12,
+      "score_enclosure": true,
+      "difference_enclosure": true,
+      "groups": {
+        "natural": {
+          "total": 31,
+          "overflow": 0,
+          "agrees": 31,
+          "ties": 0,
+          "max_error": 0.00012204550449901319,
+          "mae": 6.210536633055697e-05
+        },
+        "synthetic": {
+          "total": 10,
+          "overflow": 0,
+          "agrees": 10,
+          "ties": 2,
+          "max_error": 0,
+          "mae": 0.0
+        },
+        "stress": {
+          "total": 6,
+          "overflow": 0,
+          "agrees": 4,
+          "ties": 2,
+          "max_error": 9.999999999976694e-05,
+          "mae": 1.0143229166638863e-06
+        }
+      }
+    },
+    {
+      "width": 40,
+      "fractional": 16,
+      "score_enclosure": true,
+      "difference_enclosure": true,
+      "groups": {
+        "natural": {
+          "total": 31,
+          "overflow": 0,
+          "agrees": 31,
+          "ties": 0,
+          "max_error": 7.627224102968455e-06,
+          "mae": 3.7672053720603703e-06
+        },
+        "synthetic": {
+          "total": 10,
+          "overflow": 0,
+          "agrees": 10,
+          "ties": 2,
+          "max_error": 0,
+          "mae": 0.0
+        },
+        "stress": {
+          "total": 6,
+          "overflow": 0,
+          "agrees": 5,
+          "ties": 1,
+          "max_error": 6.811523437733058e-06,
+          "mae": 5.212910970016823e-08
+        }
+      }
+    },
+    {
+      "width": 40,
+      "fractional": 20,
+      "score_enclosure": true,
+      "difference_enclosure": true,
+      "groups": {
+        "natural": {
+          "total": 31,
+          "overflow": 0,
+          "agrees": 31,
+          "ties": 0,
+          "max_error": 4.748779485197474e-07,
+          "mae": 2.4406500780933414e-07
+        },
+        "synthetic": {
+          "total": 10,
+          "overflow": 0,
+          "agrees": 10,
+          "ties": 2,
+          "max_error": 0,
+          "mae": 0.0
+        },
+        "stress": {
+          "total": 6,
+          "overflow": 0,
+          "agrees": 6,
+          "ties": 0,
+          "max_error": 2.899169917469635e-07,
+          "mae": 2.4585723873427057e-09
+        }
+      }
+    },
+    {
+      "width": 48,
+      "fractional": 8,
+      "score_enclosure": true,
+      "difference_enclosure": true,
+      "groups": {
+        "natural": {
+          "total": 31,
+          "overflow": 0,
+          "agrees": 31,
+          "ties": 0,
+          "max_error": 0.0019521255536694149,
+          "mae": 0.0009405918761885271
+        },
+        "synthetic": {
+          "total": 10,
+          "overflow": 0,
+          "agrees": 10,
+          "ties": 2,
+          "max_error": 0,
+          "mae": 0.0
+        },
+        "stress": {
+          "total": 6,
+          "overflow": 0,
+          "agrees": 4,
+          "ties": 2,
+          "max_error": 9.999999999976694e-05,
+          "mae": 1.0143229166638863e-06
+        }
+      }
+    },
+    {
+      "width": 48,
+      "fractional": 12,
+      "score_enclosure": true,
+      "difference_enclosure": true,
+      "groups": {
+        "natural": {
+          "total": 31,
+          "overflow": 0,
+          "agrees": 31,
+          "ties": 0,
+          "max_error": 0.00012204550449901319,
+          "mae": 6.210536633055697e-05
+        },
+        "synthetic": {
+          "total": 10,
+          "overflow": 0,
+          "agrees": 10,
+          "ties": 2,
+          "max_error": 0,
+          "mae": 0.0
+        },
+        "stress": {
+          "total": 6,
+          "overflow": 0,
+          "agrees": 4,
+          "ties": 2,
+          "max_error": 9.999999999976694e-05,
+          "mae": 1.0143229166638863e-06
+        }
+      }
+    },
+    {
+      "width": 48,
+      "fractional": 16,
+      "score_enclosure": true,
+      "difference_enclosure": true,
+      "groups": {
+        "natural": {
+          "total": 31,
+          "overflow": 0,
+          "agrees": 31,
+          "ties": 0,
+          "max_error": 7.627224102968455e-06,
+          "mae": 3.7672053720603703e-06
+        },
+        "synthetic": {
+          "total": 10,
+          "overflow": 0,
+          "agrees": 10,
+          "ties": 2,
+          "max_error": 0,
+          "mae": 0.0
+        },
+        "stress": {
+          "total": 6,
+          "overflow": 0,
+          "agrees": 5,
+          "ties": 1,
+          "max_error": 6.811523437733058e-06,
+          "mae": 5.212910970016823e-08
+        }
+      }
+    },
+    {
+      "width": 48,
+      "fractional": 20,
+      "score_enclosure": true,
+      "difference_enclosure": true,
+      "groups": {
+        "natural": {
+          "total": 31,
+          "overflow": 0,
+          "agrees": 31,
+          "ties": 0,
+          "max_error": 4.748779485197474e-07,
+          "mae": 2.4406500780933414e-07
+        },
+        "synthetic": {
+          "total": 10,
+          "overflow": 0,
+          "agrees": 10,
+          "ties": 2,
+          "max_error": 0,
+          "mae": 0.0
+        },
+        "stress": {
+          "total": 6,
+          "overflow": 0,
+          "agrees": 6,
+          "ties": 0,
+          "max_error": 2.899169917469635e-07,
+          "mae": 2.4585723873427057e-09
+        }
+      }
+    }
+  ],
+  "fallback": [
+    {
+      "fractional": 8,
+      "rows": [
+        {
+          "fixture": "stage_05/1-58/0",
+          "winner": 19,
+          "reference": 19,
+          "max_error": 0.10661602473769172,
+          "accumulator_bits": 21
+        },
+        {
+          "fixture": "stage_05/4-355/0",
+          "winner": 26,
+          "reference": 26,
+          "max_error": 0.29394794989978124,
+          "accumulator_bits": 22
+        },
+        {
+          "fixture": "stage_05/4-302/0",
+          "winner": 4,
+          "reference": 4,
+          "max_error": 0.10051333064694656,
+          "accumulator_bits": 20
+        },
+        {
+          "fixture": "stage_05/8-382/0",
+          "winner": 3,
+          "reference": 3,
+          "max_error": 0.1287353168232812,
+          "accumulator_bits": 21
+        },
+        {
+          "fixture": "stage_05/8-489/0",
+          "winner": 4,
+          "reference": 4,
+          "max_error": 0.07549681974536071,
+          "accumulator_bits": 20
+        },
+        {
+          "fixture": "stage_05/8-89/0",
+          "winner": 17,
+          "reference": 4,
+          "max_error": 0.097509951414267,
+          "accumulator_bits": 21
+        },
+        {
+          "fixture": "stage_05/12-404/0",
+          "winner": 0,
+          "reference": 0,
+          "max_error": 0.395961993128644,
+          "accumulator_bits": 21
+        },
+        {
+          "fixture": "stage_05/12-418/0",
+          "winner": 3,
+          "reference": 3,
+          "max_error": 0.14245440608301507,
+          "accumulator_bits": 21
+        },
+        {
+          "fixture": "stage_05/12-177/0",
+          "winner": 14,
+          "reference": 14,
+          "max_error": 0.10355199482486377,
+          "accumulator_bits": 20
+        },
+        {
+          "fixture": "stage_05/16-471/0",
+          "winner": 7,
+          "reference": 7,
+          "max_error": 0.07468694795147246,
+          "accumulator_bits": 20
+        },
+        {
+          "fixture": "stage_05/16-346/0",
+          "winner": 3,
+          "reference": 3,
+          "max_error": 0.2984387486094491,
+          "accumulator_bits": 22
+        },
+        {
+          "fixture": "stage_05/16-463/0",
+          "winner": 3,
+          "reference": 13,
+          "max_error": 0.12070768394896625,
+          "accumulator_bits": 21
+        },
+        {
+          "fixture": "manifests/empty/1",
+          "winner": 7,
+          "reference": 7,
+          "max_error": 0.12874527196390595,
+          "accumulator_bits": 21
+        },
+        {
+          "fixture": "manifests/empty/2",
+          "winner": 4,
+          "reference": 4,
+          "max_error": 0.18020064933889657,
+          "accumulator_bits": 22
+        },
+        {
+          "fixture": "manifests/cat/0",
+          "winner": 4,
+          "reference": 4,
+          "max_error": 0.19378406132992865,
+          "accumulator_bits": 21
+        },
+        {
+          "fixture": "manifests/cat/1",
+          "winner": 26,
+          "reference": 26,
+          "max_error": 0.4911605434055488,
+          "accumulator_bits": 22
+        },
+        {
+          "fixture": "manifests/cat/2",
+          "winner": 18,
+          "reference": 18,
+          "max_error": 0.09510225400483208,
+          "accumulator_bits": 21
+        },
+        {
+          "fixture": "manifests/slide/0",
+          "winner": 26,
+          "reference": 26,
+          "max_error": 0.1025325302374629,
+          "accumulator_bits": 19
+        },
+        {
+          "fixture": "manifests/slide/1",
+          "winner": 0,
+          "reference": 0,
+          "max_error": 0.08432282992679507,
+          "accumulator_bits": 20
+        },
+        {
+          "fixture": "manifests/slide/2",
+          "winner": 13,
+          "reference": 13,
+          "max_error": 0.06640531141442452,
+          "accumulator_bits": 21
+        },
+        {
+          "fixture": "manifests/slide/3",
+          "winner": 26,
+          "reference": 26,
+          "max_error": 0.17566670333436107,
+          "accumulator_bits": 19
+        },
+        {
+          "fixture": "manifests/full/0",
+          "winner": 19,
+          "reference": 19,
+          "max_error": 0.2280442049456184,
+          "accumulator_bits": 22
+        },
+        {
+          "fixture": "manifests/full/1",
+          "winner": 18,
+          "reference": 18,
+          "max_error": 0.14380733403418766,
+          "accumulator_bits": 20
+        },
+        {
+          "fixture": "manifests/full/2",
+          "winner": 26,
+          "reference": 26,
+          "max_error": 0.11661365877860774,
+          "accumulator_bits": 19
+        },
+        {
+          "fixture": "manifests/full/3",
+          "winner": 19,
+          "reference": 19,
+          "max_error": 0.2361412451860332,
+          "accumulator_bits": 21
+        },
+        {
+          "fixture": "manifests/full/4",
+          "winner": 7,
+          "reference": 7,
+          "max_error": 0.18140377810883024,
+          "accumulator_bits": 21
+        },
+        {
+          "fixture": "manifests/eos/0",
+          "winner": 31,
+          "reference": 31,
+          "max_error": 0.44026240589361976,
+          "accumulator_bits": 23
+        },
+        {
+          "fixture": "manifests/a-dog/0",
+          "winner": 4,
+          "reference": 4,
+          "max_error": 0.1222940965741337,
+          "accumulator_bits": 21
+        },
+        {
+          "fixture": "manifests/a-dog/1",
+          "winner": 26,
+          "reference": 26,
+          "max_error": 0.06491726082581373,
+          "accumulator_bits": 22
+        },
+        {
+          "fixture": "manifests/a-dog/2",
+          "winner": 11,
+          "reference": 11,
+          "max_error": 0.11340754885368831,
+          "accumulator_bits": 21
+        },
+        {
+          "fixture": "manifests/a-dog/3",
+          "winner": 0,
+          "reference": 0,
+          "max_error": 0.18814229099727342,
+          "accumulator_bits": 20
+        }
+      ],
+      "agreement": 29,
+      "max_error": 0.4911605434055488,
+      "peak_accumulator_bits": 23
+    },
+    {
+      "fractional": 12,
+      "rows": [
+        {
+          "fixture": "stage_05/1-58/0",
+          "winner": 19,
+          "reference": 19,
+          "max_error": 0.004635661728464413,
+          "accumulator_bits": 29
+        },
+        {
+          "fixture": "stage_05/4-355/0",
+          "winner": 26,
+          "reference": 26,
+          "max_error": 0.010618019953785307,
+          "accumulator_bits": 30
+        },
+        {
+          "fixture": "stage_05/4-302/0",
+          "winner": 4,
+          "reference": 4,
+          "max_error": 0.015697606853053436,
+          "accumulator_bits": 28
+        },
+        {
+          "fixture": "stage_05/8-382/0",
+          "winner": 3,
+          "reference": 3,
+          "max_error": 0.01213382380171879,
+          "accumulator_bits": 29
+        },
+        {
+          "fixture": "stage_05/8-489/0",
+          "winner": 4,
+          "reference": 4,
+          "max_error": 0.017248911962681746,
+          "accumulator_bits": 28
+        },
+        {
+          "fixture": "stage_05/8-89/0",
+          "winner": 4,
+          "reference": 4,
+          "max_error": 0.012868392461172107,
+          "accumulator_bits": 29
+        },
+        {
+          "fixture": "stage_05/12-404/0",
+          "winner": 0,
+          "reference": 0,
+          "max_error": 0.022006756871356004,
+          "accumulator_bits": 29
+        },
+        {
+          "fixture": "stage_05/12-418/0",
+          "winner": 3,
+          "reference": 3,
+          "max_error": 0.004896239066553676,
+          "accumulator_bits": 29
+        },
+        {
+          "fixture": "stage_05/12-177/0",
+          "winner": 14,
+          "reference": 14,
+          "max_error": 0.02516056352001783,
+          "accumulator_bits": 28
+        },
+        {
+          "fixture": "stage_05/16-471/0",
+          "winner": 7,
+          "reference": 7,
+          "max_error": 0.014083643277553293,
+          "accumulator_bits": 28
+        },
+        {
+          "fixture": "stage_05/16-346/0",
+          "winner": 3,
+          "reference": 3,
+          "max_error": 0.008446017015550922,
+          "accumulator_bits": 30
+        },
+        {
+          "fixture": "stage_05/16-463/0",
+          "winner": 13,
+          "reference": 13,
+          "max_error": 0.009135418323966249,
+          "accumulator_bits": 29
+        },
+        {
+          "fixture": "manifests/empty/1",
+          "winner": 7,
+          "reference": 7,
+          "max_error": 0.008375866497818407,
+          "accumulator_bits": 29
+        },
+        {
+          "fixture": "manifests/empty/2",
+          "winner": 4,
+          "reference": 4,
+          "max_error": 0.008583464060240686,
+          "accumulator_bits": 30
+        },
+        {
+          "fixture": "manifests/cat/0",
+          "winner": 4,
+          "reference": 4,
+          "max_error": 0.016421016795071353,
+          "accumulator_bits": 29
+        },
+        {
+          "fixture": "manifests/cat/1",
+          "winner": 26,
+          "reference": 26,
+          "max_error": 0.021085930082179516,
+          "accumulator_bits": 30
+        },
+        {
+          "fixture": "manifests/cat/2",
+          "winner": 18,
+          "reference": 18,
+          "max_error": 0.006973626083745188,
+          "accumulator_bits": 29
+        },
+        {
+          "fixture": "manifests/slide/0",
+          "winner": 26,
+          "reference": 26,
+          "max_error": 0.004314600796821999,
+          "accumulator_bits": 27
+        },
+        {
+          "fixture": "manifests/slide/1",
+          "winner": 0,
+          "reference": 0,
+          "max_error": 0.00595022263192746,
+          "accumulator_bits": 28
+        },
+        {
+          "fixture": "manifests/slide/2",
+          "winner": 13,
+          "reference": 13,
+          "max_error": 0.01819916795209764,
+          "accumulator_bits": 29
+        },
+        {
+          "fixture": "manifests/slide/3",
+          "winner": 26,
+          "reference": 26,
+          "max_error": 0.015261323149152517,
+          "accumulator_bits": 27
+        },
+        {
+          "fixture": "manifests/full/0",
+          "winner": 19,
+          "reference": 19,
+          "max_error": 0.02342063880438161,
+          "accumulator_bits": 30
+        },
+        {
+          "fixture": "manifests/full/1",
+          "winner": 18,
+          "reference": 18,
+          "max_error": 0.011954384715812338,
+          "accumulator_bits": 28
+        },
+        {
+          "fixture": "manifests/full/2",
+          "winner": 26,
+          "reference": 26,
+          "max_error": 0.011256282346105762,
+          "accumulator_bits": 27
+        },
+        {
+          "fixture": "manifests/full/3",
+          "winner": 19,
+          "reference": 19,
+          "max_error": 0.013309233906960927,
+          "accumulator_bits": 29
+        },
+        {
+          "fixture": "manifests/full/4",
+          "winner": 7,
+          "reference": 7,
+          "max_error": 0.021477081266169762,
+          "accumulator_bits": 29
+        },
+        {
+          "fixture": "manifests/eos/0",
+          "winner": 31,
+          "reference": 31,
+          "max_error": 0.03800907848138024,
+          "accumulator_bits": 31
+        },
+        {
+          "fixture": "manifests/a-dog/0",
+          "winner": 4,
+          "reference": 4,
+          "max_error": 0.017857126005448976,
+          "accumulator_bits": 29
+        },
+        {
+          "fixture": "manifests/a-dog/1",
+          "winner": 26,
+          "reference": 26,
+          "max_error": 0.030125312684397443,
+          "accumulator_bits": 30
+        },
+        {
+          "fixture": "manifests/a-dog/2",
+          "winner": 11,
+          "reference": 11,
+          "max_error": 0.006466740185761211,
+          "accumulator_bits": 29
+        },
+        {
+          "fixture": "manifests/a-dog/3",
+          "winner": 0,
+          "reference": 0,
+          "max_error": 0.01937724025272658,
+          "accumulator_bits": 28
+        }
+      ],
+      "agreement": 31,
+      "max_error": 0.03800907848138024,
+      "peak_accumulator_bits": 31
+    },
+    {
+      "fractional": 16,
+      "rows": [
+        {
+          "fixture": "stage_05/1-58/0",
+          "winner": 19,
+          "reference": 19,
+          "max_error": 0.0001797551310627199,
+          "accumulator_bits": 37
+        },
+        {
+          "fixture": "stage_05/4-355/0",
+          "winner": 26,
+          "reference": 26,
+          "max_error": 0.0002947126147390122,
+          "accumulator_bits": 38
+        },
+        {
+          "fixture": "stage_05/4-302/0",
+          "winner": 4,
+          "reference": 4,
+          "max_error": 0.0009039556469465637,
+          "accumulator_bits": 36
+        },
+        {
+          "fixture": "stage_05/8-382/0",
+          "winner": 3,
+          "reference": 3,
+          "max_error": 0.0020110736592187095,
+          "accumulator_bits": 37
+        },
+        {
+          "fixture": "stage_05/8-489/0",
+          "winner": 4,
+          "reference": 4,
+          "max_error": 0.0008508236516107104,
+          "accumulator_bits": 36
+        },
+        {
+          "fixture": "stage_05/8-89/0",
+          "winner": 4,
+          "reference": 4,
+          "max_error": 0.0002999424997653932,
+          "accumulator_bits": 37
+        },
+        {
+          "fixture": "stage_05/12-404/0",
+          "winner": 0,
+          "reference": 0,
+          "max_error": 0.0018651553088560036,
+          "accumulator_bits": 37
+        },
+        {
+          "fixture": "stage_05/12-418/0",
+          "winner": 3,
+          "reference": 3,
+          "max_error": 0.002454832816553676,
+          "accumulator_bits": 37
+        },
+        {
+          "fixture": "stage_05/12-177/0",
+          "winner": 14,
+          "reference": 14,
+          "max_error": 0.0012451594772482366,
+          "accumulator_bits": 36
+        },
+        {
+          "fixture": "stage_05/16-471/0",
+          "winner": 7,
+          "reference": 7,
+          "max_error": 0.0012967780431782927,
+          "accumulator_bits": 36
+        },
+        {
+          "fixture": "stage_05/16-346/0",
+          "winner": 3,
+          "reference": 3,
+          "max_error": 0.0019610316639884218,
+          "accumulator_bits": 38
+        },
+        {
+          "fixture": "stage_05/16-463/0",
+          "winner": 13,
+          "reference": 13,
+          "max_error": 0.002130495708854596,
+          "accumulator_bits": 37
+        },
+        {
+          "fixture": "manifests/empty/1",
+          "winner": 7,
+          "reference": 7,
+          "max_error": 0.0004412961853184072,
+          "accumulator_bits": 37
+        },
+        {
+          "fixture": "manifests/empty/2",
+          "winner": 4,
+          "reference": 4,
+          "max_error": 0.0007614219313660797,
+          "accumulator_bits": 38
+        },
+        {
+          "fixture": "manifests/cat/0",
+          "winner": 4,
+          "reference": 4,
+          "max_error": 0.0012537804669463526,
+          "accumulator_bits": 37
+        },
+        {
+          "fixture": "manifests/cat/1",
+          "winner": 26,
+          "reference": 26,
+          "max_error": 0.0007980747585136783,
+          "accumulator_bits": 38
+        },
+        {
+          "fixture": "manifests/cat/2",
+          "winner": 18,
+          "reference": 18,
+          "max_error": 0.0007361802494614267,
+          "accumulator_bits": 37
+        },
+        {
+          "fixture": "manifests/slide/0",
+          "winner": 26,
+          "reference": 26,
+          "max_error": 0.000637232632759499,
+          "accumulator_bits": 35
+        },
+        {
+          "fixture": "manifests/slide/1",
+          "winner": 0,
+          "reference": 0,
+          "max_error": 0.00045583430751605647,
+          "accumulator_bits": 36
+        },
+        {
+          "fixture": "manifests/slide/2",
+          "winner": 13,
+          "reference": 13,
+          "max_error": 0.001353464827097639,
+          "accumulator_bits": 37
+        },
+        {
+          "fixture": "manifests/slide/3",
+          "winner": 26,
+          "reference": 26,
+          "max_error": 0.000694169154673574,
+          "accumulator_bits": 35
+        },
+        {
+          "fixture": "manifests/full/0",
+          "winner": 19,
+          "reference": 19,
+          "max_error": 0.0014327237653191105,
+          "accumulator_bits": 38
+        },
+        {
+          "fixture": "manifests/full/1",
+          "winner": 18,
+          "reference": 18,
+          "max_error": 0.0011511620595623384,
+          "accumulator_bits": 36
+        },
+        {
+          "fixture": "manifests/full/2",
+          "winner": 26,
+          "reference": 26,
+          "max_error": 0.0004181053195031481,
+          "accumulator_bits": 35
+        },
+        {
+          "fixture": "manifests/full/3",
+          "winner": 19,
+          "reference": 19,
+          "max_error": 0.000405699757145328,
+          "accumulator_bits": 37
+        },
+        {
+          "fixture": "manifests/full/4",
+          "winner": 7,
+          "reference": 7,
+          "max_error": 0.002098419156794762,
+          "accumulator_bits": 37
+        },
+        {
+          "fixture": "manifests/eos/0",
+          "winner": 31,
+          "reference": 31,
+          "max_error": 0.002476025951455796,
+          "accumulator_bits": 39
+        },
+        {
+          "fixture": "manifests/a-dog/0",
+          "winner": 4,
+          "reference": 4,
+          "max_error": 0.0005536592085739755,
+          "accumulator_bits": 37
+        },
+        {
+          "fixture": "manifests/a-dog/1",
+          "winner": 26,
+          "reference": 26,
+          "max_error": 0.0010268019422099428,
+          "accumulator_bits": 38
+        },
+        {
+          "fixture": "manifests/a-dog/2",
+          "winner": 11,
+          "reference": 11,
+          "max_error": 0.00039374213888621057,
+          "accumulator_bits": 37
+        },
+        {
+          "fixture": "manifests/a-dog/3",
+          "winner": 0,
+          "reference": 0,
+          "max_error": 0.0008319171488571087,
+          "accumulator_bits": 36
+        }
+      ],
+      "agreement": 31,
+      "max_error": 0.002476025951455796,
+      "peak_accumulator_bits": 39
+    },
+    {
+      "fractional": 20,
+      "rows": [
+        {
+          "fixture": "stage_05/1-58/0",
+          "winner": 19,
+          "reference": 19,
+          "max_error": 1.71706727503107e-05,
+          "accumulator_bits": 45
+        },
+        {
+          "fixture": "stage_05/4-355/0",
+          "winner": 26,
+          "reference": 26,
+          "max_error": 3.887702380467317e-05,
+          "accumulator_bits": 46
+        },
+        {
+          "fixture": "stage_05/4-302/0",
+          "winner": 4,
+          "reference": 4,
+          "max_error": 3.897304196609497e-05,
+          "accumulator_bits": 44
+        },
+        {
+          "fixture": "stage_05/8-382/0",
+          "winner": 3,
+          "reference": 3,
+          "max_error": 4.841191605464701e-05,
+          "accumulator_bits": 45
+        },
+        {
+          "fixture": "stage_05/8-489/0",
+          "winner": 4,
+          "reference": 4,
+          "max_error": 3.1124272277693876e-05,
+          "accumulator_bits": 44
+        },
+        {
+          "fixture": "stage_05/8-89/0",
+          "winner": 4,
+          "reference": 4,
+          "max_error": 4.626513160133072e-05,
+          "accumulator_bits": 45
+        },
+        {
+          "fixture": "stage_05/12-404/0",
+          "winner": 0,
+          "reference": 0,
+          "max_error": 6.126681028462144e-05,
+          "accumulator_bits": 45
+        },
+        {
+          "fixture": "stage_05/12-418/0",
+          "winner": 3,
+          "reference": 3,
+          "max_error": 4.012944741305091e-05,
+          "accumulator_bits": 45
+        },
+        {
+          "fixture": "stage_05/12-177/0",
+          "winner": 14,
+          "reference": 14,
+          "max_error": 3.276410673613839e-05,
+          "accumulator_bits": 44
+        },
+        {
+          "fixture": "stage_05/16-471/0",
+          "winner": 7,
+          "reference": 7,
+          "max_error": 7.454708058407533e-05,
+          "accumulator_bits": 44
+        },
+        {
+          "fixture": "stage_05/16-346/0",
+          "winner": 3,
+          "reference": 3,
+          "max_error": 8.420060930092177e-05,
+          "accumulator_bits": 46
+        },
+        {
+          "fixture": "stage_05/16-463/0",
+          "winner": 13,
+          "reference": 13,
+          "max_error": 3.0345531014219773e-05,
+          "accumulator_bits": 45
+        },
+        {
+          "fixture": "manifests/empty/1",
+          "winner": 7,
+          "reference": 7,
+          "max_error": 5.175343626362405e-05,
+          "accumulator_bits": 45
+        },
+        {
+          "fixture": "manifests/empty/2",
+          "winner": 4,
+          "reference": 4,
+          "max_error": 1.7442675894763227e-05,
+          "accumulator_bits": 46
+        },
+        {
+          "fixture": "manifests/cat/0",
+          "winner": 4,
+          "reference": 4,
+          "max_error": 3.5574410153671465e-05,
+          "accumulator_bits": 45
+        },
+        {
+          "fixture": "manifests/cat/1",
+          "winner": 26,
+          "reference": 26,
+          "max_error": 3.084891365467968e-05,
+          "accumulator_bits": 46
+        },
+        {
+          "fixture": "manifests/cat/2",
+          "winner": 18,
+          "reference": 18,
+          "max_error": 1.3710922612375498e-05,
+          "accumulator_bits": 45
+        },
+        {
+          "fixture": "manifests/slide/0",
+          "winner": 26,
+          "reference": 26,
+          "max_error": 1.737985596061975e-05,
+          "accumulator_bits": 43
+        },
+        {
+          "fixture": "manifests/slide/1",
+          "winner": 0,
+          "reference": 0,
+          "max_error": 3.847998502237715e-05,
+          "accumulator_bits": 44
+        },
+        {
+          "fixture": "manifests/slide/2",
+          "winner": 13,
+          "reference": 13,
+          "max_error": 4.0255293406232795e-05,
+          "accumulator_bits": 45
+        },
+        {
+          "fixture": "manifests/slide/3",
+          "winner": 26,
+          "reference": 26,
+          "max_error": 2.4468595929860726e-05,
+          "accumulator_bits": 43
+        },
+        {
+          "fixture": "manifests/full/0",
+          "winner": 19,
+          "reference": 19,
+          "max_error": 0.00011508965020823325,
+          "accumulator_bits": 46
+        },
+        {
+          "fixture": "manifests/full/1",
+          "winner": 18,
+          "reference": 18,
+          "max_error": 8.956822608219284e-05,
+          "accumulator_bits": 44
+        },
+        {
+          "fixture": "manifests/full/2",
+          "winner": 26,
+          "reference": 26,
+          "max_error": 2.0295946287163247e-05,
+          "accumulator_bits": 43
+        },
+        {
+          "fixture": "manifests/full/3",
+          "winner": 19,
+          "reference": 19,
+          "max_error": 3.6753475873396724e-05,
+          "accumulator_bits": 45
+        },
+        {
+          "fixture": "manifests/full/4",
+          "winner": 7,
+          "reference": 7,
+          "max_error": 5.4023775334144375e-05,
+          "accumulator_bits": 45
+        },
+        {
+          "fixture": "manifests/eos/0",
+          "winner": 31,
+          "reference": 31,
+          "max_error": 0.00011752264287423486,
+          "accumulator_bits": 47
+        },
+        {
+          "fixture": "manifests/a-dog/0",
+          "winner": 4,
+          "reference": 4,
+          "max_error": 2.7327164954016325e-05,
+          "accumulator_bits": 45
+        },
+        {
+          "fixture": "manifests/a-dog/1",
+          "winner": 26,
+          "reference": 26,
+          "max_error": 3.1443782926743324e-05,
+          "accumulator_bits": 46
+        },
+        {
+          "fixture": "manifests/a-dog/2",
+          "winner": 11,
+          "reference": 11,
+          "max_error": 1.3891270823407353e-05,
+          "accumulator_bits": 45
+        },
+        {
+          "fixture": "manifests/a-dog/3",
+          "winner": 0,
+          "reference": 0,
+          "max_error": 3.0578073621612134e-05,
+          "accumulator_bits": 44
+        }
+      ],
+      "agreement": 31,
+      "max_error": 0.00011752264287423486,
+      "peak_accumulator_bits": 47
+    }
+  ]
+}

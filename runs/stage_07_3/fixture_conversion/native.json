@@ -1,0 +1,323 @@
+{
+  "package": "1.6.1.0.24.4",
+  "security": [
+    "HEStd_128_classic",
+    "STD128"
+  ],
+  "rows": [
+    {
+      "fixture": "stage_05/1-58/0",
+      "float64": 19,
+      "fixed_point": 19,
+      "converted_diagnostic": 19,
+      "seconds": 0.08420297899999696,
+      "overflow": false,
+      "max_code_error": 1,
+      "max_real_error": 0.0005471777912422482
+    },
+    {
+      "fixture": "stage_05/4-355/0",
+      "float64": 26,
+      "fixed_point": 26,
+      "converted_diagnostic": 26,
+      "seconds": 0.05230253100000937,
+      "overflow": false,
+      "max_code_error": 0,
+      "max_real_error": 0.0004711214799950625
+    },
+    {
+      "fixture": "stage_05/4-302/0",
+      "float64": 4,
+      "fixed_point": 4,
+      "converted_diagnostic": 4,
+      "seconds": 0.050789423000082934,
+      "overflow": false,
+      "max_code_error": 1,
+      "max_real_error": 0.0004918169821062079
+    },
+    {
+      "fixture": "stage_05/8-382/0",
+      "float64": 3,
+      "fixed_point": 3,
+      "converted_diagnostic": 3,
+      "seconds": 0.05469939399995383,
+      "overflow": false,
+      "max_code_error": 1,
+      "max_real_error": 0.0005158772300695169
+    },
+    {
+      "fixture": "stage_05/8-489/0",
+      "float64": 4,
+      "fixed_point": 4,
+      "converted_diagnostic": 4,
+      "seconds": 0.0724504470000511,
+      "overflow": false,
+      "max_code_error": 1,
+      "max_real_error": 0.0005490969367301091
+    },
+    {
+      "fixture": "stage_05/8-89/0",
+      "float64": 4,
+      "fixed_point": 4,
+      "converted_diagnostic": 4,
+      "seconds": 0.052905211999927815,
+      "overflow": false,
+      "max_code_error": 1,
+      "max_real_error": 0.000527966662847934
+    },
+    {
+      "fixture": "stage_05/12-404/0",
+      "float64": 0,
+      "fixed_point": 0,
+      "converted_diagnostic": 0,
+      "seconds": 0.05117934600002627,
+      "overflow": false,
+      "max_code_error": 1,
+      "max_real_error": 0.0005588544152690389
+    },
+    {
+      "fixture": "stage_05/12-418/0",
+      "float64": 3,
+      "fixed_point": 3,
+      "converted_diagnostic": 3,
+      "seconds": 0.05602474899990284,
+      "overflow": false,
+      "max_code_error": 1,
+      "max_real_error": 0.0005613590289286208
+    },
+    {
+      "fixture": "stage_05/12-177/0",
+      "float64": 14,
+      "fixed_point": 14,
+      "converted_diagnostic": 14,
+      "seconds": 0.050334335000002284,
+      "overflow": false,
+      "max_code_error": 1,
+      "max_real_error": 0.0005251846500304858
+    },
+    {
+      "fixture": "stage_05/16-471/0",
+      "float64": 7,
+      "fixed_point": 7,
+      "converted_diagnostic": 7,
+      "seconds": 0.05037777699999424,
+      "overflow": false,
+      "max_code_error": 1,
+      "max_real_error": 0.0005736265835070142
+    },
+    {
+      "fixture": "stage_05/16-346/0",
+      "float64": 3,
+      "fixed_point": 3,
+      "converted_diagnostic": 3,
+      "seconds": 0.053129020000028504,
+      "overflow": false,
+      "max_code_error": 1,
+      "max_real_error": 0.0005871861094490782
+    },
+    {
+      "fixture": "stage_05/16-463/0",
+      "float64": 13,
+      "fixed_point": 13,
+      "converted_diagnostic": 13,
+      "seconds": 0.051270723000016005,
+      "overflow": false,
+      "max_code_error": 0,
+      "max_real_error": 0.00043298085364540384
+    },
+    {
+      "fixture": "manifests/empty/1",
+      "float64": 7,
+      "fixed_point": 7,
+      "converted_diagnostic": 7,
+      "seconds": 0.050271902999952545,
+      "overflow": false,
+      "max_code_error": 1,
+      "max_real_error": 0.0005249127350324123
+    },
+    {
+      "fixture": "manifests/empty/2",
+      "float64": 4,
+      "fixed_point": 4,
+      "converted_diagnostic": 4,
+      "seconds": 0.08692738599995664,
+      "overflow": false,
+      "max_code_error": 1,
+      "max_real_error": 0.000616941449884223
+    },
+    {
+      "fixture": "manifests/cat/0",
+      "float64": 4,
+      "fixed_point": 4,
+      "converted_diagnostic": 4,
+      "seconds": 0.05220464599995012,
+      "overflow": false,
+      "max_code_error": 1,
+      "max_real_error": 0.0005819930614416879
+    },
+    {
+      "fixture": "manifests/cat/1",
+      "float64": 26,
+      "fixed_point": 26,
+      "converted_diagnostic": 26,
+      "seconds": 0.05977921199996672,
+      "overflow": false,
+      "max_code_error": 1,
+      "max_real_error": 0.00052117658700368
+    },
+    {
+      "fixture": "manifests/cat/2",
+      "float64": 18,
+      "fixed_point": 18,
+      "converted_diagnostic": 18,
+      "seconds": 0.05092045899993991,
+      "overflow": false,
+      "max_code_error": 1,
+      "max_real_error": 0.0006137320838144333
+    },
+    {
+      "fixture": "manifests/slide/0",
+      "float64": 26,
+      "fixed_point": 26,
+      "converted_diagnostic": 26,
+      "seconds": 0.06774600400001418,
+      "overflow": false,
+      "max_code_error": 0,
+      "max_real_error": 0.0004703158217127523
+    },
+    {
+      "fixture": "manifests/slide/1",
+      "float64": 0,
+      "fixed_point": 0,
+      "converted_diagnostic": 0,
+      "seconds": 0.0868755640000245,
+      "overflow": false,
+      "max_code_error": 0,
+      "max_real_error": 0.0004461028699769276
+    },
+    {
+      "fixture": "manifests/slide/2",
+      "float64": 13,
+      "fixed_point": 13,
+      "converted_diagnostic": 13,
+      "seconds": 0.07581575300002896,
+      "overflow": false,
+      "max_code_error": 1,
+      "max_real_error": 0.0005910840429135256
+    },
+    {
+      "fixture": "manifests/slide/3",
+      "float64": 26,
+      "fixed_point": 26,
+      "converted_diagnostic": 26,
+      "seconds": 0.06929718100002447,
+      "overflow": false,
+      "max_code_error": 1,
+      "max_real_error": 0.000540380235371174
+    },
+    {
+      "fixture": "manifests/full/0",
+      "float64": 19,
+      "fixed_point": 19,
+      "converted_diagnostic": 19,
+      "seconds": 0.06202743800008648,
+      "overflow": false,
+      "max_code_error": 1,
+      "max_real_error": 0.0005627134352121921
+    },
+    {
+      "fixture": "manifests/full/1",
+      "float64": 18,
+      "fixed_point": 18,
+      "converted_diagnostic": 18,
+      "seconds": 0.06719334700005675,
+      "overflow": false,
+      "max_code_error": 1,
+      "max_real_error": 0.0005959798566563812
+    },
+    {
+      "fixture": "manifests/full/2",
+      "float64": 26,
+      "fixed_point": 26,
+      "converted_diagnostic": 26,
+      "seconds": 0.0748177159999841,
+      "overflow": false,
+      "max_code_error": 0,
+      "max_real_error": 0.00045402884622225415
+    },
+    {
+      "fixture": "manifests/full/3",
+      "float64": 19,
+      "fixed_point": 19,
+      "converted_diagnostic": 19,
+      "seconds": 0.06423108000001321,
+      "overflow": false,
+      "max_code_error": 1,
+      "max_real_error": 0.000586121531917172
+    },
+    {
+      "fixture": "manifests/full/4",
+      "float64": 7,
+      "fixed_point": 7,
+      "converted_diagnostic": 7,
+      "seconds": 0.05568609700003435,
+      "overflow": false,
+      "max_code_error": 1,
+      "max_real_error": 0.0005575949752039122
+    },
+    {
+      "fixture": "manifests/eos/0",
+      "float64": 31,
+      "fixed_point": 31,
+      "converted_diagnostic": 31,
+      "seconds": 0.05333609600006639,
+      "overflow": false,
+      "max_code_error": 1,
+      "max_real_error": 0.0005301150174377156
+    },
+    {
+      "fixture": "manifests/a-dog/0",
+      "float64": 4,
+      "fixed_point": 4,
+      "converted_diagnostic": 4,
+      "seconds": 0.06527660599999763,
+      "overflow": false,
+      "max_code_error": 1,
+      "max_real_error": 0.0005104831629791917
+    },
+    {
+      "fixture": "manifests/a-dog/1",
+      "float64": 26,
+      "fixed_point": 26,
+      "converted_diagnostic": 26,
+      "seconds": 0.05402517300001364,
+      "overflow": false,
+      "max_code_error": 1,
+      "max_real_error": 0.0005870371765901439
+    },
+    {
+      "fixture": "manifests/a-dog/2",
+      "float64": 11,
+      "fixed_point": 11,
+      "converted_diagnostic": 11,
+      "seconds": 0.05377517099998386,
+      "overflow": false,
+      "max_code_error": 1,
+      "max_real_error": 0.0005014704014327798
+    },
+    {
+      "fixture": "manifests/a-dog/3",
+      "float64": 0,
+      "fixed_point": 0,
+      "converted_diagnostic": 0,
+      "seconds": 0.053786328999990474,
+      "overflow": false,
+      "max_code_error": 1,
+      "max_real_error": 0.000547574174910137
+    }
+  ],
+  "modulus": 262144,
+  "scale": 1024,
+  "ring": 16384,
+  "completed": true
+}

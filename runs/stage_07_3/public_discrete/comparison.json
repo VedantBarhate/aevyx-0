@@ -1,0 +1,72 @@
+{
+  "package": "1.6.1.0.24.4",
+  "security": "STD128",
+  "fractional": 16,
+  "width": 32,
+  "candidates": 31,
+  "fixture": "bos-highest-eos",
+  "float64": 31,
+  "expected": [
+    31,
+    327680
+  ],
+  "public_bytes": 920159138,
+  "evaluation_key_bytes": 915010125,
+  "setup_seconds": 11.130898104999972,
+  "evaluator": {
+    "pid": 688,
+    "seconds": 271.129749989,
+    "peak_bytes": 1005527040,
+    "phase_peak_bytes": {
+      "startup": 9699328,
+      "restore-public-key": 977346560,
+      "public-integer-tournament": 1005527040,
+      "public-integer-one-hot": 1005527040
+    },
+    "guest_available_min_bytes": 5462368256,
+    "swap_peak_bytes": 0,
+    "evaluation_seconds": 263.44110592300007
+  },
+  "encrypted_indicator": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+  ],
+  "eos": 1,
+  "returned_bytes": 309465,
+  "actual": [
+    31,
+    327680
+  ],
+  "passed": true,
+  "seconds": 284.34257094599997
+}

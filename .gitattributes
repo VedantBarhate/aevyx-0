@@ -1,0 +1,2 @@
+# Preserve the byte-for-byte SHA-256 fingerprint of the frozen fixture.
+/runs/stage_07/manifests/logits.json -text whitespace=cr-at-eol

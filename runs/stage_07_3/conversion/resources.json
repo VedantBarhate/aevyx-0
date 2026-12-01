@@ -1,0 +1,13 @@
+{
+  "pid": 654,
+  "seconds": 4.099229125000022,
+  "peak_bytes": 231866368,
+  "phase_peak_bytes": {
+    "startup": 9830400,
+    "conversion-26-1024": 216137728,
+    "conversion-26-65536": 231866368
+  },
+  "guest_available_min_bytes": 7123054592,
+  "swap_peak_bytes": 0,
+  "completed": true
+}

@@ -97,7 +97,7 @@ Stage 7.1 recovered a two-value public-only encrypted comparison using direct ke
 
 ## Stage 7.2 encrypted selection composition
 
-Stage 7.2 verified a four-candidate encrypted pairwise selector built from one encrypted score vector. The eight-candidate composition stopped at the WSL memory reserve. The full vocabulary and integrated selector remain open, so Stage 7 remains at Level 1. [Stage 7.2 report](docs/stage_07_2_report.md).
+Stage 7.2 verified a four-candidate encrypted pairwise selector built from one encrypted score vector. The eight-candidate composition stopped at the WSL memory reserve. The full vocabulary and integrated selector remained open at the end of Stage 7.2, which reached Level 1. [Stage 7.2 report](docs/stage_07_2_report.md).
 
 ## Generate and verify the dataset
 
@@ -179,3 +179,7 @@ python -m benchmarks.plaintext_inference --checkpoint checkpoints/stage_03/conve
 python -m benchmarks.plaintext_inference --checkpoint checkpoints/stage_03/regularization/selected/aevyx0_best.pt --output benchmarks/range.json
 python -m benchmarks.plaintext_inference --ngram --output benchmarks/ngram.json
 ```
+
+## Stage 7.3 integer-domain selection
+
+Stage 7.3 reached Level 3 for directly encrypted fixed-point scores. A fresh evaluator used public evaluation material to select among all 31 eligible tokens and return encrypted token, score, one-hot and EOS outputs. The public-only run peaked at 0.94 GiB evaluator RSS. The milestone verified 133 regression tests and 114 preserved artifact fingerprints. CKKS-to-LWE conversion was verified on frozen score vectors. Transformer-to-selector integration and Stage 8 readiness remain open. [Stage 7.3 report](docs/stage_07_3_report.md).

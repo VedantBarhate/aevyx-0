@@ -1,0 +1,23 @@
+{
+  "pid": 881,
+  "seconds": 5.758578209000007,
+  "peak_bytes": 187637760,
+  "phase_peak_bytes": {
+    "startup": 9306112,
+    "fixture-forward-0": 186327040,
+    "fixture-forward-3": 187375616,
+    "fixture-forward-6": 187506688,
+    "fixture-forward-9": 187637760,
+    "fixture-forward-13": 187637760,
+    "fixture-forward-15": 187637760,
+    "fixture-forward-18": 187637760,
+    "fixture-forward-20": 187637760,
+    "fixture-forward-23": 187637760,
+    "fixture-forward-26": 187637760,
+    "fixture-forward-29": 187637760,
+    "fixture-forward-30": 0
+  },
+  "guest_available_min_bytes": 7171907584,
+  "swap_peak_bytes": 0,
+  "completed": true
+}

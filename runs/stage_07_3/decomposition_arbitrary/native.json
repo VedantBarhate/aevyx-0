@@ -1,0 +1,15 @@
+{
+  "package": "1.6.1.0.24.4",
+  "security": [
+    "HEStd_128_classic",
+    "STD128"
+  ],
+  "log_q": 26,
+  "scale": 1024,
+  "modulus": 262144,
+  "radix": 8,
+  "ring": 16384,
+  "lwe_dimension": 1305,
+  "completed": false,
+  "error": "/root/openfhe-python-packager/build/openfhe-development/src/binfhe/lib/binfhe-base-scheme.cpp:l.517:EvalDecomp(): Function only for large precision. For small precision, use bootstrapping directly"
+}

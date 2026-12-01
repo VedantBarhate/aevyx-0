@@ -1,0 +1,14 @@
+{
+  "security": "STD128",
+  "signed_add": {
+    "seconds": 1.4633454049999273,
+    "gates": 30,
+    "actual": 4
+  },
+  "unsigned_fractional_product": {
+    "seconds": 15.002013711000018,
+    "gates": 433,
+    "actual": 10
+  },
+  "passed": true
+}

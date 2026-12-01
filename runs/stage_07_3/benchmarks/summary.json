@@ -1,0 +1,873 @@
+{
+  "discrete_selector/native": {
+    "package": "1.6.1.0.24.4",
+    "security": "STD128",
+    "lattice_dimension": 554,
+    "ciphertext_modulus": 2048,
+    "setup_seconds": 5.739484975,
+    "evaluation_key_bytes": 915010125,
+    "api": [
+      "EvalSign",
+      "EvalDecomp",
+      "EvalBinGate",
+      "EvalNOT",
+      "EvalFloor",
+      "EvalFunc",
+      "BTKeyLoad"
+    ],
+    "cases": [
+      {
+        "candidates": 2,
+        "width": 8,
+        "fixture": "synthetic-tie",
+        "original": 0,
+        "expected_id": 0,
+        "expected_score": 18,
+        "actual_id": 0,
+        "actual_score": 18,
+        "encrypted_id_bytes": 22425,
+        "seconds": 2.882650299999998,
+        "gates": {
+          "XOR": 50,
+          "AND": 21,
+          "NOT": 2
+        },
+        "passed": true
+      },
+      {
+        "candidates": 4,
+        "width": 8,
+        "fixture": "synthetic-tie",
+        "original": 1,
+        "expected_id": 1,
+        "expected_score": 18,
+        "actual_id": 1,
+        "actual_score": 18,
+        "encrypted_id_bytes": 22425,
+        "seconds": 9.35843452,
+        "gates": {
+          "XOR": 150,
+          "AND": 63,
+          "NOT": 6
+        },
+        "passed": true
+      },
+      {
+        "candidates": 8,
+        "width": 8,
+        "fixture": "synthetic-tie",
+        "original": 3,
+        "expected_id": 3,
+        "expected_score": 18,
+        "actual_id": 3,
+        "actual_score": 18,
+        "encrypted_id_bytes": 22425,
+        "seconds": 19.186557346999997,
+        "gates": {
+          "XOR": 350,
+          "AND": 147,
+          "NOT": 14
+        },
+        "passed": true
+      },
+      {
+        "candidates": 16,
+        "width": 8,
+        "fixture": "synthetic-tie",
+        "original": 7,
+        "expected_id": 7,
+        "expected_score": 18,
+        "actual_id": 7,
+        "actual_score": 18,
+        "encrypted_id_bytes": 22425,
+        "seconds": 42.320350332,
+        "gates": {
+          "XOR": 750,
+          "AND": 315,
+          "NOT": 30
+        },
+        "passed": true
+      },
+      {
+        "candidates": 31,
+        "width": 32,
+        "fixture": "manifests/eos/0",
+        "original": 31,
+        "expected_id": 31,
+        "expected_score": 2768480,
+        "actual_id": 31,
+        "actual_score": 2768480,
+        "encrypted_id_bytes": 22425,
+        "seconds": 273.366061899,
+        "gates": {
+          "XOR": 5100,
+          "AND": 2070,
+          "NOT": 60
+        },
+        "passed": true
+      }
+    ]
+  },
+  "discrete_selector/resources": {
+    "pid": 430,
+    "seconds": 360.50080204,
+    "peak_bytes": 994684928,
+    "phase_peak_bytes": {
+      "startup": 9568256,
+      "integer-bootstrap-keygen": 992456704,
+      "integer-key-size": 994422784,
+      "tournament-2": 994553856,
+      "tournament-4": 994553856,
+      "tournament-8": 994684928,
+      "tournament-16": 994684928,
+      "verify-16": 994684928,
+      "tournament-31": 994684928,
+      "verify-31": 0
+    },
+    "guest_available_min_bytes": 6325272576,
+    "swap_peak_bytes": 0,
+    "completed": true
+  },
+  "public_discrete/comparison": {
+    "package": "1.6.1.0.24.4",
+    "security": "STD128",
+    "fractional": 16,
+    "width": 32,
+    "candidates": 31,
+    "fixture": "bos-highest-eos",
+    "float64": 31,
+    "expected": [
+      31,
+      327680
+    ],
+    "public_bytes": 920159138,
+    "evaluation_key_bytes": 915010125,
+    "setup_seconds": 11.130898104999972,
+    "evaluator": {
+      "pid": 688,
+      "seconds": 271.129749989,
+      "peak_bytes": 1005527040,
+      "phase_peak_bytes": {
+        "startup": 9699328,
+        "restore-public-key": 977346560,
+        "public-integer-tournament": 1005527040,
+        "public-integer-one-hot": 1005527040
+      },
+      "guest_available_min_bytes": 5462368256,
+      "swap_peak_bytes": 0,
+      "evaluation_seconds": 263.44110592300007
+    },
+    "encrypted_indicator": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "eos": 1,
+    "returned_bytes": 309465,
+    "actual": [
+      31,
+      327680
+    ],
+    "passed": true,
+    "seconds": 284.34257094599997
+  },
+  "conversion/native": {
+    "package": "1.6.1.0.24.4",
+    "security": [
+      "HEStd_128_classic",
+      "STD128"
+    ],
+    "cases": [
+      {
+        "log_q": 25,
+        "scale": 1024,
+        "modulus": 131072,
+        "ring": 16384,
+        "lwe_dimension": 1305,
+        "input_level": 0,
+        "values": [
+          -0.00423639,
+          0.00423639,
+          -54.366161,
+          42.24366
+        ],
+        "expected": [
+          -4,
+          4,
+          -55671,
+          43258
+        ],
+        "actual": [
+          -4,
+          4,
+          -55671,
+          43258
+        ],
+        "overflow": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "decoded_max_error": 0.0004806250000015666,
+        "exact": 4,
+        "seconds": 2.364018177000048
+      },
+      {
+        "log_q": 26,
+        "scale": 1024,
+        "modulus": 262144,
+        "ring": 16384,
+        "lwe_dimension": 1305,
+        "input_level": 0,
+        "values": [
+          -0.00423639,
+          0.00423639,
+          -54.366161,
+          42.24366
+        ],
+        "expected": [
+          -4,
+          4,
+          -55671,
+          43258
+        ],
+        "actual": [
+          -4,
+          4,
+          -55671,
+          43257
+        ],
+        "overflow": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "decoded_max_error": 0.0004959374999984334,
+        "exact": 3,
+        "seconds": 0.43845085100002734
+      },
+      {
+        "log_q": 26,
+        "scale": 65536,
+        "modulus": 262144,
+        "ring": 16384,
+        "lwe_dimension": 1305,
+        "input_level": 0,
+        "values": [
+          -0.00423639,
+          0.00423639,
+          -54.366161,
+          42.24366
+        ],
+        "expected": [
+          -278,
+          278,
+          -3562941,
+          2768481
+        ],
+        "actual": [
+          -278,
+          278,
+          107075,
+          -115103
+        ],
+        "overflow": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "decoded_max_error": 55.999995838867186,
+        "exact": 2,
+        "seconds": 0.39037107500001866
+      }
+    ]
+  },
+  "conversion/resources": {
+    "pid": 654,
+    "seconds": 4.099229125000022,
+    "peak_bytes": 231866368,
+    "phase_peak_bytes": {
+      "startup": 9830400,
+      "conversion-26-1024": 216137728,
+      "conversion-26-65536": 231866368
+    },
+    "guest_available_min_bytes": 7123054592,
+    "swap_peak_bytes": 0,
+    "completed": true
+  },
+  "fixture_conversion/native": {
+    "package": "1.6.1.0.24.4",
+    "security": [
+      "HEStd_128_classic",
+      "STD128"
+    ],
+    "rows": [
+      {
+        "fixture": "stage_05/1-58/0",
+        "float64": 19,
+        "fixed_point": 19,
+        "converted_diagnostic": 19,
+        "seconds": 0.08420297899999696,
+        "overflow": false,
+        "max_code_error": 1,
+        "max_real_error": 0.0005471777912422482
+      },
+      {
+        "fixture": "stage_05/4-355/0",
+        "float64": 26,
+        "fixed_point": 26,
+        "converted_diagnostic": 26,
+        "seconds": 0.05230253100000937,
+        "overflow": false,
+        "max_code_error": 0,
+        "max_real_error": 0.0004711214799950625
+      },
+      {
+        "fixture": "stage_05/4-302/0",
+        "float64": 4,
+        "fixed_point": 4,
+        "converted_diagnostic": 4,
+        "seconds": 0.050789423000082934,
+        "overflow": false,
+        "max_code_error": 1,
+        "max_real_error": 0.0004918169821062079
+      },
+      {
+        "fixture": "stage_05/8-382/0",
+        "float64": 3,
+        "fixed_point": 3,
+        "converted_diagnostic": 3,
+        "seconds": 0.05469939399995383,
+        "overflow": false,
+        "max_code_error": 1,
+        "max_real_error": 0.0005158772300695169
+      },
+      {
+        "fixture": "stage_05/8-489/0",
+        "float64": 4,
+        "fixed_point": 4,
+        "converted_diagnostic": 4,
+        "seconds": 0.0724504470000511,
+        "overflow": false,
+        "max_code_error": 1,
+        "max_real_error": 0.0005490969367301091
+      },
+      {
+        "fixture": "stage_05/8-89/0",
+        "float64": 4,
+        "fixed_point": 4,
+        "converted_diagnostic": 4,
+        "seconds": 0.052905211999927815,
+        "overflow": false,
+        "max_code_error": 1,
+        "max_real_error": 0.000527966662847934
+      },
+      {
+        "fixture": "stage_05/12-404/0",
+        "float64": 0,
+        "fixed_point": 0,
+        "converted_diagnostic": 0,
+        "seconds": 0.05117934600002627,
+        "overflow": false,
+        "max_code_error": 1,
+        "max_real_error": 0.0005588544152690389
+      },
+      {
+        "fixture": "stage_05/12-418/0",
+        "float64": 3,
+        "fixed_point": 3,
+        "converted_diagnostic": 3,
+        "seconds": 0.05602474899990284,
+        "overflow": false,
+        "max_code_error": 1,
+        "max_real_error": 0.0005613590289286208
+      },
+      {
+        "fixture": "stage_05/12-177/0",
+        "float64": 14,
+        "fixed_point": 14,
+        "converted_diagnostic": 14,
+        "seconds": 0.050334335000002284,
+        "overflow": false,
+        "max_code_error": 1,
+        "max_real_error": 0.0005251846500304858
+      },
+      {
+        "fixture": "stage_05/16-471/0",
+        "float64": 7,
+        "fixed_point": 7,
+        "converted_diagnostic": 7,
+        "seconds": 0.05037777699999424,
+        "overflow": false,
+        "max_code_error": 1,
+        "max_real_error": 0.0005736265835070142
+      },
+      {
+        "fixture": "stage_05/16-346/0",
+        "float64": 3,
+        "fixed_point": 3,
+        "converted_diagnostic": 3,
+        "seconds": 0.053129020000028504,
+        "overflow": false,
+        "max_code_error": 1,
+        "max_real_error": 0.0005871861094490782
+      },
+      {
+        "fixture": "stage_05/16-463/0",
+        "float64": 13,
+        "fixed_point": 13,
+        "converted_diagnostic": 13,
+        "seconds": 0.051270723000016005,
+        "overflow": false,
+        "max_code_error": 0,
+        "max_real_error": 0.00043298085364540384
+      },
+      {
+        "fixture": "manifests/empty/1",
+        "float64": 7,
+        "fixed_point": 7,
+        "converted_diagnostic": 7,
+        "seconds": 0.050271902999952545,
+        "overflow": false,
+        "max_code_error": 1,
+        "max_real_error": 0.0005249127350324123
+      },
+      {
+        "fixture": "manifests/empty/2",
+        "float64": 4,
+        "fixed_point": 4,
+        "converted_diagnostic": 4,
+        "seconds": 0.08692738599995664,
+        "overflow": false,
+        "max_code_error": 1,
+        "max_real_error": 0.000616941449884223
+      },
+      {
+        "fixture": "manifests/cat/0",
+        "float64": 4,
+        "fixed_point": 4,
+        "converted_diagnostic": 4,
+        "seconds": 0.05220464599995012,
+        "overflow": false,
+        "max_code_error": 1,
+        "max_real_error": 0.0005819930614416879
+      },
+      {
+        "fixture": "manifests/cat/1",
+        "float64": 26,
+        "fixed_point": 26,
+        "converted_diagnostic": 26,
+        "seconds": 0.05977921199996672,
+        "overflow": false,
+        "max_code_error": 1,
+        "max_real_error": 0.00052117658700368
+      },
+      {
+        "fixture": "manifests/cat/2",
+        "float64": 18,
+        "fixed_point": 18,
+        "converted_diagnostic": 18,
+        "seconds": 0.05092045899993991,
+        "overflow": false,
+        "max_code_error": 1,
+        "max_real_error": 0.0006137320838144333
+      },
+      {
+        "fixture": "manifests/slide/0",
+        "float64": 26,
+        "fixed_point": 26,
+        "converted_diagnostic": 26,
+        "seconds": 0.06774600400001418,
+        "overflow": false,
+        "max_code_error": 0,
+        "max_real_error": 0.0004703158217127523
+      },
+      {
+        "fixture": "manifests/slide/1",
+        "float64": 0,
+        "fixed_point": 0,
+        "converted_diagnostic": 0,
+        "seconds": 0.0868755640000245,
+        "overflow": false,
+        "max_code_error": 0,
+        "max_real_error": 0.0004461028699769276
+      },
+      {
+        "fixture": "manifests/slide/2",
+        "float64": 13,
+        "fixed_point": 13,
+        "converted_diagnostic": 13,
+        "seconds": 0.07581575300002896,
+        "overflow": false,
+        "max_code_error": 1,
+        "max_real_error": 0.0005910840429135256
+      },
+      {
+        "fixture": "manifests/slide/3",
+        "float64": 26,
+        "fixed_point": 26,
+        "converted_diagnostic": 26,
+        "seconds": 0.06929718100002447,
+        "overflow": false,
+        "max_code_error": 1,
+        "max_real_error": 0.000540380235371174
+      },
+      {
+        "fixture": "manifests/full/0",
+        "float64": 19,
+        "fixed_point": 19,
+        "converted_diagnostic": 19,
+        "seconds": 0.06202743800008648,
+        "overflow": false,
+        "max_code_error": 1,
+        "max_real_error": 0.0005627134352121921
+      },
+      {
+        "fixture": "manifests/full/1",
+        "float64": 18,
+        "fixed_point": 18,
+        "converted_diagnostic": 18,
+        "seconds": 0.06719334700005675,
+        "overflow": false,
+        "max_code_error": 1,
+        "max_real_error": 0.0005959798566563812
+      },
+      {
+        "fixture": "manifests/full/2",
+        "float64": 26,
+        "fixed_point": 26,
+        "converted_diagnostic": 26,
+        "seconds": 0.0748177159999841,
+        "overflow": false,
+        "max_code_error": 0,
+        "max_real_error": 0.00045402884622225415
+      },
+      {
+        "fixture": "manifests/full/3",
+        "float64": 19,
+        "fixed_point": 19,
+        "converted_diagnostic": 19,
+        "seconds": 0.06423108000001321,
+        "overflow": false,
+        "max_code_error": 1,
+        "max_real_error": 0.000586121531917172
+      },
+      {
+        "fixture": "manifests/full/4",
+        "float64": 7,
+        "fixed_point": 7,
+        "converted_diagnostic": 7,
+        "seconds": 0.05568609700003435,
+        "overflow": false,
+        "max_code_error": 1,
+        "max_real_error": 0.0005575949752039122
+      },
+      {
+        "fixture": "manifests/eos/0",
+        "float64": 31,
+        "fixed_point": 31,
+        "converted_diagnostic": 31,
+        "seconds": 0.05333609600006639,
+        "overflow": false,
+        "max_code_error": 1,
+        "max_real_error": 0.0005301150174377156
+      },
+      {
+        "fixture": "manifests/a-dog/0",
+        "float64": 4,
+        "fixed_point": 4,
+        "converted_diagnostic": 4,
+        "seconds": 0.06527660599999763,
+        "overflow": false,
+        "max_code_error": 1,
+        "max_real_error": 0.0005104831629791917
+      },
+      {
+        "fixture": "manifests/a-dog/1",
+        "float64": 26,
+        "fixed_point": 26,
+        "converted_diagnostic": 26,
+        "seconds": 0.05402517300001364,
+        "overflow": false,
+        "max_code_error": 1,
+        "max_real_error": 0.0005870371765901439
+      },
+      {
+        "fixture": "manifests/a-dog/2",
+        "float64": 11,
+        "fixed_point": 11,
+        "converted_diagnostic": 11,
+        "seconds": 0.05377517099998386,
+        "overflow": false,
+        "max_code_error": 1,
+        "max_real_error": 0.0005014704014327798
+      },
+      {
+        "fixture": "manifests/a-dog/3",
+        "float64": 0,
+        "fixed_point": 0,
+        "converted_diagnostic": 0,
+        "seconds": 0.053786328999990474,
+        "overflow": false,
+        "max_code_error": 1,
+        "max_real_error": 0.000547574174910137
+      }
+    ],
+    "modulus": 262144,
+    "scale": 1024,
+    "ring": 16384,
+    "completed": true
+  },
+  "fixture_conversion/resources": {
+    "pid": 881,
+    "seconds": 5.758578209000007,
+    "peak_bytes": 187637760,
+    "phase_peak_bytes": {
+      "startup": 9306112,
+      "fixture-forward-0": 186327040,
+      "fixture-forward-3": 187375616,
+      "fixture-forward-6": 187506688,
+      "fixture-forward-9": 187637760,
+      "fixture-forward-13": 187637760,
+      "fixture-forward-15": 187637760,
+      "fixture-forward-18": 187637760,
+      "fixture-forward-20": 187637760,
+      "fixture-forward-23": 187637760,
+      "fixture-forward-26": 187637760,
+      "fixture-forward-29": 187637760,
+      "fixture-forward-30": 0
+    },
+    "guest_available_min_bytes": 7171907584,
+    "swap_peak_bytes": 0,
+    "completed": true
+  },
+  "decomposition/native": {
+    "package": "1.6.1.0.24.4",
+    "security": [
+      "HEStd_128_classic",
+      "STD128"
+    ],
+    "log_q": 26,
+    "scale": 1024,
+    "arbitrary_function_mode": false,
+    "modulus": 262144,
+    "radix": 16,
+    "ring": 16384,
+    "lwe_dimension": 1305,
+    "decomposition_seconds": 57.04774307299999,
+    "digit_to_boolean_error": "/root/openfhe-python-packager/build/openfhe-development/src/binfhe/lib/binfhe-base-scheme.cpp:l.323:EvalFunc(): Ciphertext modulus q must be <= ring dimension for arbitrary function evaluation",
+    "rows": [
+      {
+        "input": -0.00423639,
+        "digits": [
+          12,
+          15,
+          15,
+          15,
+          3
+        ],
+        "digit_moduli": [
+          16,
+          16,
+          16,
+          16,
+          4
+        ],
+        "reconstructed": 262140,
+        "switched": 262140,
+        "expected": 262140,
+        "reconstruction_correct": true,
+        "original_correct": true
+      },
+      {
+        "input": 0.01513671875,
+        "digits": [
+          15,
+          1,
+          0,
+          0,
+          0
+        ],
+        "digit_moduli": [
+          16,
+          16,
+          16,
+          16,
+          4
+        ],
+        "reconstructed": 31,
+        "switched": 15,
+        "expected": 16,
+        "reconstruction_correct": false,
+        "original_correct": false
+      },
+      {
+        "input": -54.366161,
+        "digits": [
+          9,
+          8,
+          6,
+          2,
+          3
+        ],
+        "digit_moduli": [
+          16,
+          16,
+          16,
+          16,
+          4
+        ],
+        "reconstructed": 206473,
+        "switched": 206473,
+        "expected": 206473,
+        "reconstruction_correct": true,
+        "original_correct": true
+      },
+      {
+        "input": 42.24366,
+        "digits": [
+          9,
+          15,
+          8,
+          10,
+          0
+        ],
+        "digit_moduli": [
+          16,
+          16,
+          16,
+          16,
+          4
+        ],
+        "reconstructed": 43257,
+        "switched": 43257,
+        "expected": 43258,
+        "reconstruction_correct": true,
+        "original_correct": false
+      }
+    ],
+    "completed": true
+  },
+  "decomposition/resources": {
+    "pid": 416,
+    "seconds": 139.236389208,
+    "peak_bytes": 5334740992,
+    "phase_peak_bytes": {
+      "startup": 9043968,
+      "decomposition-keys": 5333168128,
+      "eval-decomposition": 5333168128,
+      "digit-to-boolean": 5334740992
+    },
+    "guest_available_min_bytes": 2098024448,
+    "swap_peak_bytes": 0,
+    "completed": true
+  },
+  "decomposition_guarded_attempt/resources": {
+    "completed": false,
+    "error": "decomposition stopped on host memory reserve at decomposition-keys after 30.33 s; RSS 3125407744; guest available 4327043072; phase RSS {'startup': 8912896, 'decomposition-keys': 3125407744}; public bytes {}"
+  },
+  "decomposition_guarded_attempt/status": {
+    "active_phase": "decomposition-keys",
+    "elapsed_seconds": 30.334973977999997,
+    "child_peak_bytes": 3125407744,
+    "tree_peak_bytes": 3125407744,
+    "guest_min_bytes": 4327043072,
+    "host_min_bytes": 10485760,
+    "swap_peak_bytes": 0,
+    "temporary_bytes": 18,
+    "stop_reason": "host memory reserve",
+    "phase_peaks": {
+      "startup": 8912896,
+      "decomposition-keys": 3125407744
+    }
+  },
+  "decomposition_arbitrary/native": {
+    "package": "1.6.1.0.24.4",
+    "security": [
+      "HEStd_128_classic",
+      "STD128"
+    ],
+    "log_q": 26,
+    "scale": 1024,
+    "modulus": 262144,
+    "radix": 8,
+    "ring": 16384,
+    "lwe_dimension": 1305,
+    "completed": false,
+    "error": "/root/openfhe-python-packager/build/openfhe-development/src/binfhe/lib/binfhe-base-scheme.cpp:l.517:EvalDecomp(): Function only for large precision. For small precision, use bootstrapping directly"
+  },
+  "decomposition_arbitrary/resources": {
+    "pid": 889,
+    "seconds": 39.94189358799997,
+    "peak_bytes": 5334499328,
+    "phase_peak_bytes": {
+      "startup": 9830400,
+      "decomposition-keys": 5100011520,
+      "eval-decomposition": 5334499328
+    },
+    "guest_available_min_bytes": 2103660544,
+    "swap_peak_bytes": 0,
+    "completed": true
+  },
+  "fixed_point/native_arithmetic/native": {
+    "security": "STD128",
+    "signed_add": {
+      "seconds": 1.4633454049999273,
+      "gates": 30,
+      "actual": 4
+    },
+    "unsigned_fractional_product": {
+      "seconds": 15.002013711000018,
+      "gates": 433,
+      "actual": 10
+    },
+    "passed": true
+  },
+  "fixed_point/native_arithmetic/resources": {
+    "pid": 918,
+    "seconds": 26.71306619500001,
+    "peak_bytes": 993759232,
+    "phase_peak_bytes": {
+      "startup": 8912896,
+      "arithmetic-keygen": 984715264,
+      "word-addition": 993759232,
+      "word-multiplication-and-rescale": 993759232,
+      "word-verify": 0
+    },
+    "guest_available_min_bytes": 6346264576,
+    "swap_peak_bytes": 0,
+    "completed": true
+  }
+}

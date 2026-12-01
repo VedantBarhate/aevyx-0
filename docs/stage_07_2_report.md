@@ -100,3 +100,5 @@ $env:PYTHONPATH = (Resolve-Path .crypto-deps).Path
 $env:AEVYX_NATIVE_GENERATION = '1'
 python -m pytest -q --basetemp runs/stage_07_2/preservation/regression-tmp
 ```
+
+Stage 7.3 subsequently verified full-vocabulary selection with directly encrypted integers and a public-only evaluator. [Stage 7.3 report](stage_07_3_report.md).

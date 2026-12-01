@@ -1,0 +1,14 @@
+{
+  "pid": 416,
+  "seconds": 139.236389208,
+  "peak_bytes": 5334740992,
+  "phase_peak_bytes": {
+    "startup": 9043968,
+    "decomposition-keys": 5333168128,
+    "eval-decomposition": 5333168128,
+    "digit-to-boolean": 5334740992
+  },
+  "guest_available_min_bytes": 2098024448,
+  "swap_peak_bytes": 0,
+  "completed": true
+}

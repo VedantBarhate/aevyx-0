@@ -1,0 +1,20 @@
+{
+  "pid": 430,
+  "seconds": 360.50080204,
+  "peak_bytes": 994684928,
+  "phase_peak_bytes": {
+    "startup": 9568256,
+    "integer-bootstrap-keygen": 992456704,
+    "integer-key-size": 994422784,
+    "tournament-2": 994553856,
+    "tournament-4": 994553856,
+    "tournament-8": 994684928,
+    "tournament-16": 994684928,
+    "verify-16": 994684928,
+    "tournament-31": 994684928,
+    "verify-31": 0
+  },
+  "guest_available_min_bytes": 6325272576,
+  "swap_peak_bytes": 0,
+  "completed": true
+}

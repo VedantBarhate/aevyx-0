@@ -1,0 +1,107 @@
+{
+  "package": "1.6.1.0.24.4",
+  "security": [
+    "HEStd_128_classic",
+    "STD128"
+  ],
+  "log_q": 26,
+  "scale": 1024,
+  "arbitrary_function_mode": false,
+  "modulus": 262144,
+  "radix": 16,
+  "ring": 16384,
+  "lwe_dimension": 1305,
+  "decomposition_seconds": 57.04774307299999,
+  "digit_to_boolean_error": "/root/openfhe-python-packager/build/openfhe-development/src/binfhe/lib/binfhe-base-scheme.cpp:l.323:EvalFunc(): Ciphertext modulus q must be <= ring dimension for arbitrary function evaluation",
+  "rows": [
+    {
+      "input": -0.00423639,
+      "digits": [
+        12,
+        15,
+        15,
+        15,
+        3
+      ],
+      "digit_moduli": [
+        16,
+        16,
+        16,
+        16,
+        4
+      ],
+      "reconstructed": 262140,
+      "switched": 262140,
+      "expected": 262140,
+      "reconstruction_correct": true,
+      "original_correct": true
+    },
+    {
+      "input": 0.01513671875,
+      "digits": [
+        15,
+        1,
+        0,
+        0,
+        0
+      ],
+      "digit_moduli": [
+        16,
+        16,
+        16,
+        16,
+        4
+      ],
+      "reconstructed": 31,
+      "switched": 15,
+      "expected": 16,
+      "reconstruction_correct": false,
+      "original_correct": false
+    },
+    {
+      "input": -54.366161,
+      "digits": [
+        9,
+        8,
+        6,
+        2,
+        3
+      ],
+      "digit_moduli": [
+        16,
+        16,
+        16,
+        16,
+        4
+      ],
+      "reconstructed": 206473,
+      "switched": 206473,
+      "expected": 206473,
+      "reconstruction_correct": true,
+      "original_correct": true
+    },
+    {
+      "input": 42.24366,
+      "digits": [
+        9,
+        15,
+        8,
+        10,
+        0
+      ],
+      "digit_moduli": [
+        16,
+        16,
+        16,
+        16,
+        4
+      ],
+      "reconstructed": 43257,
+      "switched": 43257,
+      "expected": 43258,
+      "reconstruction_correct": true,
+      "original_correct": false
+    }
+  ],
+  "completed": true
+}

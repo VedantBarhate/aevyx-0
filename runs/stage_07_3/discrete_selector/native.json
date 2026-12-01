@@ -1,0 +1,109 @@
+{
+  "package": "1.6.1.0.24.4",
+  "security": "STD128",
+  "lattice_dimension": 554,
+  "ciphertext_modulus": 2048,
+  "setup_seconds": 5.739484975,
+  "evaluation_key_bytes": 915010125,
+  "api": [
+    "EvalSign",
+    "EvalDecomp",
+    "EvalBinGate",
+    "EvalNOT",
+    "EvalFloor",
+    "EvalFunc",
+    "BTKeyLoad"
+  ],
+  "cases": [
+    {
+      "candidates": 2,
+      "width": 8,
+      "fixture": "synthetic-tie",
+      "original": 0,
+      "expected_id": 0,
+      "expected_score": 18,
+      "actual_id": 0,
+      "actual_score": 18,
+      "encrypted_id_bytes": 22425,
+      "seconds": 2.882650299999998,
+      "gates": {
+        "XOR": 50,
+        "AND": 21,
+        "NOT": 2
+      },
+      "passed": true
+    },
+    {
+      "candidates": 4,
+      "width": 8,
+      "fixture": "synthetic-tie",
+      "original": 1,
+      "expected_id": 1,
+      "expected_score": 18,
+      "actual_id": 1,
+      "actual_score": 18,
+      "encrypted_id_bytes": 22425,
+      "seconds": 9.35843452,
+      "gates": {
+        "XOR": 150,
+        "AND": 63,
+        "NOT": 6
+      },
+      "passed": true
+    },
+    {
+      "candidates": 8,
+      "width": 8,
+      "fixture": "synthetic-tie",
+      "original": 3,
+      "expected_id": 3,
+      "expected_score": 18,
+      "actual_id": 3,
+      "actual_score": 18,
+      "encrypted_id_bytes": 22425,
+      "seconds": 19.186557346999997,
+      "gates": {
+        "XOR": 350,
+        "AND": 147,
+        "NOT": 14
+      },
+      "passed": true
+    },
+    {
+      "candidates": 16,
+      "width": 8,
+      "fixture": "synthetic-tie",
+      "original": 7,
+      "expected_id": 7,
+      "expected_score": 18,
+      "actual_id": 7,
+      "actual_score": 18,
+      "encrypted_id_bytes": 22425,
+      "seconds": 42.320350332,
+      "gates": {
+        "XOR": 750,
+        "AND": 315,
+        "NOT": 30
+      },
+      "passed": true
+    },
+    {
+      "candidates": 31,
+      "width": 32,
+      "fixture": "manifests/eos/0",
+      "original": 31,
+      "expected_id": 31,
+      "expected_score": 2768480,
+      "actual_id": 31,
+      "actual_score": 2768480,
+      "encrypted_id_bytes": 22425,
+      "seconds": 273.366061899,
+      "gates": {
+        "XOR": 5100,
+        "AND": 2070,
+        "NOT": 60
+      },
+      "passed": true
+    }
+  ]
+}

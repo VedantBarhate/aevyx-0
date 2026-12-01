@@ -1,0 +1,114 @@
+{
+  "package": "1.6.1.0.24.4",
+  "security": [
+    "HEStd_128_classic",
+    "STD128"
+  ],
+  "cases": [
+    {
+      "log_q": 25,
+      "scale": 1024,
+      "modulus": 131072,
+      "ring": 16384,
+      "lwe_dimension": 1305,
+      "input_level": 0,
+      "values": [
+        -0.00423639,
+        0.00423639,
+        -54.366161,
+        42.24366
+      ],
+      "expected": [
+        -4,
+        4,
+        -55671,
+        43258
+      ],
+      "actual": [
+        -4,
+        4,
+        -55671,
+        43258
+      ],
+      "overflow": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "decoded_max_error": 0.0004806250000015666,
+      "exact": 4,
+      "seconds": 2.364018177000048
+    },
+    {
+      "log_q": 26,
+      "scale": 1024,
+      "modulus": 262144,
+      "ring": 16384,
+      "lwe_dimension": 1305,
+      "input_level": 0,
+      "values": [
+        -0.00423639,
+        0.00423639,
+        -54.366161,
+        42.24366
+      ],
+      "expected": [
+        -4,
+        4,
+        -55671,
+        43258
+      ],
+      "actual": [
+        -4,
+        4,
+        -55671,
+        43257
+      ],
+      "overflow": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "decoded_max_error": 0.0004959374999984334,
+      "exact": 3,
+      "seconds": 0.43845085100002734
+    },
+    {
+      "log_q": 26,
+      "scale": 65536,
+      "modulus": 262144,
+      "ring": 16384,
+      "lwe_dimension": 1305,
+      "input_level": 0,
+      "values": [
+        -0.00423639,
+        0.00423639,
+        -54.366161,
+        42.24366
+      ],
+      "expected": [
+        -278,
+        278,
+        -3562941,
+        2768481
+      ],
+      "actual": [
+        -278,
+        278,
+        107075,
+        -115103
+      ],
+      "overflow": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "decoded_max_error": 55.999995838867186,
+      "exact": 2,
+      "seconds": 0.39037107500001866
+    }
+  ]
+}
