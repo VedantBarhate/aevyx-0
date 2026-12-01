@@ -95,6 +95,10 @@ The first secure comparison peaked at 6.89 GiB RSS. Stage 7 reached Level 1. The
 
 Stage 7.1 recovered a two-value public-only encrypted comparison using direct key-file I/O. The study also measured signed switching precision and tested indicator correction on the existing secure profile. The completion level remains Level 1 until a full 32-slot encrypted token selector verifies successfully. [Stage 7.1 verification report](docs/stage_07_1_report.md).
 
+## Stage 7.2 encrypted selection composition
+
+Stage 7.2 verified a four-candidate encrypted pairwise selector built from one encrypted score vector. The eight-candidate composition stopped at the WSL memory reserve. The full vocabulary and integrated selector remain open, so Stage 7 remains at Level 1. [Stage 7.2 report](docs/stage_07_2_report.md).
+
 ## Generate and verify the dataset
 
 Run these commands from the repository root after setup:

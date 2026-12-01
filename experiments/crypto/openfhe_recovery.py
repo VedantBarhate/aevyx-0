@@ -129,19 +129,65 @@ def proc_kib(path, name):
     return 0
 
 
-def invoke(mode, folder):
-    command = [
-        sys.executable,
-        "-m",
-        __name__ if __name__ != "__main__" else "experiments.crypto.openfhe_recovery",
-        mode,
-        str(folder),
-    ]
+def tree_rss(pid):
+    """Sum working sets for the child process and any descendants."""
+    task = Path(f"/proc/{pid}/task/{pid}/children")
+    try:
+        children = [int(value) for value in task.read_text().split()]
+        used = proc_kib(Path(f"/proc/{pid}/status"), "VmRSS") * 1024
+    except FileNotFoundError:
+        return 0
+    return used + sum(tree_rss(child) for child in children)
+
+
+def windows_available():
+    """Return the Windows counter through WSL interop when accessible."""
+    program = Path("/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe")
+    if not program.is_file():
+        return None
+    try:
+        result = subprocess.run(
+            [
+                str(program),
+                "-NoProfile",
+                "-NonInteractive",
+                "-Command",
+                r"[int](Get-Counter '\Memory\Available MBytes').CounterSamples[0].CookedValue",
+            ],
+            capture_output=True,
+            timeout=4,
+            check=True,
+        )
+        return (
+            int(result.stdout.decode(errors="replace").replace(chr(0), "").strip())
+            * 1024**2
+        )
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return None
+
+
+def invoke(mode, folder, *, command=None, telemetry=None):
+    command = (
+        command
+        if command is not None
+        else [
+            sys.executable,
+            "-m",
+            __name__
+            if __name__ != "__main__"
+            else "experiments.crypto.openfhe_recovery",
+            mode,
+            str(folder),
+        ]
+    )
     start = monotonic()
     peak = 0
     phase_peaks = {}
     available_min = None
     swap_peak = 0
+    tree_peak = 0
+    host_min = None
+    last_snapshot = -15
     with subprocess.Popen(
         command, stdout=subprocess.PIPE, env=dict(os.environ, OMP_NUM_THREADS="2")
     ) as process:
@@ -190,6 +236,42 @@ def invoke(mode, folder):
                         if seconds > 600
                         else None
                     )
+                    if telemetry is not None:
+                        tree_peak = max(tree_peak, rss, tree_rss(process.pid))
+                        if seconds - last_snapshot >= 15:
+                            host_available = windows_available()
+                            if host_available is not None:
+                                host_min = (
+                                    host_available
+                                    if host_min is None
+                                    else min(host_min, host_available)
+                                )
+                            last_snapshot = seconds
+                        if host_min is not None and host_min < 384 * 1024**2:
+                            reason = reason or "host memory reserve"
+                        if tree_peak > CAP:
+                            reason = reason or "process-tree RSS"
+                        telemetry.write_text(
+                            json.dumps(
+                                dict(
+                                    active_phase=phase,
+                                    elapsed_seconds=seconds,
+                                    child_peak_bytes=peak,
+                                    tree_peak_bytes=tree_peak,
+                                    guest_min_bytes=available_min,
+                                    host_min_bytes=host_min,
+                                    swap_peak_bytes=swap_peak,
+                                    temporary_bytes=sum(
+                                        p.stat().st_size for p in folder.iterdir()
+                                    ),
+                                    stop_reason=reason,
+                                    phase_peaks=phase_peaks,
+                                ),
+                                indent=2,
+                            )
+                            + "\n",
+                            encoding="utf-8",
+                        )
                     if reason:
                         files = {
                             p.name: p.stat().st_size

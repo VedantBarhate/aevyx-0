@@ -57,3 +57,5 @@ $env:PYTHONPATH = (Resolve-Path .crypto-deps).Path
 $env:AEVYX_NATIVE_GENERATION = '1'
 python -m pytest -q --basetemp runs/stage_07_1/preservation/regression-tmp
 ```
+
+See the [Stage 7.2 verification report](stage_07_2_report.md) for the bounded composition follow-up.

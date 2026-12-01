@@ -148,3 +148,15 @@ See the [Stage 7 verification report](stage_07_report.md) for measured argmax ga
 | AEVYX-S7R-011 to 015 | The natural 32-slot attempt stopped on guest memory. Public vocabulary, integration, embedding and refresh gates stayed open. |
 
 See the [Stage 7.1 verification report](stage_07_1_report.md) for native selector and integration status.
+
+## Stage 7.2 selection composition
+
+| Experiment | Evidence |
+| --- | --- |
+| S7.2-001 to 003 | Preserved the original artifacts, added phase/resource supervision, and reused one switching-key setup across packed calls. |
+| S7.2-004 | The native logQ-26 profile accepted the larger domain and matched six of eight signed probes. |
+| S7.2-005 to 006 | Verified encrypted packing, reconstruction and dominance for four candidates. |
+| S7.2-007 | The eight-candidate path stopped during its first comparison. A four-slot rank-count run returned a large off-target indicator. |
+| S7.2-008 | Native two-round tournament finished and produced the wrong ID on the close-margin fixture. |
+
+See the [Stage 7.2 verification report](stage_07_2_report.md) for the benchmarks, rank-count experiment and gated integration.

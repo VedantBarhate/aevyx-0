@@ -44,12 +44,14 @@ def context(
     return fhe, cc
 
 
-def switching_setup(fhe, cc, slots, argmax, alternative, forward_only=False):
+def switching_setup(
+    fhe, cc, slots, argmax, alternative, forward_only=False, *, log_q=25
+):
     """Set up native standard-security FHEW and bounded signed encoding."""
     params = fhe.SchSwchParams()
     params.SetSecurityLevelCKKS(fhe.HEStd_128_classic)
     params.SetSecurityLevelFHEW(fhe.STD128)
-    params.SetCtxtModSizeFHEWLargePrec(25)
+    params.SetCtxtModSizeFHEWLargePrec(log_q)
     params.SetNumSlotsCKKS(slots)
     params.SetNumValues(slots)
     params.SetComputeArgmin(argmax)

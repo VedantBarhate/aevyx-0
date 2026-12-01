@@ -113,7 +113,7 @@ def bounds(client, model):
     return rows
 
 
-def conditioned_full_window(client, model):
+def conditioned_full_window(client, model, *, partitions=1):
     """Condition on the actual final token and combine each prior row's 32 legal choices."""
 
     def weights(name):
@@ -159,19 +159,28 @@ def conditioned_full_window(client, model):
                 for a, col in zip(acc, zip(*contributions))
             ]
         h = [plus(times(a, divisor), (u + b, u + b)) for a, u, b in zip(acc, x, ob)]
-        z = affine(h, model["upw"], model["upb"])
-        res = affine([activation(a) for a in z], model["downw"], model["downb"])
-        h = [plus(a, b) for a, b in zip(h, res)]
-        logits = affine(h, model["headw"], model["headb"])
-        lower, upper = min(a for a, _ in logits), max(b for _, b in logits)
-        lo = lower if lo is None else min(lo, lower)
-        hi = upper if hi is None else max(hi, upper)
-        for a, b in combinations([*range(30), 31], 2):
-            interval = sum_intervals(
-                (times(x, (u - v, u - v)) for x, u, v in zip(h, heads[a], heads[b])),
-                (hb[a] - hb[b], hb[a] - hb[b]),
-            )
-            gap = max(gap, abs(interval[0]), abs(interval[1]))
+        axis = max(range(len(h)), key=lambda i: h[i][1] - h[i][0])
+        start, stop = h[axis]
+        step = (stop - start) / partitions
+        for segment in range(partitions):
+            subset = h.copy()
+            subset[axis] = (start + segment * step, start + (segment + 1) * step)
+            z = affine(subset, model["upw"], model["upb"])
+            res = affine([activation(a) for a in z], model["downw"], model["downb"])
+            output = [plus(a, b) for a, b in zip(subset, res)]
+            logits = affine(output, model["headw"], model["headb"])
+            lower, upper = min(a for a, _ in logits), max(b for _, b in logits)
+            lo = lower if lo is None else min(lo, lower)
+            hi = upper if hi is None else max(hi, upper)
+            for a, b in combinations([*range(30), 31], 2):
+                interval = sum_intervals(
+                    (
+                        times(x, (u - v, u - v))
+                        for x, u, v in zip(output, heads[a], heads[b])
+                    ),
+                    (hb[a] - hb[b], hb[a] - hb[b]),
+                )
+                gap = max(gap, abs(interval[0]), abs(interval[1]))
     return dict(
         lower=lo.__floor__(), upper=hi.__ceil__(), eligible_difference=gap.__ceil__()
     )
