@@ -168,3 +168,7 @@ Native OpenFHE tournament gates passed at 2, 4, 8, 16 and 31 candidates. An inde
 ## Stage 7.4 integer transformer
 
 The integer model export, interval-width analysis, exact word-level checks and symbolic operation counts are separate from the guarded native affine and arithmetic experiments. The full-context native graph is gated on measured runtime. [Stage 7.4 report](stage_07_4_report.md).
+
+## Stage 7.5 TFHE-rs radix experiments
+
+Stage 7.5 pins TFHE-rs 1.4.3, runs guarded release probes, and measures the eight-lane frozen affine projection in a separate evaluation process. See the [radix workload and benchmarks](radix_transformer_benchmarks.md) for the distinction between native measurements and the full-model projection.

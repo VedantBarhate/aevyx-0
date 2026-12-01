@@ -187,3 +187,7 @@ Stage 7.3 reached Level 3 for directly encrypted fixed-point scores. A fresh eva
 ## Stage 7.4 fixed-point transformer research
 
 Aevyx-0I reproduces the frozen Aevyx-0R equations in integer arithmetic. A fresh public-only OpenFHE evaluator verified one frozen query projection lane. The full Boolean forward graph connects to the existing selector in plaintext circuit tests, with a native computation cost above the experiment budget. Stage 7 remains at Level 3 for directly encrypted integer scores. [Stage 7.4 report](docs/stage_07_4_report.md).
+
+## Stage 7.5 TFHE-rs radix research
+
+A fresh public-only TFHE-rs evaluator verified all eight frozen query outputs exactly. A projection from the measured affine cost exceeds the full native inference budget at existing widths. Stage 7 remains Level 3 for directly encrypted integer scores. [Stage 7.5 report](docs/stage_07_5_report.md).

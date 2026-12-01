@@ -7,3 +7,5 @@ The earlier secure CKKS bootstrap recovered capacity on a separate numerical vec
 Stage 7.3 produced an encrypted 32-lane one-hot output and encrypted EOS in an independent public-only run over directly encrypted scores. Embedding projection, a compatible CKKS refresh of that output, and ciphertext-only integration with the transformer still lack verification. [Stage 7.3 report](stage_07_3_report.md).
 
 Stage 7.4 has no native integrated word output available for an embedding or renewal test. Stage 8 readiness remains open. [Stage 7.4 report](stage_07_4_report.md).
+
+Stage 7.5 has no integrated native TFHE-rs output available for an embedding or ciphertext-reuse trial. Stage 8 readiness remains open. [Stage 7.5 report](stage_07_5_report.md).
