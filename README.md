@@ -183,3 +183,7 @@ python -m benchmarks.plaintext_inference --ngram --output benchmarks/ngram.json
 ## Stage 7.3 integer-domain selection
 
 Stage 7.3 reached Level 3 for directly encrypted fixed-point scores. A fresh evaluator used public evaluation material to select among all 31 eligible tokens and return encrypted token, score, one-hot and EOS outputs. The public-only run peaked at 0.94 GiB evaluator RSS. The milestone verified 133 regression tests and 114 preserved artifact fingerprints. CKKS-to-LWE conversion was verified on frozen score vectors. Transformer-to-selector integration and Stage 8 readiness remain open. [Stage 7.3 report](docs/stage_07_3_report.md).
+
+## Stage 7.4 fixed-point transformer research
+
+Aevyx-0I reproduces the frozen Aevyx-0R equations in integer arithmetic. A fresh public-only OpenFHE evaluator verified one frozen query projection lane. The full Boolean forward graph connects to the existing selector in plaintext circuit tests, with a native computation cost above the experiment budget. Stage 7 remains at Level 3 for directly encrypted integer scores. [Stage 7.4 report](docs/stage_07_4_report.md).

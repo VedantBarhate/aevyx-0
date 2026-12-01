@@ -164,3 +164,7 @@ See the [Stage 7.2 verification report](stage_07_2_report.md) for the benchmarks
 ## Stage 7.3 integer-domain selection
 
 Native OpenFHE tournament gates passed at 2, 4, 8, 16 and 31 candidates. An independent public-only 31-candidate run verified token, score, one-hot and EOS on the BOS-highest fixture. The plaintext format matrix covers all 47 frozen fixtures. Separate experiments measure CKKS-to-LWE switching, encrypted digit conversion and small native fixed-point arithmetic. [Stage 7.3 report](stage_07_3_report.md) and [integer selection benchmarks](integer_selection_benchmarks.md).
+
+## Stage 7.4 integer transformer
+
+The integer model export, interval-width analysis, exact word-level checks and symbolic operation counts are separate from the guarded native affine and arithmetic experiments. The full-context native graph is gated on measured runtime. [Stage 7.4 report](stage_07_4_report.md).

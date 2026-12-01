@@ -5,3 +5,5 @@ The bridge depends on a verified encrypted 32-lane token indicator in a compatib
 The earlier secure CKKS bootstrap recovered capacity on a separate numerical vector. No refresh or embedding projection has been verified on an actual full-vocabulary selector output. OpenFHE level and scaling-state measurements are specific to each experiment. Stage 8 readiness remains open. [Stage 7.2 verification](stage_07_2_report.md).
 
 Stage 7.3 produced an encrypted 32-lane one-hot output and encrypted EOS in an independent public-only run over directly encrypted scores. Embedding projection, a compatible CKKS refresh of that output, and ciphertext-only integration with the transformer still lack verification. [Stage 7.3 report](stage_07_3_report.md).
+
+Stage 7.4 has no native integrated word output available for an embedding or renewal test. Stage 8 readiness remains open. [Stage 7.4 report](stage_07_4_report.md).

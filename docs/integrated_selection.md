@@ -7,3 +7,5 @@ Integration is gated by a secure 32-slot selector on natural and policy fixtures
 A full migration would need a compatible CKKS context and packing plan for the frozen transformer, mask/extraction operations and final selector. Level measurements from the small circuits do not establish that integrated budget. TenSEAL ciphertexts remain in their own cryptographic format. [Stage 7.1 public evaluator](public_evaluator_verification.md).
 
 Stage 7.3 verified full-vocabulary BinFHE selection and a fresh public-only evaluator with directly encrypted inputs. CKKS-to-LWE conversion measurements use prepared score vectors. Supplying compatible Boolean scores from actual encrypted model output remains the integration gate. [Stage 7.3 report](stage_07_3_report.md).
+
+Stage 7.4 lowers the fixed-point transformer and connects its output words to the existing selector in plaintext circuit tests. Native full integration is gated by the measured cost of the Boolean implementation. [Stage 7.4 integration evidence](integrated_selection_verification.md).
