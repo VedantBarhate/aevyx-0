@@ -9,9 +9,7 @@ The historical CPU host was Windows 11, Ryzen 5 5600H, 12 logical CPUs and appro
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt -r requirements-app.txt
-python -m pip install --only-binary=:all: --target .crypto-deps -r requirements-crypto.txt
-$env:PYTHONPATH = (Resolve-Path .crypto-deps).Path
+python -m pip install -r requirements.txt
 python -m scripts.inspect_model
 ```
 

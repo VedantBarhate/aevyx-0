@@ -1,0 +1,989 @@
+{
+  "private_ckks": {
+    "records": [
+      {
+        "mode": "ckks",
+        "prompt": "",
+        "input": {
+          "normalized": "",
+          "ids": [
+            30
+          ],
+          "bos": 30,
+          "retained": [
+            30
+          ],
+          "truncated": 0,
+          "positions": [
+            0
+          ],
+          "seconds": 0.00014600000577047467
+        },
+        "budget": 1,
+        "timestamp": "2026-12-02T16:34:50.647514+00:00",
+        "model": "Aevyx-0R",
+        "checkpoint_sha256": "59e096606309870951b09e1c7ab76fdd8ae8da0c55da920863a14a77459c3ba7",
+        "steps": [
+          {
+            "token": 19,
+            "context": [
+              30
+            ],
+            "logits": [
+              8.06414876386757,
+              1.1335738125330455,
+              1.5711421033559787,
+              0.014975328365123608,
+              0.3578033768086329,
+              -2.997122934042471,
+              -3.6603252153404124,
+              -3.485211110736028,
+              3.4808274150238123,
+              -10.665548829735705,
+              -9.680528107934963,
+              0.6053020825512496,
+              -2.2887116014479565,
+              0.9752148602858738,
+              4.698139519292523,
+              -4.825270900423721,
+              -13.551883095334608,
+              1.6899280963845982,
+              4.405939485691544,
+              9.405321106290916,
+              1.4150755075528731,
+              -4.6247399442271915,
+              2.783074329689774,
+              -1.7270057034404263,
+              -3.0079010929229586,
+              -2.088689336606898,
+              -7.502963487276617,
+              1.7647197109535167,
+              -10.231680098252625,
+              -14.112770242891312,
+              -23.267308357265136,
+              -26.279424096932814
+            ],
+            "receipt": {
+              "status": "succeeded",
+              "seconds": 6.5,
+              "steps": 1,
+              "metrics": {
+                "peak_bytes": {
+                  "client": 575275008,
+                  "worker": 3821199360,
+                  "combined": 4396474368
+                },
+                "ipc": {
+                  "sent_bytes": 1824391,
+                  "received_bytes": 266786,
+                  "diagnostics_bytes": 4389,
+                  "send_seconds": 0.0016187000001082197,
+                  "worker_cpu_seconds": 10.140625,
+                  "resident_sample": {
+                    "client": 66990080,
+                    "worker": 913162240,
+                    "combined": 980152320
+                  }
+                }
+              },
+              "input_bytes": 1824275,
+              "output_bytes": 262389,
+              "request_framing_seconds": 0.001036700006807223,
+              "http_submit_seconds": 0.01885029999539256,
+              "http_download_seconds": 0.02236800000537187,
+              "encryption": [
+                {
+                  "encrypt": 0.04065680000348948,
+                  "serialize": 0.04768220000551082
+                }
+              ],
+              "decryption": {
+                "deserialize": 0.001494500000262633,
+                "decrypt": 0.0019296000100439414
+              },
+              "token": 19,
+              "margin": 1.3411723424233468,
+              "reference_token": 19,
+              "max_absolute_error": 0.00013184609965222194
+            },
+            "request_ciphertext": {
+              "prefix_hex": "0a01201299ab6f5ea110040102000099d51b000000000028",
+              "bytes": 1824169,
+              "sha256": "d962ed827978dbbf3b4f2067cdf018b75bc469449c62c87c57001e021fcc3e16"
+            },
+            "response_ciphertext": {
+              "prefix_hex": "0a0120128381105ea1100401020000830004000000000028",
+              "bytes": 262291,
+              "sha256": "bdcc18a040aa234be7e3cdfe662b868db46f538fdd3ac912bdf4c3aa0a67bdbe"
+            },
+            "request_ciphertexts": 1,
+            "reference_logits": [
+              8.064078321834554,
+              1.1335428689464886,
+              1.5711559448116055,
+              0.014981653794335248,
+              0.35780946311630335,
+              -2.9970739057640188,
+              -3.660318186019352,
+              -3.4852161046619066,
+              3.480837040623803,
+              -10.6654849177205,
+              -9.68045749167264,
+              0.6052652422468139,
+              -2.2887153975825436,
+              0.9751876756258591,
+              4.69812432864225,
+              -4.825252083194517,
+              -13.551774065280268,
+              1.6898825097087578,
+              4.40588676373929,
+              9.405277984812479,
+              1.4150761432576622,
+              -4.6247023526469055,
+              2.783045373647174,
+              -1.7269772423376517,
+              -3.007882783747461,
+              -2.0887068741194668,
+              -7.502887270103106,
+              1.7647074855071794,
+              -10.231616024737692,
+              -14.112751755601298,
+              -23.267176511165484,
+              -26.279293864853464
+            ],
+            "comparison": {
+              "mae": 3.9053314896583466e-05,
+              "max_error": 0.00013184609965222194,
+              "reference_winner": 19,
+              "winner_agrees": true
+            }
+          }
+        ],
+        "metrics": {
+          "key_bytes": 510340408,
+          "key_setup_seconds": {
+            "context": 5.4885197000112385,
+            "galois": 4.679367500008084
+          },
+          "key_export_seconds": 14.163282000008621,
+          "http_session_seconds": 16.90767900001083,
+          "public_worker": {
+            "context_seconds": 10.674532500008354,
+            "load_seconds": 0.06140120000054594,
+            "has_secret": false
+          },
+          "session_reuse": false,
+          "total_seconds": 48.96644980000565,
+          "tokenization_seconds": 0.00014600000577047467,
+          "completed_tokens": 1,
+          "tokens_per_second": 0.020422146267175055
+        },
+        "classification": "Live private CKKS \u00b7 client-assisted",
+        "continuation": "t",
+        "token_ids": [
+          19
+        ],
+        "stop_reason": "max_tokens",
+        "verification_scope": "Native CKKS with trusted decryption and selection per token",
+        "pytorch_reference": {
+          "token_ids": [
+            19
+          ],
+          "logits": [
+            8.064077377319336,
+            1.133542537689209,
+            1.5711561441421509,
+            0.014982223510742188,
+            0.35780978202819824,
+            -2.997073173522949,
+            -3.66031813621521,
+            -3.485215663909912,
+            3.480837345123291,
+            -10.665483474731445,
+            -9.680456161499023,
+            0.6052649021148682,
+            -2.288715362548828,
+            0.9751877188682556,
+            4.698123931884766,
+            -4.825252532958984,
+            -13.551774024963379,
+            1.6898821592330933,
+            4.405887126922607,
+            9.405278205871582,
+            1.4150757789611816,
+            -4.624701976776123,
+            2.7830448150634766,
+            -1.7269783020019531,
+            -3.007883071899414,
+            -2.088707447052002,
+            -7.50288724899292,
+            1.7647079229354858,
+            -10.231614112854004,
+            -14.112751960754395,
+            -23.26717758178711,
+            -26.279293060302734
+          ],
+          "comparison": {
+            "mae": 3.9260118070363545e-05,
+            "max_error": 0.00013103663007996147,
+            "reference_winner": 19,
+            "winner_agrees": true
+          }
+        }
+      },
+      {
+        "mode": "ckks",
+        "prompt": "a",
+        "input": {
+          "normalized": "a",
+          "ids": [
+            30,
+            0
+          ],
+          "bos": 30,
+          "retained": [
+            30,
+            0
+          ],
+          "truncated": 0,
+          "positions": [
+            0,
+            1
+          ],
+          "seconds": 3.7999998312443495e-05
+        },
+        "budget": 1,
+        "timestamp": "2026-12-02T16:35:39.617546+00:00",
+        "model": "Aevyx-0R",
+        "checkpoint_sha256": "59e096606309870951b09e1c7ab76fdd8ae8da0c55da920863a14a77459c3ba7",
+        "steps": [
+          {
+            "token": 19,
+            "context": [
+              30,
+              0
+            ],
+            "logits": [
+              -1.6688962633373718,
+              0.5060897337843577,
+              2.1366275724758745,
+              2.241263068659016,
+              1.6023409092336358,
+              2.792234172576665,
+              1.8310750059439818,
+              -15.750768559212007,
+              0.9468887902436227,
+              -12.620797728852592,
+              1.8413739948721746,
+              1.6280936383664808,
+              1.9160044032552763,
+              3.179269637904648,
+              -0.37084118546463496,
+              -0.1187177195844206,
+              -9.642726199863896,
+              3.3412628780159404,
+              2.309653175520322,
+              3.706715365934094,
+              -2.1889260856898938,
+              0.7938285972381077,
+              0.819754467669089,
+              -2.77518834268147,
+              2.532086335415503,
+              -7.402999900921573,
+              2.692533445896558,
+              0.15097847814430254,
+              -5.857033594037014,
+              -16.038640825314836,
+              -15.194291984922964,
+              -32.69415065977144
+            ],
+            "receipt": {
+              "status": "succeeded",
+              "seconds": 9.969000000011874,
+              "steps": 1,
+              "metrics": {
+                "peak_bytes": {
+                  "client": 548528128,
+                  "worker": 3824934912,
+                  "combined": 4373123072
+                },
+                "ipc": {
+                  "sent_bytes": 3648896,
+                  "received_bytes": 268557,
+                  "diagnostics_bytes": 6160,
+                  "send_seconds": 0.003038299997569993,
+                  "worker_cpu_seconds": 15.3125,
+                  "resident_sample": {
+                    "client": 38002688,
+                    "worker": 925421568,
+                    "combined": 963424256
+                  }
+                }
+              },
+              "input_bytes": 3648780,
+              "output_bytes": 262389,
+              "request_framing_seconds": 0.0023811999999452382,
+              "http_submit_seconds": 0.0294692000024952,
+              "http_download_seconds": 0.02489110000897199,
+              "encryption": [
+                {
+                  "encrypt": 0.06347599999571685,
+                  "serialize": 0.04089340000064112
+                },
+                {
+                  "encrypt": 0.03234390000579879,
+                  "serialize": 0.0408805999904871
+                }
+              ],
+              "decryption": {
+                "deserialize": 0.0016555000038351864,
+                "decrypt": 0.005706800002371892
+              },
+              "token": 19,
+              "margin": 0.36545248791815377,
+              "reference_token": 19,
+              "max_absolute_error": 0.00022088082093318917
+            },
+            "request_ciphertext": {
+              "prefix_hex": "0a012012a9ad6f5ea1100401020000a9d61b000000000028",
+              "bytes": 1824441,
+              "sha256": "d895892ddc17f694f708df6638ef188b7830fecb243391da60e0c3cabd55e73d"
+            },
+            "response_ciphertext": {
+              "prefix_hex": "0a0120128381105ea1100401020000830004000000000028",
+              "bytes": 262291,
+              "sha256": "47bffe9b30955c962a853476a94f2917ffba6ed97e5a9c71d14bb8d93ad7e773"
+            },
+            "request_ciphertexts": 2,
+            "reference_logits": [
+              -1.6689104660936582,
+              0.5060762602958784,
+              2.1366316177281583,
+              2.241256520340464,
+              1.6023325196393878,
+              2.7922333205466057,
+              1.8310685399581512,
+              -15.750676248341238,
+              0.9468990374979036,
+              -12.620696455099417,
+              1.8413994357358683,
+              1.628068262252325,
+              1.9159934236770022,
+              3.179242936680709,
+              -0.3708280634866492,
+              -0.11869488927521288,
+              -9.642615572507204,
+              3.341219971709485,
+              2.3096142910871085,
+              3.7066999667686242,
+              -2.188902116272256,
+              0.7938483755725065,
+              0.8197490494971085,
+              -2.775146234500804,
+              2.532073181444674,
+              -7.402954715226222,
+              2.6925025228451465,
+              0.15093999062289143,
+              -5.857035914099149,
+              -16.038611142729874,
+              -15.194142254309503,
+              -32.693929778950505
+            ],
+            "comparison": {
+              "mae": 3.7866095569717186e-05,
+              "max_error": 0.00022088082093318917,
+              "reference_winner": 19,
+              "winner_agrees": true
+            }
+          }
+        ],
+        "metrics": {
+          "key_bytes": 510330319,
+          "key_setup_seconds": {
+            "context": 5.876379599998472,
+            "galois": 4.505302699995809
+          },
+          "key_export_seconds": 15.454478399988147,
+          "http_session_seconds": 18.680549900003825,
+          "public_worker": {
+            "context_seconds": 11.584242099997937,
+            "load_seconds": 0.05216410000866745,
+            "has_secret": false
+          },
+          "session_reuse": false,
+          "total_seconds": 55.929500400001416,
+          "tokenization_seconds": 3.7999998312443495e-05,
+          "completed_tokens": 1,
+          "tokens_per_second": 0.01787965193409764
+        },
+        "classification": "Live private CKKS \u00b7 client-assisted",
+        "continuation": "t",
+        "token_ids": [
+          19
+        ],
+        "stop_reason": "max_tokens",
+        "verification_scope": "Native CKKS with trusted decryption and selection per token",
+        "pytorch_reference": {
+          "token_ids": [
+            19
+          ],
+          "logits": [
+            -1.6689108610153198,
+            0.5060761570930481,
+            2.136631488800049,
+            2.2412567138671875,
+            1.6023324728012085,
+            2.7922332286834717,
+            1.831068754196167,
+            -15.750677108764648,
+            0.9468987584114075,
+            -12.620697021484375,
+            1.841399073600769,
+            1.628068208694458,
+            1.9159936904907227,
+            3.1792430877685547,
+            -0.3708280324935913,
+            -0.11869478225708008,
+            -9.64261531829834,
+            3.341219902038574,
+            2.3096141815185547,
+            3.706700563430786,
+            -2.1889021396636963,
+            0.7938485145568848,
+            0.8197489976882935,
+            -2.775146484375,
+            2.5320732593536377,
+            -7.402955055236816,
+            2.692502737045288,
+            0.15094006061553955,
+            -5.857034683227539,
+            -16.038610458374023,
+            -15.194141387939453,
+            -32.693931579589844
+          ],
+          "comparison": {
+            "mae": 3.772163265750115e-05,
+            "max_error": 0.00021908018159422227,
+            "reference_winner": 19,
+            "winner_agrees": true
+          }
+        }
+      },
+      {
+        "mode": "ckks",
+        "prompt": "the",
+        "input": {
+          "normalized": "the",
+          "ids": [
+            30,
+            19,
+            7,
+            4
+          ],
+          "bos": 30,
+          "retained": [
+            30,
+            19,
+            7,
+            4
+          ],
+          "truncated": 0,
+          "positions": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "seconds": 0.0002170999941881746
+        },
+        "budget": 1,
+        "timestamp": "2026-12-02T16:36:35.559110+00:00",
+        "model": "Aevyx-0R",
+        "checkpoint_sha256": "59e096606309870951b09e1c7ab76fdd8ae8da0c55da920863a14a77459c3ba7",
+        "steps": [
+          {
+            "token": 26,
+            "context": [
+              30,
+              19,
+              7,
+              4
+            ],
+            "logits": [
+              4.358564081455105,
+              0.8836996615061061,
+              0.39470662582350563,
+              1.3434810245555056,
+              2.793105308928059,
+              2.9875611909163533,
+              -0.6125808776679944,
+              -23.23370188361667,
+              0.3767807342192197,
+              -19.872139632279165,
+              -2.567407023156327,
+              3.5353153782081184,
+              1.9421727380205414,
+              4.375538443091171,
+              1.3130815719485551,
+              -3.5654845313272285,
+              -17.988031877081195,
+              5.091900255671844,
+              3.430948060383417,
+              3.103243384751027,
+              -2.0728872261312308,
+              -0.887681059257347,
+              2.2019555440817316,
+              -4.819174182429068,
+              2.628060409673144,
+              -12.477037212268337,
+              7.502174873236812,
+              4.0441529786110735,
+              -0.7946727614266288,
+              -16.316869230297677,
+              -30.069165288585133,
+              -53.99735944945255
+            ],
+            "receipt": {
+              "status": "succeeded",
+              "seconds": 13.35899999999674,
+              "steps": 1,
+              "metrics": {
+                "peak_bytes": {
+                  "client": 545341440,
+                  "worker": 3732258816,
+                  "combined": 4271149056
+                },
+                "ipc": {
+                  "sent_bytes": 7297645,
+                  "received_bytes": 272115,
+                  "diagnostics_bytes": 9718,
+                  "send_seconds": 0.004939999998896383,
+                  "worker_cpu_seconds": 21.546875,
+                  "resident_sample": {
+                    "client": 35909632,
+                    "worker": 932233216,
+                    "combined": 968142848
+                  }
+                }
+              },
+              "input_bytes": 7297529,
+              "output_bytes": 262389,
+              "request_framing_seconds": 0.008694500007550232,
+              "http_submit_seconds": 0.04619059999822639,
+              "http_download_seconds": 0.01973050000378862,
+              "encryption": [
+                {
+                  "encrypt": 0.03316249999625143,
+                  "serialize": 0.04023769999912474
+                },
+                {
+                  "encrypt": 0.04169420000107493,
+                  "serialize": 0.051291600000695325
+                },
+                {
+                  "encrypt": 0.03498139999283012,
+                  "serialize": 0.04080010000325274
+                },
+                {
+                  "encrypt": 0.03115569999499712,
+                  "serialize": 0.04136089999519754
+                }
+              ],
+              "decryption": {
+                "deserialize": 0.0009737000073073432,
+                "decrypt": 0.0018800999969244003
+              },
+              "token": 26,
+              "margin": 2.4102746175649683,
+              "reference_token": 26,
+              "max_absolute_error": 0.0002864995527716019
+            },
+            "request_ciphertext": {
+              "prefix_hex": "0a01201284ab6f5ea110040102000084d51b000000000028",
+              "bytes": 1824148,
+              "sha256": "771087c446ca79088a5c1f31cfe8f3ce9e4a08a155cb2d2815fe09a4852f72b3"
+            },
+            "response_ciphertext": {
+              "prefix_hex": "0a0120128381105ea1100401020000830004000000000028",
+              "bytes": 262291,
+              "sha256": "65e62df396df94aac8a142a3004efa48a3352e48bf178d6f540b4988fc68fbee"
+            },
+            "request_ciphertexts": 4,
+            "reference_logits": [
+              4.358578810241832,
+              0.8837004454639679,
+              0.3947257127851096,
+              1.3435173031844805,
+              2.793092855624791,
+              2.987571444708643,
+              -0.6126038917918568,
+              -23.233518410578785,
+              0.37681856660903557,
+              -19.872027196844346,
+              -2.567470969078707,
+              3.5352829167804245,
+              1.9421239326000028,
+              4.375505441020005,
+              1.3130813399051966,
+              -3.565517602323455,
+              -17.988040848464596,
+              5.0918494202737445,
+              3.430974652946671,
+              3.103260800901188,
+              -2.07288536937324,
+              -0.887684849333489,
+              2.201922118244856,
+              -4.819227406547569,
+              2.628011250883627,
+              -12.477030517234041,
+              7.502014318089243,
+              4.044160192922013,
+              -0.7946788105866442,
+              -16.316850338481288,
+              -30.06920863768201,
+              -53.99707294989978
+            ],
+            "comparison": {
+              "mae": 4.488698410223119e-05,
+              "max_error": 0.0002864995527716019,
+              "reference_winner": 26,
+              "winner_agrees": true
+            }
+          }
+        ],
+        "metrics": {
+          "key_bytes": 510348944,
+          "key_setup_seconds": {
+            "context": 5.491883299997426,
+            "galois": 5.630357000001823
+          },
+          "key_export_seconds": 10.999071999991429,
+          "http_session_seconds": 13.752543800001149,
+          "public_worker": {
+            "context_seconds": 8.43849990000308,
+            "load_seconds": 0.04258170000684913,
+            "has_secret": false
+          },
+          "session_reuse": false,
+          "total_seconds": 50.905301599996164,
+          "tokenization_seconds": 0.0002170999941881746,
+          "completed_tokens": 1,
+          "tokens_per_second": 0.01964431932567266
+        },
+        "classification": "Live private CKKS \u00b7 client-assisted",
+        "continuation": " ",
+        "token_ids": [
+          26
+        ],
+        "stop_reason": "max_tokens",
+        "verification_scope": "Native CKKS with trusted decryption and selection per token",
+        "pytorch_reference": {
+          "token_ids": [
+            26
+          ],
+          "logits": [
+            4.358578205108643,
+            0.8837006688117981,
+            0.394725501537323,
+            1.3435183763504028,
+            2.793092727661133,
+            2.9875712394714355,
+            -0.6126031875610352,
+            -23.233522415161133,
+            0.37681782245635986,
+            -19.872028350830078,
+            -2.567470073699951,
+            3.5352838039398193,
+            1.942123532295227,
+            4.375506401062012,
+            1.3130804300308228,
+            -3.5655171871185303,
+            -17.9880428314209,
+            5.0918498039245605,
+            3.4309749603271484,
+            3.1032609939575195,
+            -2.0728859901428223,
+            -0.8876841068267822,
+            2.2019219398498535,
+            -4.819227695465088,
+            2.628011465072632,
+            -12.477030754089355,
+            7.502015113830566,
+            4.044161319732666,
+            -0.7946779727935791,
+            -16.316850662231445,
+            -30.06920623779297,
+            -53.99707794189453
+          ],
+          "comparison": {
+            "mae": 4.4401942797284155e-05,
+            "max_error": 0.00028150755802158756,
+            "reference_winner": 26,
+            "winner_agrees": true
+          }
+        }
+      }
+    ],
+    "audits": [
+      {
+        "path_kind": "public_key",
+        "metadata_fields": [
+          "backend",
+          "model",
+          "profile",
+          "session",
+          "sha256",
+          "version"
+        ],
+        "body_bytes": 510340408
+      },
+      {
+        "path_kind": "encrypted_job",
+        "metadata_fields": [
+          "backend",
+          "context",
+          "model",
+          "profile",
+          "session",
+          "steps",
+          "version"
+        ],
+        "body_bytes": 1824275,
+        "packets": 1
+      },
+      {
+        "path_kind": "public_key",
+        "metadata_fields": [
+          "backend",
+          "model",
+          "profile",
+          "session",
+          "sha256",
+          "version"
+        ],
+        "body_bytes": 510330319
+      },
+      {
+        "path_kind": "encrypted_job",
+        "metadata_fields": [
+          "backend",
+          "context",
+          "model",
+          "profile",
+          "session",
+          "steps",
+          "version"
+        ],
+        "body_bytes": 3648780,
+        "packets": 2
+      },
+      {
+        "path_kind": "public_key",
+        "metadata_fields": [
+          "backend",
+          "model",
+          "profile",
+          "session",
+          "sha256",
+          "version"
+        ],
+        "body_bytes": 510348944
+      },
+      {
+        "path_kind": "encrypted_job",
+        "metadata_fields": [
+          "backend",
+          "context",
+          "model",
+          "profile",
+          "session",
+          "steps",
+          "version"
+        ],
+        "body_bytes": 7297529,
+        "packets": 4
+      }
+    ],
+    "auth_rejected": true,
+    "wall_seconds": 158.70299999999406
+  },
+  "public_trivial_tfhe": {
+    "records": [
+      {
+        "mode": "tfhe",
+        "prompt": "",
+        "input": {
+          "normalized": "",
+          "ids": [
+            30
+          ],
+          "bos": 30,
+          "retained": [
+            30
+          ],
+          "truncated": 0,
+          "positions": [
+            0
+          ],
+          "seconds": 0.0001311999949393794
+        },
+        "budget": 2,
+        "reference_requested": true,
+        "timestamp": "2026-12-02T16:37:32.591212+00:00",
+        "model": "Aevyx-0R",
+        "checkpoint_sha256": "59e096606309870951b09e1c7ab76fdd8ae8da0c55da920863a14a77459c3ba7",
+        "steps": [
+          {
+            "context": [
+              30
+            ],
+            "receipt": {
+              "status": "succeeded",
+              "seconds": 42.64100000000326,
+              "steps": 2,
+              "metrics": {
+                "completed_steps": 2,
+                "peak_rss_bytes": 259018752,
+                "minimum_guest_bytes": 7173984256,
+                "minimum_host_bytes": 5134876672,
+                "worker_cpu_seconds": 36.15
+              },
+              "input_bytes": 2112864,
+              "output_bytes": 34047577,
+              "request_framing_seconds": 0.003968199991504662,
+              "http_submit_seconds": 0.017185700009576976,
+              "http_download_seconds": 0.3214122000063071
+            },
+            "request_ciphertexts": 8,
+            "request_ciphertext": {
+              "prefix_hex": "0300000000000000302e3500000000030000000000000030",
+              "bytes": 264100,
+              "sha256": "3c0c2f27bcaf6e488684ff43a23ce8dff2eac467453e6eb9c63f5d54c62e2da8"
+            },
+            "response_ciphertext": {
+              "prefix_hex": "0300000000000000302e3500000000030000000000000030",
+              "bytes": 66101,
+              "sha256": "03ecbeba6fce79302727fc3277832f49a289fa053ccf101821bbbf2340fb9d20"
+            }
+          }
+        ],
+        "metrics": {
+          "key_bytes": 30146955,
+          "http_session_seconds": 2.793357099988498,
+          "total_seconds": 68.07211799999641,
+          "tokenization_seconds": 0.0001311999949393794,
+          "completed_tokens": 2,
+          "tokens_per_second": 0.029380604846173664
+        },
+        "classification": "Live public-trivial TFHE-rs diagnostic",
+        "diagnostic": {
+          "mode": "public_trivial_diagnostic",
+          "setup": {
+            "input_encryptions": 0,
+            "key_generations": 1,
+            "seconds": 4.292381512
+          },
+          "verification": {
+            "decoded": {
+              "finished": false,
+              "slots": [
+                {
+                  "active": true,
+                  "eos": false,
+                  "token": 19,
+                  "visible": true
+                },
+                {
+                  "active": true,
+                  "eos": false,
+                  "token": 7,
+                  "visible": true
+                }
+              ]
+            },
+            "exact": true,
+            "float64_trajectory_agrees": true,
+            "logits_exact": true,
+            "mae": 9.706780373489043e-05,
+            "max_error": 0.0004412961853184072,
+            "trajectory_exact": true
+          },
+          "receipt": {
+            "status": "succeeded",
+            "seconds": 42.64100000000326,
+            "steps": 2,
+            "metrics": {
+              "completed_steps": 2,
+              "peak_rss_bytes": 259018752,
+              "minimum_guest_bytes": 7173984256,
+              "minimum_host_bytes": 5134876672,
+              "worker_cpu_seconds": 36.15
+            },
+            "input_bytes": 2112864,
+            "output_bytes": 34047577,
+            "request_framing_seconds": 0.003968199991504662,
+            "http_submit_seconds": 0.017185700009576976,
+            "http_download_seconds": 0.3214122000063071
+          },
+          "native": {
+            "completed_iterations": 2,
+            "intermediate_client_calls": 0,
+            "intermediate_decryptions": 0,
+            "seconds": 38.301873344,
+            "server_key_restores": 1,
+            "step_seconds": [
+              13.587052636,
+              13.062059924
+            ],
+            "version": 1
+          },
+          "key_bytes": 30146955,
+          "http_session_seconds": 2.793357099988498,
+          "result_unpack_seconds": 0.07537540000339504
+        },
+        "token_ids": [
+          19,
+          7
+        ],
+        "continuation": "th",
+        "verification_scope": "Public-trivial fixture verified after the complete run"
+      }
+    ],
+    "audits": [
+      {
+        "path_kind": "public_key",
+        "metadata_fields": [
+          "backend",
+          "model",
+          "profile",
+          "session",
+          "sha256",
+          "version"
+        ],
+        "body_bytes": 30146955
+      },
+      {
+        "path_kind": "encrypted_job",
+        "metadata_fields": [
+          "backend",
+          "context",
+          "model",
+          "profile",
+          "session",
+          "steps",
+          "version"
+        ],
+        "body_bytes": 2112864
+      }
+    ],
+    "auth_rejected": true,
+    "wall_seconds": 71.3119999999908
+  },
+  "q16": {
+    "path": "runs/stage_07_4/model.json",
+    "bytes": 21880,
+    "sha256": "e806b5cb0eb7297c0972591aadedb17b55819a1faaeb05271b5379b88af2fa94"
+  },
+  "new_experiment_wall_seconds": 230.01499999998487,
+  "privacy_scope": "Outbound HTTP metadata and framed bodies inspected in trusted client; native public context acknowledged no secret; local logs checked for credential and plaintext output markers"
+}

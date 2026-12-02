@@ -1,4 +1,4 @@
-﻿"""Run the approved bounded Stage 9 smoke tests over actual TCP loopback."""
+"""Run the approved bounded Stage 9 smoke tests over actual TCP loopback."""
 
 import argparse
 import json
@@ -24,7 +24,9 @@ from aevyx.research_wire import CKKS, TFHE, frames, tfhe_inputs, tfhe_outputs
 RUN = ROOT / "runs/stage_09"
 
 
-def tfhe_smoke(api):
+def tfhe_smoke(api, *, inspect_payload=None, progress=None, cancelled=None):
+    if cancelled is not None and cancelled():
+        raise InterruptedError("Cancelled by trusted client")
     reference = json.loads((ROOT / "runs/stage_08/trusted_reference.json").read_text())
     mode = api.capabilities()["modes"][TFHE]
     if not mode["available"] or mode["model"] != reference["model_sha256"] or mode["profile"] != "mixed":
@@ -51,6 +53,8 @@ def tfhe_smoke(api):
 
         setup = role("setup-trivial")
         assert setup["input_encryptions"] == 0
+        if cancelled is not None and cancelled():
+            raise InterruptedError("Cancelled by trusted client")
         key = (public / "server.bin").read_bytes()
         start = perf_counter()
         session = api.open(
@@ -58,10 +62,13 @@ def tfhe_smoke(api):
         )["session"]
         session_seconds = perf_counter() - start
         try:
+            inputs = [(public / name).read_bytes() for name in tfhe_inputs(1)]
+            callbacks = {}
+            if progress is not None or cancelled is not None:
+                callbacks = dict(progress=progress, cancelled=cancelled)
             raw, receipt = api.evaluate(
-                session, "generate", meta,
-                ((public / name).read_bytes() for name in tfhe_inputs(1)),
-                mode["timeout_seconds"] + 15, 64 * 1024**2,
+                session, "generate", meta, inputs, mode["timeout_seconds"] + 15,
+                64 * 1024**2, **callbacks,
             )
             started = perf_counter()
             names = tfhe_outputs(2)
@@ -74,6 +81,8 @@ def tfhe_smoke(api):
             assert receipt["metrics"]["completed_steps"] == 2
             assert native["intermediate_client_calls"] == native["intermediate_decryptions"] == 0
             assert native["server_key_restores"] == 1
+            if inspect_payload is not None:
+                inspect_payload(inputs[0], len(inputs), (output / "token-0.bin").read_bytes(), receipt)
             del native["session"]
             return dict(mode="public_trivial_diagnostic", setup=setup, verification=verified, receipt=receipt,
                         native=native,

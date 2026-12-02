@@ -19,9 +19,7 @@ Windows CPU environment with Python 3.12 and the matching frozen artifacts. The 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt -r requirements-app.txt
-python -m pip install --only-binary=:all: --target .crypto-deps -r requirements-crypto.txt
-$env:PYTHONPATH = (Resolve-Path .crypto-deps).Path
+python -m pip install -r requirements.txt
 python -m scripts.aevyx_server --create-token
 python -m scripts.aevyx_server
 ```
@@ -48,3 +46,7 @@ The CKKS command requires the frozen evaluator and trusted bundles. The autonomo
 | Benchmark and capability records | [Stage 10 tables](results/stage_10/README.md), [verification matrix](results/stage_10/verification_coverage.csv) |
 | Future research | [Deferred validation register](docs/DEFERRED_VALIDATION.md) |
 | Historical milestones | [Experiment index](docs/experiments.md), [changelog](CHANGELOG.md) |
+
+## AEVYX Playground
+
+Try the frozen checkpoint in the terminal with `python -m scripts.demo --mode plaintext --prompt "the cat" --max-new-tokens 20`. The local Streamlit dashboard adds a computation inspector, numerical comparison and archived benchmark replay. [Playground setup and usage](docs/PLAYGROUND.md).

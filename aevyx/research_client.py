@@ -1,4 +1,4 @@
-﻿"""Trusted HTTP client and client-assisted encrypted generation."""
+"""Trusted HTTP client and client-assisted encrypted generation."""
 
 import io
 import json
@@ -46,7 +46,10 @@ class ResearchClient:
     def close(self, session):
         self.http.delete(f"/v1/sessions/{session}").raise_for_status()
 
-    def evaluate(self, session, action, meta, ciphertexts, timeout, result_limit):
+    def evaluate(self, session, action, meta, ciphertexts, timeout, result_limit, *,
+                 progress=None, cancelled=None):
+        if cancelled is not None and cancelled():
+            raise InterruptedError("Cancelled by trusted client")
         start = perf_counter()
         body = io.BytesIO()
         pack(body, ciphertexts)
@@ -60,6 +63,10 @@ class ResearchClient:
         try:
             while True:
                 status = self.http.get(job_path).raise_for_status().json()
+                if progress is not None:
+                    progress(status)
+                if cancelled is not None and cancelled():
+                    raise InterruptedError("Cancelled by trusted client")
                 if status["status"] == "succeeded":
                     break
                 if status["status"] not in {"queued", "running", "cancelling"}:
@@ -81,7 +88,7 @@ class ResearchClient:
                                        request_framing_seconds=frame_seconds,
                                        http_submit_seconds=submitted,
                                        http_download_seconds=perf_counter() - start)
-        except (KeyboardInterrupt, TimeoutError, httpx.TransportError):
+        except (InterruptedError, KeyboardInterrupt, TimeoutError, httpx.TransportError):
             try:
                 status = self.job(session, job, cancel=True)["status"]
                 deadline = monotonic() + 8
@@ -93,7 +100,8 @@ class ResearchClient:
             raise
 
 
-def private_generate(api, prompt, steps, *, verify=False):
+def private_generate(api, prompt, steps, *, verify=False, inspect_step=None,
+                     progress=None, cancelled=None):
     import numpy as np
 
     from aevyx.crypto.client import Client
@@ -110,12 +118,16 @@ def private_generate(api, prompt, steps, *, verify=False):
     mode = api.capabilities()["modes"][CKKS]
     if not mode["available"] or mode["model"] != CKKS_MODEL or mode["profile"] != "extended_precision":
         raise RuntimeError("Compatible CKKS mode is unavailable")
+    if cancelled is not None and cancelled():
+        raise InterruptedError("Cancelled by trusted client")
     client_weights = load_bundle("client")
     original = load_bundle("original") if verify else None
     client = Client(profiles()[mode["profile"]])
     start = perf_counter()
     public = client.export_public()
     export_seconds = perf_counter() - start
+    if cancelled is not None and cancelled():
+        raise InterruptedError("Cancelled by trusted client")
     meta = dict(version=1, session=client.session, backend=CKKS,
                 profile=client.profile.name, model=mode["model"])
     start = perf_counter()
@@ -127,15 +139,22 @@ def private_generate(api, prompt, steps, *, verify=False):
     receipts = []
     try:
         while state.stop_reason is None:
+            if cancelled is not None and cancelled():
+                raise InterruptedError("Cancelled by trusted client")
             x = state.embed(client_weights)
             carriers = np.zeros((len(x), 32))
             carriers[:, :8], carriers[:, 8] = x, 1
             encryption = [{} for _ in carriers]
             rows = [client.encrypt(row, timing=timing).encode()
                     for row, timing in zip(carriers, encryption, strict=True)]
+            callbacks = {}
+            if progress is not None or cancelled is not None:
+                callbacks = dict(progress=progress, cancelled=cancelled)
+            if cancelled is not None and cancelled():
+                raise InterruptedError("Cancelled by trusted client")
             result, receipt = api.evaluate(
                 session, "predict", dict(meta, context=len(x), steps=1), rows,
-                mode["timeout_seconds"] + 15, MAX_PACKET,
+                mode["timeout_seconds"] + 15, MAX_PACKET, **callbacks,
             )
             packet = Packet.decode(result)
             if packet.length != 32:
@@ -144,11 +163,14 @@ def private_generate(api, prompt, steps, *, verify=False):
             logits = client.decrypt(packet, timing=decryption)
             token, margin = greedy(logits)
             receipt.update(encryption=encryption, decryption=decryption, token=token, margin=margin)
+            expected = None
             if verify:
                 expected = reference(x, original)
                 reference_token, _ = greedy(expected)
                 receipt.update(reference_token=reference_token,
                                max_absolute_error=float(np.max(np.abs(logits - expected))))
+            if inspect_step is not None:
+                inspect_step(state.context, x, token, logits, expected, rows, result, receipt)
             receipts.append(receipt)
             state.append(token)
     finally:

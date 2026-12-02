@@ -1,0 +1,56 @@
+{
+  "browser": {
+    "engine": "Edge Chromium",
+    "automation": "Playwright",
+    "health_ready_seconds": 4.3439999999973224,
+    "plaintext_output": true,
+    "runtime": true,
+    "clear": true,
+    "mode_switch": true,
+    "tfhe_preparation": true,
+    "sections": 5,
+    "stage76_replay": true,
+    "stale_result_label": true
+  },
+  "manual_browser_test": false,
+  "real_offline_cli": {
+    "cli_exit_code": 1,
+    "actionable_loopback_error": true,
+    "no_generated_continuation": true
+  },
+  "controlled_regressions": [
+    "missing or mismatched checkpoint",
+    "invalid prompt",
+    "unsupported budget",
+    "missing/authentication-failed evaluator",
+    "poll timeout requests cancellation",
+    "failed worker status",
+    "ownership and cancellation",
+    "expired session",
+    "local stale-result labeling and reset",
+    "busy evaluation rejects a second browser session",
+    "export omits private values by default"
+  ],
+  "fixes": [
+    "explicit widget reset",
+    "previous-result label",
+    "bounded one-job UI admission",
+    "advanced token details collapsed",
+    "disabled incompatible Streamlit file watcher"
+  ],
+  "regression": {
+    "collected": 206,
+    "passed": 205,
+    "failed": 0,
+    "skipped": 1,
+    "warning_count": 1,
+    "seconds": 78.85,
+    "skipped_tests": [
+      "existing opt-in private CKKS two-step generation"
+    ],
+    "deferred_native": [
+      "genuine private TFHE multi-token",
+      "genuine private TFHE context 16"
+    ]
+  }
+}

@@ -1,6 +1,7 @@
 """Plaintext autoregressive generation with seeded sampling."""
 import math
 from dataclasses import dataclass
+from time import perf_counter
 
 import torch
 
@@ -52,7 +53,7 @@ def sampling_distribution(logits: torch.Tensor, policy: Decoding) -> tuple[torch
 @torch.inference_mode()
 def generate(model: AevyxModel, tokenizer: CharacterTokenizer, prompt: str,
              max_new_tokens: int, *, policy: Decoding = Decoding(),
-             context_limit: int | None = None) -> tuple[str, str, bool]:
+             context_limit: int | None = None, observe=None) -> tuple[str, str, bool]:
     """Return normalized full text, generated suffix, and EOS indicator."""
     if type(max_new_tokens) is not int or max_new_tokens < 0:
         raise ValueError("max_new_tokens must be a nonnegative integer")
@@ -66,7 +67,11 @@ def generate(model: AevyxModel, tokenizer: CharacterTokenizer, prompt: str,
     eos = False
     for _ in range(max_new_tokens):
         ids = torch.tensor([tokens[-context:]], dtype=torch.long, device="cpu")
-        logits = model.forward_last_embeddings(model.embed(ids))[0]
+        started = perf_counter() if observe is not None else 0
+        embeddings = model.embed(ids)
+        embedded = perf_counter() if observe is not None else 0
+        logits = model.forward_last_embeddings(embeddings)[0]
+        forwarded = perf_counter() if observe is not None else 0
         if not bool(torch.isfinite(logits).all()):
             raise FloatingPointError("Non-finite generation logits")
         if generator is None:
@@ -75,6 +80,10 @@ def generate(model: AevyxModel, tokenizer: CharacterTokenizer, prompt: str,
         else:
             order, probabilities = sampling_distribution(logits, policy)
             token = int(order[torch.multinomial(probabilities, 1, generator=generator)])
+        if observe is not None:
+            observe(token, ids[0], embeddings[0], logits,
+                    {"embedding": embedded - started, "forward": forwarded - embedded,
+                     "selection": perf_counter() - forwarded})
         if token == tokenizer.eos_id:
             eos = True
             break
