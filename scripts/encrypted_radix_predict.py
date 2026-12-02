@@ -2,19 +2,34 @@
 
 import argparse
 import json
+import os
 
 from aevyx.crypto.integer_backend.model import embeddings, forward
 from aevyx.crypto.integer_selection import ELIGIBLE
 from aevyx.tokenizer import CharacterTokenizer
 from experiments.crypto.stage74 import load
 from experiments.crypto.stage75 import ROOT
+from experiments.crypto.stage76 import BINARY, ROOT as INTEGRATED_ROOT, execute
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--prompt", required=True)
     parser.add_argument("--verify-reference", action="store_true")
+    parser.add_argument("--run", action="store_true")
+    parser.add_argument("--timeout", type=int, default=600)
+    parser.add_argument("--approved-extended", action="store_true")
+    parser.add_argument(
+        "--profile", choices=("mixed", "batched", "sequential"), default="mixed"
+    )
+    parser.add_argument("--threads", type=int, choices=(4, 8), default=8)
     args = parser.parse_args()
+    if args.run:
+        if os.name != "posix":
+            parser.error("Use the existing WSL Python environment for native execution")
+        args.case, args.binary = "prompt", BINARY
+        execute(args)
+        return
     model = load()
     tokens = CharacterTokenizer().encode(args.prompt, add_bos=True)[-16:]
     report_path = ROOT / "public_affine_results.json"
@@ -32,7 +47,10 @@ def main():
         print(
             "Public-only evaluator: no verified result in the local evidence directory"
         )
-    print("Encrypted transformer: gated by measured radix arithmetic cost")
+    if (INTEGRATED_ROOT / "prediction-short" / "result.json").exists():
+        print("Encrypted transformer: verified on the frozen short context")
+    else:
+        print("Encrypted transformer: awaiting approved integrated prediction")
     print("Integrated encrypted selection: unverified")
     print("Final decrypted token: unavailable")
     if args.verify_reference:

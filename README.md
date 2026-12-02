@@ -191,3 +191,7 @@ Aevyx-0I reproduces the frozen Aevyx-0R equations in integer arithmetic. A fresh
 ## Stage 7.5 TFHE-rs radix research
 
 A fresh public-only TFHE-rs evaluator verified all eight frozen query outputs exactly. A projection from the measured affine cost exceeds the full native inference budget at existing widths. Stage 7 remains Level 3 for directly encrypted integer scores. [Stage 7.5 report](docs/stage_07_5_report.md).
+
+## Stage 7.6 capped TFHE-rs integration
+
+The complete Rust transformer, selector and embedding bridge matched the Q16 reference in public-trivial tests at contexts 1 and 16. A private public-only run under the 600-second cap completed encrypted query and key projections before stopping during value projection. Stage 7 remains Level 3 for directly encrypted integer scores. [Stage 7.6 report](docs/stage_07_6_report.md).

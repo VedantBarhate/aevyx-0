@@ -39,3 +39,5 @@ pub fn affine_lane(input: &[FheInt64], weights: &[i64], bias: i64) -> FheInt64 {
 }
 
 pub mod selection;
+
+pub mod model;

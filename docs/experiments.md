@@ -172,3 +172,7 @@ The integer model export, interval-width analysis, exact word-level checks and s
 ## Stage 7.5 TFHE-rs radix experiments
 
 Stage 7.5 pins TFHE-rs 1.4.3, runs guarded release probes, and measures the eight-lane frozen affine projection in a separate evaluation process. See the [radix workload and benchmarks](radix_transformer_benchmarks.md) for the distinction between native measurements and the full-model projection.
+
+## Stage 7.6 capped integration
+
+Mixed-width and batched radix arithmetic were evaluated with the frozen Q16 query and attention fixtures. The public-trivial suite tested complete context-1 and context-16 shapes. The private context-1 evaluator stopped at the 600-second cap during value projection. [Stage 7.6 report](stage_07_6_report.md).
