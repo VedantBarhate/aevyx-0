@@ -176,3 +176,7 @@ Stage 7.5 pins TFHE-rs 1.4.3, runs guarded release probes, and measures the eigh
 ## Stage 7.6 capped integration
 
 Mixed-width and batched radix arithmetic were evaluated with the frozen Q16 query and attention fixtures. The public-trivial suite tested complete context-1 and context-16 shapes. The private context-1 evaluator stopped at the 600-second cap during value projection. [Stage 7.6 report](stage_07_6_report.md).
+
+## Stage 8 autonomous generation
+
+The bounded public-trivial tests cover complete one-, two- and three-step trajectories, position-correct sliding, stable selection and encrypted EOS masking. The two-step private benchmark from the frozen BOS context is deferred to Stage 10. [Autonomous generation benchmarks](autonomous_generation_benchmarks.md).

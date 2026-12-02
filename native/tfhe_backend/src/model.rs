@@ -144,20 +144,25 @@ pub fn forward(
     })
 }
 
+/// Look up eight token-only Q16 coordinates under the active server key.
+pub fn token_embedding(table: &[Vec<i64>], token: &FheUint8) -> Vec<FheInt32> {
+    let controls: Vec<FheBool> = (0..5).map(|i| (token & (1u8 << i)).ne(0u8)).collect();
+    (0..8).map(|j| {
+        let mut lane: Vec<_> = table.iter().map(|row| FheInt32::encrypt_trivial(row[j] as i32)).collect();
+        for control in &controls {
+            lane = lane.chunks_exact(2).map(|pair| control.if_then_else(&pair[1], &pair[0])).collect();
+        }
+        lane.pop().unwrap()
+    }).collect()
+}
+
 pub fn bridge(model: &Model, token: &FheUint8, length: usize, profile: Profile)
     -> (Vec<FheInt32>, Vec<FheInt32>, FheInt64)
 {
     let table = model.matrix("tokens");
     let positions = model.matrix("positions");
     let position = &positions[length.min(15)];
-    let controls: Vec<FheBool> = (0..5).map(|i| (token & (1u8 << i)).ne(0u8)).collect();
-    let coordinates: Vec<_> = (0..8).map(|j| {
-        let mut lane: Vec<_> = table.iter().map(|row| FheInt32::encrypt_trivial(row[j] as i32)).collect();
-        for control in &controls {
-            lane = lane.chunks_exact(2).map(|pair| control.if_then_else(&pair[1], &pair[0])).collect();
-        }
-        lane.pop().unwrap()
-    }).collect();
+    let coordinates = token_embedding(&table, token);
     let positioned: Vec<_> = coordinates.iter().zip(position).map(|(x, p)| x + *p as i32).collect();
     let widened: Vec<_> = positioned.iter().cloned().map(FheInt64::cast_from).collect();
     let query_column: Vec<_> = model.matrix("qw").iter().map(|r| r[0]).collect();

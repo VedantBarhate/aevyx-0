@@ -195,3 +195,7 @@ A fresh public-only TFHE-rs evaluator verified all eight frozen query outputs ex
 ## Stage 7.6 capped TFHE-rs integration
 
 The complete Rust transformer, selector and embedding bridge matched the Q16 reference in public-trivial tests at contexts 1 and 16. A private public-only run under the 600-second cap completed encrypted query and key projections before stopping during value projection. Stage 7 remains Level 3 for directly encrypted integer scores. [Stage 7.6 report](docs/stage_07_6_report.md).
+
+## Stage 8 autonomous generation
+
+The fixed-budget TFHE-rs loop passed up to three public-trivial steps and a separate-process two-step archive verification. Stage 8 is implementation-complete at Level 3, with private multi-token verification deferred to Stage 10. The experimental client/server handoff is ready for Stage 9. [Stage 9 handoff](docs/stage_09_deployment_handoff.md). [Stage 8 report](docs/stage_08_report.md).
