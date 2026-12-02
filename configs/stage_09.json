@@ -1,0 +1,31 @@
+{
+  "host": "127.0.0.1",
+  "port": 8765,
+  "authentication": "local_bearer_file",
+  "enabled_modes": ["private_ckks"],
+  "idle_seconds": 600,
+  "max_sessions": 4,
+  "max_native_jobs": 1,
+  "max_queued_jobs": 4,
+  "max_jobs_per_session": 16,
+  "max_job_upload_bytes": 134217728,
+  "spool": "runs/stage_09",
+  "minimum_spool_free_bytes": 536870912,
+  "native_supervisor": {
+    "minimum_guest_mib": 512,
+    "minimum_host_mib": 384,
+    "maximum_worker_tree_mib": 8192
+  },
+  "modes": {
+    "private_ckks": {
+      "model": "a7724d9063bdbc9abd5e1d13eb2cd7ed4eeae8df740f2f17a15e028bae218761",
+      "key_upload_bytes": 536870912,
+      "timeout_seconds": 180
+    },
+    "autonomous_tfhe": {
+      "model": "e806b5cb0eb7297c0972591aadedb17b55819a1faaeb05271b5379b88af2fa94",
+      "key_upload_bytes": 67108864,
+      "timeout_seconds": 180
+    }
+  }
+}

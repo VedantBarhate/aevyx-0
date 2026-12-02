@@ -1,0 +1,175 @@
+{
+  "private_ckks": {
+    "continuation": "th",
+    "stop_reason": "max_tokens",
+    "key_bytes": 510325921,
+    "key_setup_seconds": {
+      "context": 6.445596799996565,
+      "galois": 3.7721916000009514
+    },
+    "key_export_seconds": 15.06478000000061,
+    "http_session_seconds": 18.436625100002857,
+    "public_worker": {
+      "context_seconds": 11.888139400005457,
+      "load_seconds": 0.047103300006710924,
+      "has_secret": false
+    },
+    "predictions": [
+      {
+        "status": "succeeded",
+        "seconds": 8.812000000005355,
+        "steps": 1,
+        "metrics": {
+          "peak_bytes": {
+            "client": 2509627392,
+            "worker": 3683880960,
+            "combined": 5203664896
+          },
+          "ipc": {
+            "sent_bytes": 1824421,
+            "received_bytes": 266787,
+            "diagnostics_bytes": 4390,
+            "send_seconds": 0.001788900000974536,
+            "worker_cpu_seconds": 13.234375,
+            "resident_sample": {
+              "client": 186691584,
+              "worker": 906387456,
+              "combined": 1093079040
+            }
+          }
+        },
+        "input_bytes": 1824305,
+        "output_bytes": 262389,
+        "http_submit_seconds": 0.026102400006493554,
+        "http_download_seconds": 0.02241219999268651,
+        "encryption": [
+          {
+            "encrypt": 0.0852222000103211,
+            "serialize": 0.07039139998960309
+          }
+        ],
+        "decryption": {
+          "deserialize": 0.0014037999935681,
+          "decrypt": 0.00840430000971537
+        },
+        "token": 19,
+        "margin": 1.34117262021363,
+        "reference_token": 19,
+        "max_absolute_error": 0.00013114543212111585
+      },
+      {
+        "status": "succeeded",
+        "seconds": 11.5,
+        "steps": 1,
+        "metrics": {
+          "peak_bytes": {
+            "client": 2509627392,
+            "worker": 3683880960,
+            "combined": 5203664896
+          },
+          "ipc": {
+            "sent_bytes": 3648635,
+            "received_bytes": 268559,
+            "diagnostics_bytes": 6162,
+            "send_seconds": 0.0034776999964378774,
+            "worker_cpu_seconds": 17.828125,
+            "resident_sample": {
+              "client": 195727360,
+              "worker": 919642112,
+              "combined": 1115369472
+            }
+          }
+        },
+        "input_bytes": 3648519,
+        "output_bytes": 262389,
+        "http_submit_seconds": 0.028190600001835264,
+        "http_download_seconds": 0.021478900001966394,
+        "encryption": [
+          {
+            "encrypt": 0.04236839999794029,
+            "serialize": 0.05331560000195168
+          },
+          {
+            "encrypt": 0.04674410000734497,
+            "serialize": 0.056118900000001304
+          }
+        ],
+        "decryption": {
+          "deserialize": 0.001093999992008321,
+          "decrypt": 0.0016894000000320375
+        },
+        "token": 7,
+        "margin": 1.9020893058043917,
+        "reference_token": 7,
+        "max_absolute_error": 0.0003388371467316631
+      }
+    ],
+    "api_startup_seconds": 0.2024470000033034
+  },
+  "public_trivial_tfhe": {
+    "mode": "public_trivial_diagnostic",
+    "setup": {
+      "input_encryptions": 0,
+      "key_generations": 1,
+      "seconds": 4.579021648
+    },
+    "verification": {
+      "decoded": {
+        "finished": false,
+        "slots": [
+          {
+            "active": true,
+            "eos": false,
+            "token": 19,
+            "visible": true
+          },
+          {
+            "active": true,
+            "eos": false,
+            "token": 7,
+            "visible": true
+          }
+        ]
+      },
+      "exact": true,
+      "float64_trajectory_agrees": true,
+      "logits_exact": true,
+      "mae": 9.706780373489043e-05,
+      "max_error": 0.0004412961853184072,
+      "trajectory_exact": true
+    },
+    "receipt": {
+      "status": "succeeded",
+      "seconds": 42.437000000005355,
+      "steps": 2,
+      "metrics": {
+        "completed_steps": 2,
+        "peak_rss_bytes": 254869504,
+        "minimum_guest_bytes": 7177814016,
+        "minimum_host_bytes": 4364173312,
+        "worker_cpu_seconds": 35.42
+      },
+      "input_bytes": 2112864,
+      "output_bytes": 34047577,
+      "request_framing_seconds": 0.008500600000843406,
+      "http_submit_seconds": 0.02181830001063645,
+      "http_download_seconds": 0.6045113999862224
+    },
+    "native": {
+      "completed_iterations": 2,
+      "intermediate_client_calls": 0,
+      "intermediate_decryptions": 0,
+      "seconds": 36.256159143,
+      "server_key_restores": 1,
+      "step_seconds": [
+        11.951349066,
+        12.591151352
+      ],
+      "version": 1
+    },
+    "key_bytes": 30146955,
+    "http_session_seconds": 3.0828874999861,
+    "result_unpack_seconds": 0.08462029999645893,
+    "api_startup_seconds": 0.20199620000494178
+  }
+}

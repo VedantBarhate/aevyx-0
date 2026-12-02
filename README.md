@@ -199,3 +199,10 @@ The complete Rust transformer, selector and embedding bridge matched the Q16 ref
 ## Stage 8 autonomous generation
 
 The fixed-budget TFHE-rs loop passed up to three public-trivial steps and a separate-process two-step archive verification. Stage 8 is implementation-complete at Level 3, with private multi-token verification deferred to Stage 10. The experimental client/server handoff is ready for Stage 9. [Stage 9 handoff](docs/stage_09_deployment_handoff.md). [Stage 8 report](docs/stage_08_report.md).
+
+## Stage 9 local research application
+
+The authenticated loopback API and trusted CLI expose two modes for the frozen 1,240-parameter research model. Private Mode uses native TenSEAL CKKS with client-assisted token selection. Experimental Autonomous Mode uses the existing TFHE-rs pipeline and offers preparation plus an opt-in public-trivial diagnostic. Private autonomous multi-token and full-context TFHE verification remain deferred to Stage 10.
+
+- [Local deployment and API](docs/local_deployment.md)
+- [Stage 9 verification report](docs/stage_09_report.md)
