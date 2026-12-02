@@ -1,0 +1,102 @@
+[
+  {
+    "item": "Private two-token autonomy",
+    "purpose": "Verify the original end-to-end objective",
+    "prerequisite": "Stage 7.6 private token and Stage 8 public-trivial loop",
+    "experiment": "Run the frozen BOS fixture for two steps in one session",
+    "resources": "Estimate 1 h 55 min, prior cap 3 h",
+    "acceptance": "Exact IDs 19 and 7 and Q16 logits, zero intermediate calls and decryptions",
+    "status": "deferred",
+    "reason": "Private replay exceeds Stage 10 budget"
+  },
+  {
+    "item": "Private full-context inference",
+    "purpose": "Verify 16 encrypted rows",
+    "prerequisite": "Stage 7.6 short private and public-trivial context 16",
+    "experiment": "Run the frozen 16-row fixture",
+    "resources": "3.61 h forward projection plus integration",
+    "acceptance": "Exactly match all Q16 logits, selection, embedding and reuse",
+    "status": "deferred",
+    "reason": "Private replay exceeds Stage 10 budget"
+  },
+  {
+    "item": "Broader numerical fixtures",
+    "purpose": "Estimate native error and agreement across inputs",
+    "prerequisite": "47 selection fixtures and 31 natural simulations",
+    "experiment": "Run preregistered native contexts, ties and margins",
+    "resources": "Multiple CPU hours likely, measure per context",
+    "acceptance": "Report denominators, errors and disagreement by profile",
+    "status": "deferred",
+    "reason": "Native sample is costly"
+  },
+  {
+    "item": "Private EOS path",
+    "purpose": "Verify encrypted EOS masking on private input",
+    "prerequisite": "Public-trivial EOS and private non-EOS integrated witness",
+    "experiment": "Run a frozen private EOS fixture with a subsequent masked slot",
+    "resources": "Multiple private radix steps",
+    "acceptance": "Verify encrypted EOS and suppressed visibility after EOS",
+    "status": "deferred",
+    "reason": "Private multi-step verification pending"
+  },
+  {
+    "item": "Private sliding-window generation",
+    "purpose": "Verify position correction across rollover",
+    "prerequisite": "Public-trivial sliding schedule",
+    "experiment": "Start at a full private window and generate across a slide",
+    "resources": "Multiple near-full private steps",
+    "acceptance": "Exact integer state and visible tokens across rollover",
+    "status": "deferred",
+    "reason": "Full private context prerequisite pending"
+  },
+  {
+    "item": "Long sequences",
+    "purpose": "Characterize stability over many steps",
+    "prerequisite": "Public-trivial runs up to three steps",
+    "experiment": "Run fixed budgets across EOS and slides",
+    "resources": "Substantial CPU time and ciphertext I/O",
+    "acceptance": "Exact final output and resource/timeout record",
+    "status": "deferred",
+    "reason": "Short private verification first"
+  },
+  {
+    "item": "Performance optimization",
+    "purpose": "Reduce native evaluation cost",
+    "prerequisite": "Boolean and radix component projections plus one measured integration",
+    "experiment": "Profile guarded identical native workloads before and after a candidate change",
+    "resources": "Dedicated benchmark budget",
+    "acceptance": "Measure time and memory at equal parameters and numerical correctness",
+    "status": "deferred",
+    "reason": "Outside final consolidation"
+  },
+  {
+    "item": "Independent cryptographic assessment",
+    "purpose": "Validate claims beyond the source review",
+    "prerequisite": "Documented profiles and honest-but-curious boundary",
+    "experiment": "Commission independent scheme, parameter and implementation review",
+    "resources": "Specialist time",
+    "acceptance": "Publish findings and remediations with scope",
+    "status": "deferred",
+    "reason": "Independent review not commissioned"
+  },
+  {
+    "item": "Remote deployment",
+    "purpose": "Evaluate hardened network and host isolation",
+    "prerequisite": "Authenticated local loopback prototype",
+    "experiment": "Test TLS, identity, quotas, abuse controls and isolation on an approved host",
+    "resources": "Infrastructure and security review",
+    "acceptance": "Independent tests of isolation, transport and resource policy",
+    "status": "deferred",
+    "reason": "Local scope and approval required"
+  },
+  {
+    "item": "Larger model feasibility",
+    "purpose": "Understand scaling to deeper and wider architectures",
+    "prerequisite": "One-block 1240-parameter model",
+    "experiment": "Analyze growth then run bounded public and private components",
+    "resources": "Unknown, likely materially larger",
+    "acceptance": "Document depth, bounds, memory, latency and measured correctness",
+    "status": "deferred",
+    "reason": "New architecture outside Stage 10"
+  }
+]

@@ -1,0 +1,19 @@
+capability,implementation_status,strongest_verification_scope,limitation,source
+Custom generative transformer,implemented,PyTorch decoder and generation,small synthetic model,docs/stage_02_report.md
+Plaintext training,implemented,frozen Stage 3 validation comparison,one seed with known test split,docs/stage_03_report.md
+Encryption-compatible arithmetic,implemented,encrypted polynomial forward,specialized architecture,docs/stage_05_report.md
+Encrypted embedding input,implemented,private CKKS and TFHE fixture verification,client prepares initial embeddings,docs/final_integrated_inference.md
+CKKS inference,implemented,private predictions at contexts 1 to 16,approximate,docs/stage_06_report.md
+Encrypted output logits,implemented,private TFHE 32 exact Q16 logits,one private integrated fixture,docs/final_integrated_inference.md
+Client-assisted generation,implemented,21 Stage 6 native predictions,client between tokens,docs/stage_06_report.md
+Full-vocabulary encrypted selection,implemented,31 eligible candidates and exact one-hot,small native sample,docs/stage_07_3_report.md
+Independent public-only selector,implemented,fresh process exact EOS and one-hot,direct encrypted scores,docs/stage_07_3_report.md
+Integrated private transformer and selector,implemented,one BOS-only native fixture,context 16 private deferred,docs/final_integrated_inference.md
+Private encrypted embedding lookup,implemented,single native selected token,one fixture,docs/final_integrated_inference.md
+Compatible ciphertext reuse,implemented,native subsequent query,one query witness,docs/final_integrated_inference.md
+Autonomous generation,implemented,public-trivial 1-3 steps,private multi-token execution deferred,docs/stage_08_report.md
+Public-trivial multi-token generation,implemented,independent two-step archive and HTTP,public input representation,docs/stage_09_report.md
+Private autonomous multi-token generation,implemented,unverified,expensive native run deferred,docs/stage_08_report.md
+Private context-16 TFHE inference,implemented,public-trivial context-16 circuit,private execution deferred,docs/final_integrated_inference.md
+Native HTTP encrypted inference,implemented,private CKKS short contexts,loopback only,docs/stage_09_report.md
+Local application integration,implemented,Stage 9 authenticated loopback and native transport,remote hosting deferred,docs/local_deployment.md

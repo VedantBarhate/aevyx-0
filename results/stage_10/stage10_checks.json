@@ -1,0 +1,102 @@
+{
+  "baseline": "67b9276",
+  "python_regression": {
+    "collected": 192,
+    "passed": 192,
+    "failed": 0,
+    "skipped": 0,
+    "deselected": 0,
+    "seconds": 151.53,
+    "native_ckks": true
+  },
+  "preservation": {
+    "dataset_hashes": 6,
+    "preserved_fingerprints": 128,
+    "private_stage76_logit_digests": 32,
+    "selection_fixtures": 47,
+    "trainable_parameters": 1240
+  },
+  "standalone_cli": {
+    "server_startup": true,
+    "unauthenticated_rejected": true,
+    "authenticated_capabilities": true,
+    "preparation_reference": [
+      19,
+      7
+    ],
+    "graceful_spool_cleanup": true
+  },
+  "public_trivial_tfhe_loopback": {
+    "mode": "public_trivial_diagnostic",
+    "setup": {
+      "input_encryptions": 0,
+      "key_generations": 1,
+      "seconds": 4.881312453
+    },
+    "verification": {
+      "decoded": {
+        "finished": false,
+        "slots": [
+          {
+            "active": true,
+            "eos": false,
+            "token": 19,
+            "visible": true
+          },
+          {
+            "active": true,
+            "eos": false,
+            "token": 7,
+            "visible": true
+          }
+        ]
+      },
+      "exact": true,
+      "float64_trajectory_agrees": true,
+      "logits_exact": true,
+      "mae": 9.706780373489043e-05,
+      "max_error": 0.0004412961853184072,
+      "trajectory_exact": true
+    },
+    "receipt": {
+      "status": "succeeded",
+      "seconds": 40.437999999994645,
+      "steps": 2,
+      "metrics": {
+        "completed_steps": 2,
+        "peak_rss_bytes": 248852480,
+        "minimum_guest_bytes": 7186726912,
+        "minimum_host_bytes": 2686451712,
+        "worker_cpu_seconds": 33.65
+      },
+      "input_bytes": 2112864,
+      "output_bytes": 34047577,
+      "request_framing_seconds": 0.008582700000260957,
+      "http_submit_seconds": 0.028372100001433864,
+      "http_download_seconds": 0.5595049999974435
+    },
+    "native": {
+      "completed_iterations": 2,
+      "intermediate_client_calls": 0,
+      "intermediate_decryptions": 0,
+      "seconds": 36.767248689,
+      "server_key_restores": 1,
+      "step_seconds": [
+        12.274642058,
+        12.899263838
+      ],
+      "version": 1
+    },
+    "key_bytes": 30146955,
+    "http_session_seconds": 4.210938099990017,
+    "result_unpack_seconds": 0.07983869999588933,
+    "api_startup_seconds": 0.25242760000401177
+  },
+  "rust_unit_harness": {
+    "cached_release_libraries": true,
+    "collected": 0,
+    "passed": 0,
+    "cargo_recompile_build_cap_seconds": 90,
+    "cargo_recompile_exit_code": 124
+  }
+}

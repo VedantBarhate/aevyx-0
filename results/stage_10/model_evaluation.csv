@@ -1,0 +1,5 @@
+model,stage,split,loss_nats,perplexity,accuracy_percent,bits_per_token,known_words_percent,repeated_words_percent,eos_percent,final_median_us,storage_bytes,storage_kind,parameters,classification,source
+Aevyx-0,3,validation,1.6054,4.9800,49.66,2.3162,46.85,7.12,8.33,423.35,4960,float32_weights,1240,measured,docs/stage_03_report.md
+Aevyx-0R,3,validation,1.6055,4.9802,49.67,2.3162,47.31,8.71,8.33,406.30,4960,float32_weights,1240,measured,docs/stage_03_report.md
+Aevyx-Ref,3,validation,1.4184,4.1305,55.70,2.0463,68.40,20.86,4.17,646.95,5088,float32_weights,1272,measured,docs/stage_03_report.md
+Character n-gram,3,validation,0.5769,1.7805,78.25,0.8323,94.55,0.00,50.00,28.45,1298335,serialized_counts,N/A,measured,docs/stage_03_report.md

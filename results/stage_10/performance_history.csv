@@ -1,0 +1,10 @@
+backend,stage,metric,value,unit,workload,context_rows,samples,classification,source
+PyTorch,3,median,406.30,us,optimized Float32 prediction,N/A,100,measured,docs/stage_03_report.md
+TenSEAL CKKS,6,mean native evaluation,7.92,s,client-assisted step,1,1,measured,docs/encrypted_generation_benchmarks.md
+TenSEAL CKKS,6,mean native evaluation,60.08,s,client-assisted step,16,9,measured,docs/encrypted_generation_benchmarks.md
+OpenFHE Boolean,7.3,tournament and one-hot,263.44,s,public-only width-32 selector,N/A,1,measured,docs/integer_selection_benchmarks.md
+OpenFHE Boolean transformer,7.4,forward projection,42.01,h,full-context forward,16,N/A,projected,docs/integer_transformer_benchmarks.md
+TFHE-rs radix,7.5,forward projection,5.66,h,full-context forward,16,N/A,projected,docs/stage_07_5_report.md
+TFHE-rs mixed radix,7.6,forward projection,3.61,h,full-context forward,16,N/A,projected,docs/stage_07_6_report.md
+TFHE-rs mixed radix,7.6,end-to-end,3113.89,s,private integrated prediction,1,1,measured,docs/final_integrated_inference.md
+TFHE-rs mixed radix,9,native evaluation,36.256159143,s,two public-trivial steps,1-2,1,measured public-trivial,docs/stage_09_loopback_evidence.json

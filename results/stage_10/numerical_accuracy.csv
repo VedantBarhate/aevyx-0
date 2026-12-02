@@ -1,0 +1,10 @@
+backend,stage,workload,context_rows,samples,classification,reference,mae,max_absolute_error,exact_integer_logits,winner_agreement,source
+TenSEAL CKKS,5,16 predictions on 12 unique validation inputs,1-16,16,measured native,Float64,0.00005551,0.0004572,N/A,16/16,docs/stage_05_report.md
+TenSEAL CKKS,6,client-assisted predictions,1-16,21,measured native,Float64,0.0000762,0.000975,N/A,21/21,docs/stage_06_report.md
+Aevyx Q8,7.4,natural fixtures,1-16,31,plaintext simulation,Float64,N/A,0.491161,N/A,29/31,docs/stage_07_4_report.md
+Aevyx Q12,7.4,natural fixtures,1-16,31,plaintext simulation,Float64,N/A,0.0380091,N/A,31/31,docs/stage_07_4_report.md
+Aevyx Q16,7.4,natural fixtures,1-16,31,plaintext simulation,Float64,N/A,0.00247603,N/A,31/31,docs/stage_07_4_report.md
+Aevyx Q20,7.4,natural fixtures,1-16,31,plaintext simulation,Float64,N/A,0.000117523,N/A,31/31,docs/stage_07_4_report.md
+TFHE-rs radix,7.6,private integrated prediction,1,1,measured native,Q16 and Float64,0.0000531705897,0.000179755131,32/32,1/1,docs/final_integrated_inference.md
+TenSEAL CKKS,9,private HTTP predictions,1-2,2,measured native,Float64,N/A,0.0003388371467316631,N/A,2/2,docs/stage_09_loopback_evidence.json
+TFHE-rs radix,9,public-trivial HTTP generation,1-2,2,measured public-trivial,Q16 and Float64,0.00009706780373489043,0.0004412961853184072,64/64,2/2,docs/stage_09_loopback_evidence.json
